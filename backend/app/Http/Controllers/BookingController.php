@@ -122,19 +122,11 @@ class BookingController extends Controller
             'end_time.after' => 'O horário de término deve ser posterior ao horário de início.',
         ]);
 
-        if (! $space->is_active) {
-            return response()->json([
-                'available' => false,
-                'total_price' => 0.00,
-                'errors' => ['space_id' => ['Este espaço está temporariamente inativo para reservas.']],
-                'message' => 'Este espaço está temporariamente inativo para reservas.',
-            ], 422);
-        }
-
         $startTime = Carbon::parse($validated['start_time']);
         $endTime = Carbon::parse($validated['end_time']);
 
         try {
+            $this->bookingService->validateBookableSpace($space);
             $this->bookingService->validateNotInPast($startTime);
             $this->bookingService->validateWorkingHours($space, $startTime, $endTime);
             $this->bookingService->validateNoOverlap($space, $startTime, $endTime);

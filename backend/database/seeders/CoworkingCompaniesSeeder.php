@@ -44,6 +44,7 @@ class CoworkingCompaniesSeeder extends Seeder
             'street' => 'Alameda Santos', 'number' => '200', 'neighborhood' => 'Cerqueira César', 'zip_code' => '01418-000',
             'description' => 'Escritórios flexíveis e coworking no Edifício Victoria Plaza. Recepção de segunda a sexta, das 9h às 18h.',
             'source' => 'https://www.myspacesworks.com/centre/2025/details',
+            'opening_hours' => ['09:00', '18:00'],
             'amenities' => ['reception'],
         ],
         'Locus Coworking Avenida Paulista' => [
@@ -56,6 +57,7 @@ class CoworkingCompaniesSeeder extends Seeder
             'street' => 'Rua Doutor Virgílio de Carvalho Pinto', 'number' => '445', 'neighborhood' => 'Pinheiros', 'zip_code' => '05415-030',
             'description' => 'Hub de impacto socioambiental com coworking e espaços para eventos. Atendimento de segunda a sexta, das 8h às 20h.',
             'source' => 'https://civi-co.com/contato/',
+            'opening_hours' => ['08:00', '20:00'],
         ],
         'Cubo Itaú' => [
             'street' => 'Alameda Vicente Pinzon', 'number' => '54', 'neighborhood' => 'Vila Olímpia', 'zip_code' => '04547-130',
@@ -66,18 +68,22 @@ class CoworkingCompaniesSeeder extends Seeder
             'street' => 'Rua Doutor Bráulio Gomes', 'number' => '139', 'neighborhood' => 'Centro Histórico', 'zip_code' => '01047-020',
             'description' => 'Coworking público gratuito da Ade Sampa na Hemeroteca Mário de Andrade, de segunda a sexta, das 9h às 17h. As reservas são feitas pelo Teia.',
             'source' => 'https://adesampa.com.br/teia/work/centro/',
+            'opening_hours' => ['09:00', '17:00'],
             'is_free' => true, 'amenities' => ['meeting_rooms'],
         ],
         'Teia Taipas' => [
             'street' => 'Rua Diógenes Dourado', 'number' => '101', 'neighborhood' => 'Taipas',
             'description' => 'Coworking público gratuito da Ade Sampa, de segunda a sexta, das 8h às 17h. As reservas são feitas pelo Teia.',
             'source' => 'https://adesampa.com.br/teia/work/taipas/',
+            'opening_hours' => ['08:00', '17:00'],
             'is_free' => true,
         ],
         'Biblioteca Mário de Andrade — Sala de Estudos' => [
             'street' => 'Rua da Consolação', 'number' => '94', 'neighborhood' => 'Centro', 'zip_code' => '01302-000',
             'description' => 'Sala pública de estudos no térreo, não um coworking comercial. Aberta de segunda a sexta, das 8h30 às 20h30, e sábado, das 10h às 17h.',
             'source' => 'https://prefeitura.sp.gov.br/web/cultura/bma/menu/servico',
+            'opening_hours' => ['08:30', '20:30'],
+            'saturday_hours' => ['10:00', '17:00'],
             'is_free' => true,
         ],
     ];
@@ -90,13 +96,12 @@ class CoworkingCompaniesSeeder extends Seeder
             throw new RuntimeException('Crie um administrador com php artisan coworking:create-admin antes de importar o catálogo.');
         }
 
-        // A API de reservas antiga verifica opening_hours; a atual verifica availability.
-        $closed = array_map(fn (int $day) => ['day' => $day, 'enabled' => false], range(0, 6));
-
-        DB::transaction(function () use ($owner, $closed) {
+        DB::transaction(function () use ($owner) {
             foreach (self::SPACES as $name => $space) {
                 $marker = self::SOURCE_NOTICE.$space['source'];
-                unset($space['source']);
+                $space['source_url'] = $space['source'];
+                $space['opening_hours'] = self::weeklyHours($space['opening_hours'] ?? null, $space['saturday_hours'] ?? null);
+                unset($space['source'], $space['saturday_hours']);
 
                 $existing = $owner->spaces()->where('name', $name)->lockForUpdate()->first();
                 if ($existing !== null && ! str_ends_with($existing->description ?? '', $marker)) {
@@ -112,8 +117,8 @@ class CoworkingCompaniesSeeder extends Seeder
                     'hourly_price' => null,
                     'daily_price' => null,
                     'monthly_price' => null,
-                    'opening_hours' => $closed,
-                    'availability' => $closed,
+                    'booking_enabled' => false,
+                    'availability' => null,
                 ];
 
                 if ($existing !== null) {
@@ -123,5 +128,24 @@ class CoworkingCompaniesSeeder extends Seeder
                 }
             }
         });
+    }
+
+    private static function weeklyHours(?array $weekday, ?array $saturday): ?array
+    {
+        if ($weekday === null) {
+            return null;
+        }
+
+        return array_map(static function (int $day) use ($weekday, $saturday) {
+            $hours = match ($day) {
+                0 => null,
+                6 => $saturday,
+                default => $weekday,
+            };
+
+            return $hours === null
+                ? ['day' => $day, 'enabled' => false]
+                : ['day' => $day, 'enabled' => true, 'from' => $hours[0], 'to' => $hours[1]];
+        }, range(0, 6));
     }
 }

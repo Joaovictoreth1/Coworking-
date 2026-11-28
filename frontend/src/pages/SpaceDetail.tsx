@@ -385,17 +385,21 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     Horário de funcionamento
                                 </h2>
                                 <div className="mt-4">
-                                    <ScheduleList schedule={space.opening_hours} offLabel="Fechado" />
+                                    {space.booking_enabled === false && !space.opening_hours.some((day) => day.enabled) ? (
+                                        <p className="text-sm text-slate-600">Consulte o site oficial.</p>
+                                    ) : (
+                                        <ScheduleList schedule={space.opening_hours} offLabel="Fechado" />
+                                    )}
                                 </div>
                             </section>
-                            <section>
+                            {space.booking_enabled !== false && <section>
                                 <h2 className="font-display text-xl font-semibold text-slate-900">
                                     Disponível para locação
                                 </h2>
                                 <div className="mt-4">
                                     <ScheduleList schedule={space.availability} offLabel="Indisponível" />
                                 </div>
-                            </section>
+                            </section>}
                         </div>
 
                         <Reviews
@@ -405,7 +409,18 @@ export default function SpaceDetail({ id }: { id: number }) {
                         />
                     </article>
 
-                    <BookingWidget space={space} />
+                    {space.booking_enabled === false ? (
+                        <aside className="self-start space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+                            <h2 className="font-display text-xl font-semibold text-slate-900">
+                                {space.source_url ? 'Reservas apenas pelo site oficial' : 'Reservas indisponíveis pela plataforma'}
+                            </h2>
+                            {space.source_url && (
+                                <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">
+                                    Visitar site oficial
+                                </a>
+                            )}
+                        </aside>
+                    ) : <BookingWidget space={space} />}
                 </div>
             )}
 

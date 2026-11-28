@@ -14,6 +14,7 @@ class Space extends Model
     use HasFactory;
 
     public const MAX_PHOTOS = 10;
+    public const CATALOG_BOOKING_MESSAGE = 'Este local é somente catálogo e não aceita reservas pela plataforma.';
 
     // Constantes para evitar "Magic Strings" espalhadas pelo código
     public const PRICE_HOURLY = 'hourly';
@@ -26,7 +27,10 @@ class Space extends Model
         'number', 'complement', 'neighborhood', 'city', 'state',
         'hourly_price', 'daily_price', 'monthly_price', 'is_free',
         'opening_hours', 'availability', 'amenities', 'is_active',
+        'booking_enabled', 'source_url',
     ];
+
+    protected $attributes = ['booking_enabled' => true];
 
     protected function casts(): array
     {
@@ -37,6 +41,7 @@ class Space extends Model
             'amenities' => 'array',
             'is_active' => 'boolean',
             'is_free' => 'boolean',
+            'booking_enabled' => 'boolean',
         ];
     }
 
