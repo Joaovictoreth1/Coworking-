@@ -28,6 +28,7 @@ class Space extends Model
         'hourly_price', 'daily_price', 'monthly_price', 'is_free',
         'opening_hours', 'availability', 'amenities', 'is_active',
         'booking_enabled', 'source_url',
+        'osm_ref', 'latitude', 'longitude',
     ];
 
     protected $attributes = ['booking_enabled' => true];
@@ -42,6 +43,8 @@ class Space extends Model
             'is_active' => 'boolean',
             'is_free' => 'boolean',
             'booking_enabled' => 'boolean',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 

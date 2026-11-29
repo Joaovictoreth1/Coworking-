@@ -20,7 +20,7 @@ export interface Space {
     description: string | null
     capacity: number | null
     zip_code: string | null
-    street: string
+    street: string | null
     number: string | null
     complement: string | null
     neighborhood: string | null
@@ -32,6 +32,7 @@ export interface Space {
     is_free: boolean
     booking_enabled: boolean
     source_url: string | null
+    osm_ref?: string | null
     rating_avg: number | null
     reviews_count: number
     is_favorite: boolean
@@ -61,6 +62,7 @@ export type SpacePayload = Omit<
     | 'is_favorite'
     | 'opening_hours'
     | 'availability'
+    | 'osm_ref'
 > & { opening_hours: DaySchedule[] | null; availability?: DaySchedule[] }
 
 export interface Paginated<T> {
@@ -250,10 +252,10 @@ export const moneyToInput = (value: number | null) =>
     value === null ? '' : value.toFixed(2).replace('.', ',')
 
 export function formatAddress(s: Pick<Space, 'street' | 'number' | 'neighborhood' | 'city' | 'state'>) {
-    const line = [s.number ? `${s.street}, ${s.number}` : s.street, s.neighborhood]
+    const line = [[s.street, s.number].filter(Boolean).join(', '), s.neighborhood]
         .filter(Boolean)
         .join(' – ')
-    return `${line} · ${s.city}/${s.state}`
+    return [line, `${s.city}/${s.state}`].filter(Boolean).join(' · ')
 }
 
 /** Ex.: "Seg a Sex, 08:00–18:00" (ou "5 dias/semana" quando os horários variam) */
