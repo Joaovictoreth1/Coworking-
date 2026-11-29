@@ -65,7 +65,7 @@ class AdminSpaceTest extends TestCase
         $this->withHeader('Authorization', 'Bearer '.$admin->createApiToken('admin-test'));
         $payload = [
             'name' => 'Sala informativa',
-            'street' => 'Av. Paulista',
+            'street' => null,
             'city' => 'São Paulo',
             'state' => 'SP',
             'is_active' => true,
@@ -76,6 +76,7 @@ class AdminSpaceTest extends TestCase
         $id = $this->postJson('/api/admin/spaces', $payload + ['booking_enabled' => false])
             ->assertCreated()
             ->assertJsonPath('data.booking_enabled', false)
+            ->assertJsonPath('data.street', null)
             ->assertJsonPath('data.source_url', 'https://example.org/local')
             ->assertJsonPath('data.opening_hours', [])
             ->json('data.id');
@@ -86,7 +87,7 @@ class AdminSpaceTest extends TestCase
 
         $this->putJson("/api/admin/spaces/{$id}", $payload + ['booking_enabled' => true])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['opening_hours', 'availability', 'hourly_price']);
+            ->assertJsonValidationErrors(['street', 'opening_hours', 'availability', 'hourly_price']);
     }
 
     public function test_regular_user_cannot_create_space(): void

@@ -11,7 +11,7 @@ use RuntimeException;
 
 class CoworkingCompaniesSeeder extends Seeder
 {
-    private const SOURCE_NOTICE = ' Cadastro informativo, sem reserva por este site. Os preços informados são valores iniciais. Confirme horários e valores na fonte oficial: ';
+    public const SOURCE_NOTICE = ' Cadastro informativo, sem reserva por este site. Os preços informados são valores iniciais. Confirme horários e valores na fonte oficial: ';
 
     private const SPACES = [
         'WeWork Paulista 1374' => [
