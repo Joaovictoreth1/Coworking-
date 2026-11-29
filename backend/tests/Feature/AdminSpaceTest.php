@@ -52,10 +52,41 @@ class AdminSpaceTest extends TestCase
                 'data' => [
                     'name' => 'Sala Premium Paulista',
                     'capacity' => 15,
+                    'booking_enabled' => true,
                 ],
             ]);
 
         $this->assertDatabaseHas('spaces', ['name' => 'Sala Premium Paulista']);
+    }
+
+    public function test_catalog_only_space_can_be_saved_without_rental_prices_or_hours(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->withHeader('Authorization', 'Bearer '.$admin->createApiToken('admin-test'));
+        $payload = [
+            'name' => 'Sala informativa',
+            'street' => 'Av. Paulista',
+            'city' => 'São Paulo',
+            'state' => 'SP',
+            'is_active' => true,
+            'source_url' => 'https://example.org/local',
+            'opening_hours' => null,
+        ];
+
+        $id = $this->postJson('/api/admin/spaces', $payload + ['booking_enabled' => false])
+            ->assertCreated()
+            ->assertJsonPath('data.booking_enabled', false)
+            ->assertJsonPath('data.source_url', 'https://example.org/local')
+            ->assertJsonPath('data.opening_hours', [])
+            ->json('data.id');
+
+        $this->putJson("/api/admin/spaces/{$id}", $payload)
+            ->assertOk()
+            ->assertJsonPath('data.booking_enabled', false);
+
+        $this->putJson("/api/admin/spaces/{$id}", $payload + ['booking_enabled' => true])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['opening_hours', 'availability', 'hourly_price']);
     }
 
     public function test_regular_user_cannot_create_space(): void

@@ -29,6 +29,10 @@ class ReservationService
                 throw new ReservationException('Este local não está disponível para reservas.', 404);
             }
 
+            if (! $locked->booking_enabled) {
+                throw new ReservationException(Space::CATALOG_BOOKING_MESSAGE);
+            }
+
             if ($locked->user_id === $user->id) {
                 throw new ReservationException('Você não pode reservar o seu próprio local.', 403);
             }
@@ -198,6 +202,10 @@ class ReservationService
      */
     public function windowFor(Space $space, int $dayOfWeek): ?array
     {
+        if (! $space->booking_enabled) {
+            return null;
+        }
+
         $config = $space->availability ?: $space->opening_hours;
 
         if (! $config) {

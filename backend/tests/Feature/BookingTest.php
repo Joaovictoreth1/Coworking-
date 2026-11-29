@@ -368,6 +368,29 @@ class BookingTest extends TestCase
             ->assertJson(['available' => false]);
     }
 
+    public function test_catalog_only_space_cannot_be_booked_or_previewed_even_with_a_price(): void
+    {
+        $space = Space::factory()->create(['booking_enabled' => false, 'opening_hours' => null, 'hourly_price' => 50]);
+        $start = now()->addDays(2)->setTime(10, 0);
+        $payload = [
+            'start_time' => $start->toIso8601String(),
+            'end_time' => $start->copy()->addHour()->toIso8601String(),
+        ];
+
+        $this->postJson("/api/spaces/{$space->id}/bookings/preview", $payload)
+            ->assertUnprocessable()
+            ->assertJsonPath('available', false)
+            ->assertJsonPath('message', Space::CATALOG_BOOKING_MESSAGE);
+
+        $token = User::factory()->create()->createApiToken('test');
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson("/api/spaces/{$space->id}/bookings", $payload)
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.space_id.0', Space::CATALOG_BOOKING_MESSAGE);
+
+        $this->assertDatabaseCount('bookings', 0);
+    }
+
     public function test_preview_endpoint_returns_pricing_and_availability(): void
     {
         $space = Space::factory()->create([

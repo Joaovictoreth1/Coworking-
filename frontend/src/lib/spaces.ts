@@ -30,6 +30,8 @@ export interface Space {
     daily_price: number | null
     monthly_price: number | null
     is_free: boolean
+    booking_enabled: boolean
+    source_url: string | null
     rating_avg: number | null
     reviews_count: number
     is_favorite: boolean
@@ -57,7 +59,9 @@ export type SpacePayload = Omit<
     | 'rating_avg'
     | 'reviews_count'
     | 'is_favorite'
->
+    | 'opening_hours'
+    | 'availability'
+> & { opening_hours: DaySchedule[] | null; availability?: DaySchedule[] }
 
 export interface Paginated<T> {
     data: T[]
