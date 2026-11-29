@@ -1,0 +1,562 @@
+{
+  "source": "https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261127.osm.pbf",
+  "timestamp": "2026-11-27T21:21:21Z",
+  "state": "BR-SP",
+  "boundary_relation": 298204,
+  "attribution": "Dados © colaboradores do OpenStreetMap",
+  "license": "https://www.openstreetmap.org/copyright",
+  "elements": [
+    {
+      "type": "node",
+      "id": 5138765265,
+      "tags": {
+        "addr:postcode": "04116-170",
+        "addr:street": "Rua Ernesto de Oliveira",
+        "addr:unit": "353/361",
+        "name": "Eureka Coworking",
+        "office": "coworking",
+        "phone": "+55 11 3213-2245",
+        "website": "https://eureka.network"
+      },
+      "lat": -23.5929132,
+      "lon": -46.623603
+    },
+    {
+      "type": "node",
+      "id": 5685593368,
+      "tags": {
+        "addr:city": "Ubatuba",
+        "addr:housenumber": "1453",
+        "addr:postcode": "11680-000",
+        "addr:street": "Avenida Leovigildo Dias Vieira",
+        "addr:suburb": "Itaguá",
+        "internet_access": "yes",
+        "name": "Ninho coworking",
+        "office": "coworking",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "website": "https://wiki.ubatuba.cc/doku.php?id=ninho:ninho"
+      },
+      "lat": -23.4575976,
+      "lon": -45.0588679
+    },
+    {
+      "type": "node",
+      "id": 5929940474,
+      "tags": {
+        "addr:city": "São Paulo",
+        "addr:housenumber": "445",
+        "addr:postcode": "05415-030",
+        "addr:street": "Rua Doutor Virgílio de Carvalho Pinto",
+        "brand": "Impact Hub",
+        "brand:wikidata": "Q25205858",
+        "name": "Impact Hub",
+        "office": "coworking",
+        "website": "https://saopaulo.impacthub.net"
+      },
+      "lat": -23.5620573,
+      "lon": -46.6846467
+    },
+    {
+      "type": "node",
+      "id": 6073219264,
+      "tags": {
+        "addr:housenumber": "70",
+        "addr:street": "Rua Coronel Oscar Porto",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Google for Startups Campus São Paulo",
+        "office": "coworking",
+        "opening_hours": "Mo-Fr 09:00-19:00",
+        "website": "https://www.campus.co/sao-paulo/"
+      },
+      "lat": -23.5710641,
+      "lon": -46.649791
+    },
+    {
+      "type": "node",
+      "id": 6532250296,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "765",
+        "addr:postcode": "12243-000",
+        "addr:street": "Avenida Nove de Julho",
+        "addr:suburb": "Jardim Apolo",
+        "contact:whatsapp": "+55 12 99726 0916",
+        "email": "atendimento.sjc@oshi.com.br",
+        "internet_access": "yes",
+        "level": "3",
+        "name": "ÔSHI Apollo Center",
+        "office": "coworking",
+        "opening_hours": "24/7",
+        "phone": "+55 12 3308 9671",
+        "ref": "31",
+        "website": "https://www.oshi.com.br/oshisjc/"
+      },
+      "lat": -23.199553,
+      "lon": -45.8951578
+    },
+    {
+      "type": "node",
+      "id": 6932166625,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "40",
+        "addr:postcode": "12246-020",
+        "addr:street": "Rua dos Piquirões",
+        "addr:suburb": "Parque Residencial Aquarius",
+        "contact:instagram": "https://www.instagram.com/workflexcoworking/",
+        "contact:whatsapp": "+55 12 2012 5000",
+        "internet_access": "yes",
+        "name": "Workflex",
+        "office": "coworking",
+        "phone": "+55 12 2012 5000",
+        "ref": "312",
+        "website": "https://www.meuworkflex.com.br/"
+      },
+      "lat": -23.2149312,
+      "lon": -45.9089249
+    },
+    {
+      "type": "node",
+      "id": 10916472299,
+      "tags": {
+        "addr:housenumber": "189A",
+        "addr:street": "Avenida Valville",
+        "name": "Flexpoint Office",
+        "office": "coworking"
+      },
+      "lat": -23.4480229,
+      "lon": -46.8945607
+    },
+    {
+      "type": "node",
+      "id": 10990133927,
+      "tags": {
+        "addr:floor": "7",
+        "check_date": "2023-06-19",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Ibrawork Open Innovation",
+        "office": "coworking"
+      },
+      "lat": -23.5595237,
+      "lon": -46.661378
+    },
+    {
+      "type": "node",
+      "id": 10992121087,
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Rua Alceu Wamosy",
+        "check_date": "2023-06-20",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Sextante Coworking",
+        "office": "coworking"
+      },
+      "lat": -23.5790948,
+      "lon": -46.6358129
+    },
+    {
+      "type": "node",
+      "id": 11125446805,
+      "tags": {
+        "addr:housenumber": "1705",
+        "addr:street": "Avenida Francisco Matarazzo",
+        "name": "Base Coworking",
+        "office": "coworking",
+        "phone": "+55 11 48004130",
+        "website": "https://basecoworking.space"
+      },
+      "lat": -23.5260407,
+      "lon": -46.6791122
+    },
+    {
+      "type": "node",
+      "id": 11592315634,
+      "tags": {
+        "name": "King Coworking",
+        "office": "coworking",
+        "wheelchair": "yes"
+      },
+      "lat": -22.8505136,
+      "lon": -47.0430163
+    },
+    {
+      "type": "node",
+      "id": 12879115834,
+      "tags": {
+        "name": "Escinter",
+        "office": "coworking"
+      },
+      "lat": -23.5548836,
+      "lon": -46.6887002
+    },
+    {
+      "type": "node",
+      "id": 13332644971,
+      "tags": {
+        "addr:housenumber": "239",
+        "addr:street": "Avenida Presidente Kennedy",
+        "name": "Borboleta",
+        "office": "coworking"
+      },
+      "lat": -23.5106525,
+      "lon": -47.4675743
+    },
+    {
+      "type": "node",
+      "id": 13338904567,
+      "tags": {
+        "name": "gowork",
+        "office": "coworking"
+      },
+      "lat": -23.5802293,
+      "lon": -46.6820644
+    },
+    {
+      "type": "node",
+      "id": 13338911083,
+      "tags": {
+        "name": "youw",
+        "office": "coworking"
+      },
+      "lat": -23.5725607,
+      "lon": -46.6894981
+    },
+    {
+      "type": "node",
+      "id": 13790916285,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "622",
+        "addr:postcode": "12240-570",
+        "addr:street": "Avenida da Aclimação",
+        "addr:suburb": "Jardim Alvorada",
+        "name": "Espaço Sequoia",
+        "office": "coworking",
+        "website": "https://espacosequoiaeventos.wixsite.com/home"
+      },
+      "lat": -23.2252105,
+      "lon": -45.9128833
+    },
+    {
+      "type": "node",
+      "id": 13854603094,
+      "tags": {
+        "check_date": "2026-05-20",
+        "fee": "no",
+        "level": "0",
+        "name": "Grand Plaza Work",
+        "office": "coworking",
+        "wheelchair": "yes"
+      },
+      "lat": -23.6486149,
+      "lon": -46.5317562
+    },
+    {
+      "type": "node",
+      "id": 14212062972,
+      "tags": {
+        "name": "It Coworking",
+        "office": "coworking"
+      },
+      "lat": -22.1228777,
+      "lon": -51.3915472
+    },
+    {
+      "type": "node",
+      "id": 14256937323,
+      "tags": {
+        "check_date": "2026-10-05",
+        "contact:facebook": "https://www.facebook.com/innovarecoworkvinhedo/",
+        "contact:instagram": "innovarecoworkvinhedo",
+        "email": "contato@innovarecoworking.com.br",
+        "name": "Innovare Cowork",
+        "office": "coworking",
+        "phone": "+55 19 97411 8954",
+        "website": "https://innovarecoworking.com.br/"
+      },
+      "lat": -23.0382352,
+      "lon": -46.9816884
+    },
+    {
+      "type": "way",
+      "id": 334734582,
+      "tags": {
+        "amenity": "coworking_space",
+        "building": "office",
+        "height": "9.08",
+        "name": "Workspace",
+        "phone": "+55 11 91644-3407"
+      },
+      "center": {
+        "lat": -23.560178,
+        "lon": -46.6748277
+      }
+    },
+    {
+      "type": "way",
+      "id": 450156506,
+      "tags": {
+        "addr:city": "São Paulo",
+        "addr:housenumber": "576",
+        "addr:postcode": "05415-040",
+        "addr:street": "Rua Mateus Grou",
+        "building": "yes",
+        "description": "Coworking da B2Mamy Aceleradora, focada em mães que querem empreender ou voltar ao mercado de trabalho para serem líderes e livres economicamente.",
+        "height": "3.027",
+        "internet_access": "wlan",
+        "name": "Casa B2Mamy",
+        "office": "coworking",
+        "opening_hours": "Mo-Fr 09:00-18:00",
+        "phone": "+55 11 98929 9531",
+        "source": "pmsp",
+        "website": "https://www.b2mamy.com.br/"
+      },
+      "center": {
+        "lat": -23.5612312,
+        "lon": -46.6860162
+      }
+    },
+    {
+      "type": "way",
+      "id": 450169186,
+      "tags": {
+        "addr:city": "São Paulo",
+        "addr:housenumber": "580",
+        "addr:postcode": "05428-010",
+        "addr:street": "Rua Sumidouro",
+        "addr:suburb": "Pinheiros",
+        "building": "commercial",
+        "fee": "no",
+        "height": "18.64",
+        "historic": "power",
+        "historic:power": "plant",
+        "historic:power:plant:source": "waste",
+        "internet_access": "wlan",
+        "name": "Teia Green Sampa",
+        "office": "coworking",
+        "opening_hours": "Mo-Fr 08:00-19:00",
+        "operator": "Prefeitura de São Paulo",
+        "operator:wikidata": "Q10351100",
+        "source": "pmsp",
+        "website": "https://adesampa.com.br/teia/work/teia-green-sampa/"
+      },
+      "center": {
+        "lat": -23.5642099,
+        "lon": -46.7011672
+      }
+    },
+    {
+      "type": "way",
+      "id": 558480248,
+      "tags": {
+        "addr:city": "Vinhedo",
+        "addr:housenumber": "250",
+        "addr:street": "Rua Célia P. Monteiro",
+        "building": "yes",
+        "name": "Unique Building Offices",
+        "office": "coworking",
+        "phone": "38766900"
+      },
+      "center": {
+        "lat": -23.0369242,
+        "lon": -46.9866309
+      }
+    },
+    {
+      "type": "way",
+      "id": 614283374,
+      "tags": {
+        "amenity": "coworking_space",
+        "building": "house",
+        "contact:facebook": "https://www.facebook.com/globallabsbr/",
+        "email": "contato@globallabs.ventures",
+        "name": "Global Labs",
+        "opening_hours": "Mo-Fr 08:00-23:00",
+        "phone": "+55 16 98123-3668",
+        "website": "https://globallabs.ventures/"
+      },
+      "center": {
+        "lat": -21.7976837,
+        "lon": -48.1745884
+      }
+    },
+    {
+      "type": "way",
+      "id": 638633401,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "35",
+        "addr:postcode": "12243-380",
+        "addr:street": "Praça Chuí",
+        "addr:suburb": "Vila Ema",
+        "building": "office",
+        "building:levels": "1",
+        "check_date": "2024-04-23",
+        "contact:email": "co-necta@co-necta.net",
+        "contact:facebook": "http://www.facebook.com/conectacoworking",
+        "contact:instagram": "https://www.instagram.com/conectacoworking/",
+        "contact:mobile": "+55 11 99322 9749",
+        "contact:phone": "+55 12 3307 7518",
+        "contact:website": "https://co-necta.com",
+        "name": "Co-necta Coworking",
+        "office": "coworking",
+        "roof:levels": "0"
+      },
+      "center": {
+        "lat": -23.2073633,
+        "lon": -45.8977508
+      }
+    },
+    {
+      "type": "way",
+      "id": 638633572,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "173",
+        "addr:postcode": "12243-060",
+        "addr:street": "Rua José Francisco Alves",
+        "addr:suburb": "Vila Ema",
+        "building": "commercial",
+        "name": "Vilinha",
+        "office": "coworking"
+      },
+      "center": {
+        "lat": -23.2062037,
+        "lon": -45.9023996
+      }
+    },
+    {
+      "type": "way",
+      "id": 659590451,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "181",
+        "addr:postcode": "12243-840",
+        "addr:street": "Rua Coronel José Domingues de Vasconcelos",
+        "addr:suburb": "Vila Adyana",
+        "building": "commercial",
+        "building:levels": "1",
+        "check_date": "2025-09-09",
+        "contact:whatsapp": "+55 12 98231 5373",
+        "email": "contato@loasicoworking.com.br",
+        "internet_access": "yes",
+        "name": "L'Oasi Coworking",
+        "office": "coworking",
+        "opening_hours": "Mo-Fr 08:00-20:00; Sa 09:00-13:00",
+        "phone": "+55 12 3797 2012",
+        "website": "https://loasicoworking.com.br"
+      },
+      "center": {
+        "lat": -23.1960432,
+        "lon": -45.892789
+      }
+    },
+    {
+      "type": "way",
+      "id": 724162823,
+      "tags": {
+        "addr:city": "São José dos Campos",
+        "addr:housenumber": "53",
+        "addr:postcode": "12216-630",
+        "addr:street": "Avenida Lisboa",
+        "addr:suburb": "Jardim Augusta",
+        "building": "yes",
+        "building:levels": "2",
+        "contact:facebook": "https://www.facebook.com/campusgirassol",
+        "contact:instagram": "https://www.instagram.com/campusgirassolcoworking/",
+        "contact:whatsapp": "+55 12 99733 0258",
+        "email": "contato@campusgirassol.com.br",
+        "fee": "yes",
+        "internet_access": "yes",
+        "name": "Campus Girassol",
+        "office": "coworking",
+        "opening_hours": "Mo-Fr 09:00-19:00",
+        "phone": "+55 12 99733 0258",
+        "website": "https://www.campusgirassol.com.br/"
+      },
+      "center": {
+        "lat": -23.1980041,
+        "lon": -45.8830276
+      }
+    },
+    {
+      "type": "way",
+      "id": 1047741184,
+      "tags": {
+        "addr:city": "Campinas",
+        "addr:housenumber": "129",
+        "addr:street": "Rua José Lins do Rego",
+        "addr:suburb": "Parque Alto Taquaral",
+        "building": "yes",
+        "name": "Grand Hub",
+        "office": "coworking",
+        "source": "microsoft/BuildingFootprints",
+        "website": "https://grandhub.com.br/"
+      },
+      "center": {
+        "lat": -22.8649933,
+        "lon": -47.0525028
+      }
+    },
+    {
+      "type": "way",
+      "id": 1209443684,
+      "tags": {
+        "addr:city": "Descalvado",
+        "addr:postcode": "13690-000",
+        "addr:street": "Rua Nicolau Antônio Lobo",
+        "name": "Espaço Empresarial",
+        "office": "coworking"
+      },
+      "center": {
+        "lat": -21.9106281,
+        "lon": -47.6208772
+      }
+    },
+    {
+      "type": "way",
+      "id": 1500323992,
+      "tags": {
+        "building": "yes",
+        "name": "Área p/ 160 pessoas",
+        "office": "coworking"
+      },
+      "center": {
+        "lat": -23.6439836,
+        "lon": -46.7205353
+      }
+    },
+    {
+      "type": "way",
+      "id": 1503798058,
+      "tags": {
+        "addr:street": "Avenida Zélia de Lima Rosa",
+        "building": "yes",
+        "name": "Think Tech & Coworking",
+        "office": "coworking"
+      },
+      "center": {
+        "lat": -23.2937699,
+        "lon": -47.6508295
+      }
+    },
+    {
+      "type": "way",
+      "id": 1504083399,
+      "tags": {
+        "addr:housenumber": "300",
+        "addr:street": "Rua Benedito Rodrigues de Melo",
+        "name": "Casa da Juventude Wiliam Paulo Venâncio Pereira",
+        "office": "coworking",
+        "operator": "Secretaria de Eventos, Juventude e Turismo"
+      },
+      "center": {
+        "lat": -23.2933492,
+        "lon": -47.6491209
+      }
+    }
+  ]
+}

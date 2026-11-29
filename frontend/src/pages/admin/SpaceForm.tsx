@@ -90,7 +90,7 @@ const fromSpace = (s: Space): FormState => ({
     description: s.description ?? '',
     capacity: s.capacity !== null ? String(s.capacity) : '',
     zip_code: s.zip_code ?? '',
-    street: s.street,
+    street: s.street ?? '',
     number: s.number ?? '',
     complement: s.complement ?? '',
     neighborhood: s.neighborhood ?? '',
@@ -118,7 +118,7 @@ const toPayload = (f: FormState): SpacePayload => ({
     description: orNull(f.description),
     capacity: f.capacity.trim() ? Number(f.capacity) : null,
     zip_code: orNull(f.zip_code),
-    street: f.street.trim(),
+    street: orNull(f.street),
     number: orNull(f.number),
     complement: orNull(f.complement),
     neighborhood: orNull(f.neighborhood),
@@ -147,7 +147,7 @@ function validate(f: FormState): Errors {
         add('capacity', 'Informe um número inteiro maior que zero.')
     if (f.zip_code.trim() && !/^\d{5}-?\d{3}$/.test(f.zip_code.trim()))
         add('zip_code', 'CEP inválido. Use o formato 00000-000.')
-    if (!f.street.trim()) add('street', 'Informe a rua.')
+    if (f.booking_enabled && !f.street.trim()) add('street', 'Informe a rua.')
     if (!f.city.trim()) add('city', 'Informe a cidade.')
     if (!f.state) add('state', 'Informe o estado.')
 
