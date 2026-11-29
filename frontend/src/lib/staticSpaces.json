@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "booking_enabled": false,
     "name": "WeWork Paulista 1374",
     "street": "Avenida Paulista",
     "number": "1374",
@@ -18,6 +19,7 @@
   },
   {
     "id": 2,
+    "booking_enabled": false,
     "name": "WeWork Nações Unidas 12901",
     "street": "Avenida das Nações Unidas",
     "number": "12901",
@@ -36,6 +38,7 @@
   },
   {
     "id": 3,
+    "booking_enabled": false,
     "name": "WeWork Faria Lima 4055",
     "street": "Avenida Brigadeiro Faria Lima",
     "number": "4055",
@@ -50,6 +53,7 @@
   },
   {
     "id": 4,
+    "booking_enabled": false,
     "name": "Regus Torre João Salem",
     "street": "Avenida Paulista",
     "number": "1079",
@@ -62,6 +66,7 @@
   },
   {
     "id": 5,
+    "booking_enabled": false,
     "name": "Spaces Alameda Santos",
     "street": "Alameda Santos",
     "number": "200",
@@ -79,6 +84,7 @@
   },
   {
     "id": 6,
+    "booking_enabled": false,
     "name": "Locus Coworking Avenida Paulista",
     "street": "Avenida Paulista",
     "number": "777",
@@ -90,6 +96,7 @@
   },
   {
     "id": 7,
+    "booking_enabled": false,
     "name": "CIVI-CO / Impact Hub São Paulo",
     "street": "Rua Doutor Virgílio de Carvalho Pinto",
     "number": "445",
@@ -104,6 +111,7 @@
   },
   {
     "id": 8,
+    "booking_enabled": false,
     "name": "Cubo Itaú",
     "street": "Alameda Vicente Pinzon",
     "number": "54",
@@ -114,6 +122,7 @@
   },
   {
     "id": 9,
+    "booking_enabled": false,
     "name": "Teia Centro",
     "street": "Rua Doutor Bráulio Gomes",
     "number": "139",
@@ -132,6 +141,7 @@
   },
   {
     "id": 10,
+    "booking_enabled": false,
     "name": "Teia Taipas",
     "street": "Rua Diógenes Dourado",
     "number": "101",
@@ -146,6 +156,7 @@
   },
   {
     "id": 11,
+    "booking_enabled": false,
     "name": "Biblioteca Mário de Andrade — Sala de Estudos",
     "street": "Rua da Consolação",
     "number": "94",

@@ -4,7 +4,7 @@ import type { DaySchedule, Paginated, Space, SpaceFilters } from './spaces'
 import catalog from './staticSpaces.json'
 
 type Hours = Pick<DaySchedule, 'from' | 'to'>
-type CatalogEntry = Pick<Space, 'id' | 'name' | 'description' | 'street' | 'number' | 'neighborhood'> &
+type CatalogEntry = Pick<Space, 'id' | 'name' | 'description' | 'street' | 'number' | 'neighborhood' | 'booking_enabled'> &
     Partial<Pick<Space, 'zip_code' | 'complement' | 'hourly_price' | 'daily_price' | 'monthly_price' | 'is_free' | 'amenities'>> & {
         source_url: string
         weekday_hours?: Hours

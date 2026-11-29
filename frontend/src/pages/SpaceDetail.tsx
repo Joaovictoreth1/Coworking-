@@ -385,17 +385,19 @@ export default function SpaceDetail({ id }: { id: number }) {
                         )}
 
                         <div className="grid gap-8 md:grid-cols-2">
-                            {(!STATIC_MODE || space.opening_hours.length > 0) && (
-                                <section>
-                                    <h2 className="font-display text-xl font-semibold text-slate-900">
-                                        Horário de funcionamento
-                                    </h2>
-                                    <div className="mt-4">
+                            <section>
+                                <h2 className="font-display text-xl font-semibold text-slate-900">
+                                    Horário de funcionamento
+                                </h2>
+                                <div className="mt-4">
+                                    {space.booking_enabled === false && !space.opening_hours.some((day) => day.enabled) ? (
+                                        <p className="text-sm text-slate-600">Consulte o site oficial.</p>
+                                    ) : (
                                         <ScheduleList schedule={space.opening_hours} offLabel="Fechado" />
-                                    </div>
-                                </section>
-                            )}
-                            {!STATIC_MODE && (
+                                    )}
+                                </div>
+                            </section>
+                            {!STATIC_MODE && space.booking_enabled !== false && (
                                 <section>
                                     <h2 className="font-display text-xl font-semibold text-slate-900">
                                         Disponível para locação
@@ -416,17 +418,25 @@ export default function SpaceDetail({ id }: { id: number }) {
                         )}
                     </article>
 
-                    {STATIC_MODE ? (
+                    {STATIC_MODE || space.booking_enabled === false ? (
                         <aside className="self-start space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
-                            <h2 className="font-display text-xl font-semibold text-slate-900">Visita e valores</h2>
-                            <p className="text-sm text-slate-600">{STATIC_NOTICE}</p>
-                            {space.is_free && <p className="text-sm font-semibold text-emerald-700">Acesso gratuito</p>}
-                            {priceList(space).map((price) => (
-                                <p key={price.key} className="text-sm">A partir de {formatBRL(price.value)}{price.unit}</p>
-                            ))}
+                            <h2 className="font-display text-xl font-semibold text-slate-900">
+                                {STATIC_MODE
+                                    ? 'Visita e valores'
+                                    : space.source_url ? 'Reservas apenas pelo site oficial' : 'Reservas indisponíveis pela plataforma'}
+                            </h2>
+                            {STATIC_MODE && (
+                                <>
+                                    <p className="text-sm text-slate-600">{STATIC_NOTICE}</p>
+                                    {space.is_free && <p className="text-sm font-semibold text-emerald-700">Acesso gratuito</p>}
+                                    {priceList(space).map((price) => (
+                                        <p key={price.key} className="text-sm">A partir de {formatBRL(price.value)}{price.unit}</p>
+                                    ))}
+                                </>
+                            )}
                             {space.source_url && (
                                 <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">
-                                    Confirmar informações no site oficial
+                                    {STATIC_MODE ? 'Confirmar informações no site oficial' : 'Visitar site oficial'}
                                 </a>
                             )}
                         </aside>

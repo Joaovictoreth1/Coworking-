@@ -166,23 +166,17 @@ class BookingService
      */
     public function createBooking(User $user, Space $space, array $data): Booking
     {
-        if (! $space->is_active) {
-            throw ValidationException::withMessages([
-                'space_id' => ['Este espaço está temporariamente inativo para reservas.'],
-            ]);
-        }
-
         $startTime = Carbon::parse($data['start_time']);
         $endTime = Carbon::parse($data['end_time']);
-
-        // Valida data passada e horário de funcionamento
-        $this->validateNotInPast($startTime);
-        $this->validateWorkingHours($space, $startTime, $endTime);
-
         $startUtc = $startTime->copy()->utc();
         $endUtc = $endTime->copy()->utc();
 
-        return DB::transaction(function () use ($user, $space, $startUtc, $endUtc, $data) {
+        return DB::transaction(function () use ($user, $space, $startTime, $endTime, $startUtc, $endUtc, $data) {
+            $space = Space::query()->whereKey($space->id)->lockForUpdate()->firstOrFail();
+            $this->validateBookableSpace($space);
+            $this->validateNotInPast($startTime);
+            $this->validateWorkingHours($space, $startTime, $endTime);
+
             // Previne Race Condition com Lock Pessimista
             DB::table('bookings')
                 ->where('space_id', $space->id)
@@ -206,6 +200,21 @@ class BookingService
                 'notes' => $data['notes'] ?? null,
             ]);
         });
+    }
+
+    public function validateBookableSpace(Space $space): void
+    {
+        if (! $space->is_active) {
+            throw ValidationException::withMessages([
+                'space_id' => ['Este espaço está temporariamente inativo para reservas.'],
+            ]);
+        }
+
+        if (! $space->booking_enabled) {
+            throw ValidationException::withMessages([
+                'space_id' => [Space::CATALOG_BOOKING_MESSAGE],
+            ]);
+        }
     }
 
     /**

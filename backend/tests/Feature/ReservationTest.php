@@ -134,6 +134,17 @@ class ReservationTest extends TestCase
         $this->postJson("/api/spaces/{$this->space->id}/reservations", $this->hourly())->assertUnauthorized();
     }
 
+    public function test_catalog_only_space_rejects_reservations_in_an_otherwise_available_slot(): void
+    {
+        $this->space->update(['booking_enabled' => false]);
+
+        $this->book(User::factory()->create(), $this->hourly())
+            ->assertUnprocessable()
+            ->assertJsonPath('message', Space::CATALOG_BOOKING_MESSAGE);
+
+        $this->assertDatabaseCount('reservations', 0);
+    }
+
     public function test_customer_cannot_cancel_close_to_start_but_manager_can(): void
     {
         $customer = User::factory()->create();
