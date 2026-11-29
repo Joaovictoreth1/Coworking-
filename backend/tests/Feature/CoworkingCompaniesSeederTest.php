@@ -29,6 +29,16 @@ class CoworkingCompaniesSeederTest extends TestCase
         $this->assertDatabaseCount('users', 1);
         $this->assertDatabaseCount('spaces', 11);
         $this->assertEquals(214, $space->fresh()->daily_price);
+        $this->assertSame(11, Space::where('booking_enabled', false)->count());
+        $this->assertNull($space->fresh()->opening_hours);
+
+        $teia = $admin->spaces()->where('name', 'Teia Centro')->firstOrFail();
+        $this->getJson("/api/spaces/{$teia->id}")
+            ->assertOk()
+            ->assertJsonPath('data.booking_enabled', false)
+            ->assertJsonPath('data.source_url', 'https://adesampa.com.br/teia/work/centro/')
+            ->assertJsonPath('data.opening_hours.1.from', '09:00')
+            ->assertJsonPath('data.opening_hours.1.to', '17:00');
 
         $this->getJson('/api/spaces?price_type=free&q=Teia')
             ->assertOk()
@@ -63,6 +73,7 @@ class CoworkingCompaniesSeederTest extends TestCase
         $this->assertEquals(180, $current->daily_price);
         $this->assertSame($space->opening_hours, $current->opening_hours);
         $this->assertSame($space->availability, $current->availability);
+        $this->assertTrue($current->booking_enabled);
     }
 
     public function test_catalogue_requires_an_existing_administrator(): void

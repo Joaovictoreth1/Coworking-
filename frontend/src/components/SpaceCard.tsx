@@ -69,6 +69,11 @@ export default function SpaceCard({
                                 Hoje {todayHours}
                             </span>
                         )}
+                        {space.booking_enabled === false && (
+                            <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
+                                Catálogo
+                            </span>
+                        )}
                     </div>
                 </div>
 

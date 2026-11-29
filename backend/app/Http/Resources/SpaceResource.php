@@ -31,6 +31,8 @@ class SpaceResource extends JsonResource
             'daily_price' => $this->daily_price !== null ? (float) $this->daily_price : null,
             'monthly_price' => $this->monthly_price !== null ? (float) $this->monthly_price : null,
             'is_free' => (bool) $this->is_free,
+            'booking_enabled' => $this->booking_enabled,
+            'source_url' => $this->source_url,
 
             // Preenchidos por Space::withStats(); sem isso, ficam nulos/zerados.
             'rating_avg' => ($avg = ($this->resource->getAttributes()['reviews_avg_rating'] ?? null)) !== null ? round((float) $avg, 1) : null,
