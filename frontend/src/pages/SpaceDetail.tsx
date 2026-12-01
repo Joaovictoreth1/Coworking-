@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import { BookingWidget } from '../components/BookingWidget'
 import ComponentBody from '../components/ComponentBody'
 import FavoriteButton from '../components/FavoriteButton'
 import {
-    ArrowLeftIcon,
     CheckIcon,
     ChevronLeftIcon,
     ChevronRightIcon,
@@ -13,9 +14,14 @@ import {
 } from '../components/icons'
 import Reviews from '../components/Reviews'
 import { Skeleton } from '../components/Skeleton'
+import SpaceMap from '../components/SpaceMap'
 import { Stars } from '../components/StarRating'
 import { ApiError } from '../lib/api'
+import { catalogHash, catalogQueryKey, emptyCatalogFilters, loadCatalog, normalize } from '../lib/catalogDiscovery'
 import { useFavoriteToggle } from '../lib/favorites'
+import { toggleLocalFavorite, useLocalFavorites } from '../lib/localFavorites'
+import { mapLocations } from '../lib/mapLocations'
+import { openingStatus } from '../lib/openingStatus'
 import { href } from '../lib/route'
 import { getSpaceGallery } from '../lib/spaceImages'
 import {
@@ -34,49 +40,68 @@ import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
 import { secondaryButton } from '../lib/ui'
 import { useToastStore } from '../store/useToastStore'
 
-function ScheduleList({ schedule, offLabel }: { schedule: DaySchedule[]; offLabel: string }) {
-    const today = new Date().getDay()
+function ScheduleList({ schedule, offLabel, today, label }: { schedule: DaySchedule[]; offLabel: string; today: number; label: string }) {
     return (
-        <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table aria-label={label} className="w-full text-sm">
+            <thead className="sr-only"><tr><th scope="col">Dia</th><th scope="col">Horário</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">
             {WEEKDAYS.map(({ day, label }) => {
                 const entry = schedule.find((d) => d.day === day)
                 const open = entry?.enabled
                 const isToday = day === today
                 return (
-                    <li
+                    <tr
                         key={day}
-                        className={`flex items-center justify-between px-4 py-2.5 text-sm ${
-                            isToday ? 'bg-indigo-50/60' : ''
-                        }`}
+                        className={isToday ? 'bg-indigo-50/60' : ''}
                     >
-                        <span className="flex items-center gap-2">
+                        <th scope="row" className="px-3 py-2.5 text-left font-normal">
                             <span className={open || isToday ? 'font-medium text-slate-900' : 'text-slate-500'}>
                                 {label}
                             </span>
                             {isToday && (
-                                <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                                <span className="ml-2 inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
                                     Hoje
                                 </span>
                             )}
-                        </span>
-                        <span className={open ? 'font-medium text-slate-900' : 'text-slate-500'}>
+                        </th>
+                        <td className={`px-3 py-2.5 text-right ${open ? 'font-medium text-slate-900' : 'text-slate-600'}`}>
                             {open && entry ? `${entry.from} às ${entry.to}` : offLabel}
-                        </span>
-                    </li>
+                        </td>
+                    </tr>
                 )
             })}
-        </ul>
+            </tbody>
+        </table>
+        </div>
     )
 }
 
 export default function SpaceDetail({ id }: { id: number }) {
+    const { user } = useAuth()
+    const queryClient = useQueryClient()
+    const queryKey = useMemo(() => catalogQueryKey(user?.id), [user?.id])
     const [space, setSpace] = useState<Space | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [reloadKey, setReloadKey] = useState(0)
     const [active, setActive] = useState(0)
     const [lightboxOpen, setLightboxOpen] = useState(false)
+    const [now, setNow] = useState(() => new Date())
     const addToast = useToastStore((s) => s.addToast)
+    const localFavorites = useLocalFavorites()
+    const useLocal = STATIC_MODE || !user
+    const mapSpaces = useMemo(() => space ? [space] : [], [space])
+    const relatedQuery = useQuery({ queryKey, queryFn: loadCatalog, staleTime: 60_000, enabled: !!space?.city })
+    const related = space ? relatedQuery.data?.filter((other) => other.id !== id && normalize(other.city) === normalize(space.city)).slice(0, 3) ?? [] : []
+    const status = space && openingStatus(space.opening_hours, space.timezone, now)
+    const location = mapLocations(mapSpaces)[0]
+    const destination = location ? `${location.latitude},${location.longitude}` : space?.street ? formatAddress(space) : null
+
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(new Date()), 30_000)
+        return () => window.clearInterval(timer)
+    }, [])
 
     useEffect(() => {
         let cancelled = false
@@ -107,9 +132,12 @@ export default function SpaceDetail({ id }: { id: number }) {
         }
     }, [id, reloadKey])
 
-    const applyFavorite = useCallback((_id: number, favorite: boolean) => {
+    const applyFavorite = useCallback((spaceId: number, favorite: boolean) => {
         setSpace((s) => (s ? { ...s, is_favorite: favorite } : s))
-    }, [])
+        queryClient.setQueryData<Space[]>(queryKey, (previous) =>
+            previous?.map((item) => item.id === spaceId ? { ...item, is_favorite: favorite } : item),
+        )
+    }, [queryClient, queryKey])
     const favorites = useFavoriteToggle(applyFavorite)
 
     // Mantém a nota do cabeçalho em sincronia quando a pessoa avalia ou apaga a avaliação
@@ -149,8 +177,8 @@ export default function SpaceDetail({ id }: { id: number }) {
             try {
                 await navigator.share({ title: space.name, url })
                 return
-            } catch {
-                // Usuário cancelou ou navegador recusou -> cai no fallback de copiar
+            } catch (error) {
+                if (error instanceof DOMException && error.name === 'AbortError') return
             }
         }
         try {
@@ -163,13 +191,19 @@ export default function SpaceDetail({ id }: { id: number }) {
 
     return (
         <ComponentBody>
-            <a
-                href={href('home')}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-indigo-600"
-            >
-                <ArrowLeftIcon className="h-4 w-4" />
-                Todos os locais
-            </a>
+            <nav aria-label="Caminho de navegação" className="text-sm text-slate-700">
+                <ol className="flex flex-wrap items-center gap-2">
+                    <li><a href={href('home')} className="font-medium hover:underline">Todos os locais</a></li>
+                    {space && (
+                        <>
+                            <li aria-hidden="true">/</li>
+                            <li><a href={catalogHash({ search: '', filters: { ...emptyCatalogFilters, city: space.city }, page: 1, view: 'list' })} className="font-medium hover:underline">{space.city}</a></li>
+                            <li aria-hidden="true">/</li>
+                            <li aria-current="page" className="font-semibold text-slate-900">{space.name}</li>
+                        </>
+                    )}
+                </ol>
+            </nav>
 
             {loading && (
                 <div
@@ -244,7 +278,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                         )}
                                     </p>
                                 </div>
-                                <div className="flex shrink-0 items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                     <button
                                         type="button"
                                         onClick={handleShare}
@@ -252,13 +286,11 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     >
                                         Compartilhar
                                     </button>
-                                    {!STATIC_MODE && (
-                                        <FavoriteButton
-                                            variant="full"
-                                            active={space.is_favorite}
-                                            onToggle={() => favorites.toggle(space)}
-                                        />
-                                    )}
+                                    <FavoriteButton
+                                        variant="full"
+                                        active={useLocal ? localFavorites.has(space.id) : space.is_favorite}
+                                        onToggle={() => useLocal ? toggleLocalFavorite(space.id) : favorites.toggle(space)}
+                                    />
                                 </div>
                             </div>
                             {favorites.error && (
@@ -268,14 +300,6 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     </Alert>
                                 </div>
                             )}
-                            <p className="mt-3 flex items-start gap-1.5 text-slate-600">
-                                <MapPinIcon className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
-                                <span>
-                                    {formatAddress(space)}
-                                    {space.complement ? ` · ${space.complement}` : ''}
-                                    {space.zip_code ? ` · CEP ${space.zip_code}` : ''}
-                                </span>
-                            </p>
                             {space.capacity !== null && (
                                 <p className="mt-1 flex items-center gap-1.5 text-slate-600">
                                     <UserIcon className="h-4 w-4 shrink-0 text-slate-400" />
@@ -410,16 +434,39 @@ export default function SpaceDetail({ id }: { id: number }) {
                             </section>
                         )}
 
+                        <section className="space-y-3">
+                            <h2 className="font-display text-xl font-semibold text-slate-900">Endereço</h2>
+                            <p className="flex items-start gap-1.5 text-slate-700">
+                                <MapPinIcon className="mt-1 h-4 w-4 shrink-0 text-indigo-700" />
+                                <span>
+                                    {formatAddress(space)}
+                                    {space.complement ? ` · ${space.complement}` : ''}
+                                    {space.zip_code ? ` · CEP ${space.zip_code}` : ''}
+                                </span>
+                            </p>
+                            {destination && (
+                                <a className={secondaryButton} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}>
+                                    Como chegar
+                                </a>
+                            )}
+                            <SpaceMap spaces={mapSpaces} mini />
+                        </section>
+
                         <div className="grid gap-8 md:grid-cols-2">
                             <section>
                                 <h2 className="font-display text-xl font-semibold text-slate-900">
                                     Horário de funcionamento
                                 </h2>
                                 <div className="mt-4">
-                                    {space.booking_enabled === false && !space.opening_hours.some((day) => day.enabled) ? (
+                                    {status?.open == null ? (
                                         <p className="text-sm text-slate-600">Consulte o site oficial.</p>
                                     ) : (
-                                        <ScheduleList schedule={space.opening_hours} offLabel="Fechado" />
+                                        <>
+                                            <p role="status" className={`mb-2 text-sm font-semibold ${status.open ? 'text-emerald-800' : 'text-slate-700'}`}>
+                                                {status.open ? 'Aberto agora' : 'Fechado agora'}
+                                            </p>
+                                            <ScheduleList schedule={space.opening_hours} today={status.day} offLabel="Fechado" label="Horário de funcionamento" />
+                                        </>
                                     )}
                                 </div>
                             </section>
@@ -429,12 +476,26 @@ export default function SpaceDetail({ id }: { id: number }) {
                                         Disponível para locação
                                     </h2>
                                     <div className="mt-4">
-                                        <ScheduleList schedule={space.availability} offLabel="Indisponível" />
+                                        <ScheduleList schedule={space.availability} today={status?.day ?? -1} offLabel="Indisponível" label="Disponibilidade para locação" />
                                     </div>
                                 </section>
                             )}
                         </div>
 
+                        {related.length > 0 && (
+                            <section>
+                                <h2 className="font-display text-xl font-semibold text-slate-900">Mais espaços em {space.city}</h2>
+                                <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+                                    {related.map((other) => (
+                                        <li key={other.id}>
+                                            <a className="block h-full rounded-xl border border-slate-200 p-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50" href={href('space', other.id)}>
+                                                {other.name}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
                         {!STATIC_MODE && (
                             <Reviews
                                 spaceId={space.id}
@@ -462,13 +523,17 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     ))}
                                 </>
                             )}
-                            {space.source_url && (
-                                <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">
-                                    {space.osm_ref ? 'Consultar fonte do local' : 'Confirmar informações no site oficial'}
-                                </a>
+                            {((space.source_url && !space.osm_ref) || space.catalog_details?.instagram) && (
+                                <section aria-labelledby="space-contacts" className="space-y-1">
+                                    <h3 id="space-contacts" className="text-sm font-semibold text-slate-900">Contatos</h3>
+                                    <ul className="space-y-1 text-sm font-semibold text-indigo-700">
+                                        {space.source_url && !space.osm_ref && <li><a href={space.source_url} className="underline">Confirmar informações no site oficial</a></li>}
+                                        {space.catalog_details?.instagram && <li><a href={space.catalog_details.instagram} className="underline">Instagram</a></li>}
+                                    </ul>
+                                </section>
                             )}
-                            {space.catalog_details?.instagram && (
-                                <p><a href={space.catalog_details.instagram} className="text-sm font-semibold text-indigo-700 underline">Instagram</a></p>
+                            {space.source_url && space.osm_ref && (
+                                <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">Consultar fonte do local</a>
                             )}
                             {!!space.catalog_details?.sources.length && (
                                 <details className="text-xs text-slate-600">

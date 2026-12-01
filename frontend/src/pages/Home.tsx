@@ -6,6 +6,7 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from '../com
 import { SpaceCardSkeleton } from '../components/Skeleton'
 import SpaceCard from '../components/SpaceCard'
 import SpaceFilters from '../components/SpaceFilters'
+import SpaceMap from '../components/SpaceMap'
 import { useSpaceSearch } from '../hooks/useSpaceSearch'
 import { href } from '../lib/route'
 import { catalogHeroImage } from '../lib/spaceImages'
@@ -30,6 +31,7 @@ export default function Home() {
         search,
         setSearch,
         filters,
+        options,
         setFilters,
         clearFilters,
         clearAll,
@@ -42,6 +44,9 @@ export default function Home() {
         errorMessage,
         filtersOn,
         favorites,
+        matches,
+        view,
+        setView,
     } = useSpaceSearch()
     const catalogList = useRef<HTMLUListElement>(null)
 
@@ -61,7 +66,7 @@ export default function Home() {
 
         list.querySelectorAll('.catalog-card:not([data-revealed])').forEach((card) => observer.observe(card))
         return () => observer.disconnect()
-    }, [items, errorMessage, isLoading])
+    }, [items, errorMessage, isLoading, view])
 
     return (
         <ComponentBody>
@@ -211,13 +216,26 @@ export default function Home() {
             </section>
 
             <div className="mt-5">
-                <SpaceFilters value={filters} onChange={setFilters} onClear={clearFilters} />
+                <SpaceFilters value={filters} options={options} onChange={setFilters} onClear={clearFilters} />
             </div>
 
             <section aria-labelledby="spaces-results-heading" className="mt-6">
                 <h2 id="spaces-results-heading" className="sr-only">
                     Resultados da busca
                 </h2>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <p aria-live="polite" className="text-sm font-medium text-slate-700">
+                        {meta && `${meta.total} ${meta.total === 1 ? 'local' : 'locais'} ${filtersOn ? 'na busca' : 'no catálogo'}`}
+                    </p>
+                    <div role="group" aria-label="Visualização dos resultados" className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+                        {([['list', 'Lista'], ['map', 'Mapa']] as const).map(([key, label]) => (
+                            <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}
+                                className={`rounded-lg px-4 py-2 text-sm font-semibold ${view === key ? 'bg-indigo-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
                 {favorites.error && (
                     <div className="mb-4">
                         <Alert type="error" onClose={favorites.clearError}>
@@ -257,7 +275,7 @@ export default function Home() {
                         </p>
                         <p className="mt-2 text-slate-600">
                             {filtersOn
-                                ? 'Tente outro termo ou ajuste a faixa de preço.'
+                                ? 'Tente outro termo ou ajuste os filtros.'
                                 : 'Volte em breve.'}
                         </p>
                         {filtersOn && (
@@ -272,13 +290,8 @@ export default function Home() {
                     </div>
                 ) : (
                     <>
-                        {meta && (
+                        {filtersOn && (
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <p aria-live="polite" className="text-sm font-medium text-slate-600">
-                                    {meta.total} {meta.total === 1 ? 'local' : 'locais'}
-                                    {filtersOn ? ' encontrados' : ' disponíveis'}
-                                </p>
-                                {filtersOn && (
                                     <button
                                         type="button"
                                         onClick={clearAll}
@@ -286,10 +299,9 @@ export default function Home() {
                                     >
                                         Limpar busca e filtros
                                     </button>
-                                )}
                             </div>
                         )}
-                        <ul
+                        {view === 'map' ? <SpaceMap spaces={matches} /> : <ul
                             ref={catalogList}
                             aria-label="Lista de espaços"
                             className={`grid gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 ${
@@ -299,15 +311,15 @@ export default function Home() {
                         >
                             {items.map((space) => (
                                 <li key={space.id} className="catalog-card flex">
-                                    <SpaceCard space={space} onToggleFavorite={STATIC_MODE ? undefined : favorites.toggle} />
+                                    <SpaceCard space={space} onToggleFavorite={favorites.toggle} />
                                 </li>
                             ))}
-                        </ul>
+                        </ul>}
                     </>
                 )}
             </section>
 
-            {meta && meta.last_page > 1 && !errorMessage && (
+            {view === 'list' && meta && meta.last_page > 1 && !errorMessage && (
                 <nav
                     aria-label="Paginação"
                     className="mt-8 flex items-center justify-between gap-3 text-sm text-slate-600"
