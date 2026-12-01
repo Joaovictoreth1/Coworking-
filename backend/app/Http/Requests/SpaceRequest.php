@@ -3,25 +3,23 @@
 namespace App\Http\Requests;
 
 use App\Models\Space;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class SpaceRequest extends FormRequest
 {
     public function authorize(): bool
     {
         $user = $this->user();
-        if (! $user) {
-            return false;
-        }
+        $space = $this->route('space');
 
-        // Criação de espaços é restrita a administradores; na edição, o controller valida
-        // se o usuário é admin ou dono do espaço (retornando 404 para terceiros).
-        if ($this->route('space') !== null) {
+        if ($user !== null && $space instanceof Space) {
+            abort_unless($space->manageableBy($user), 404);
+
             return true;
         }
 
-        return $user->isAdmin();
+        return $user?->isAdmin() ?? false;
     }
 
     protected function prepareForValidation(): void
@@ -36,6 +34,7 @@ class SpaceRequest extends FormRequest
         }
     }
 
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         return [
@@ -68,6 +67,7 @@ class SpaceRequest extends FormRequest
         ];
     }
 
+    /** @return array<string, list<string>> */
     private function scheduleRules(string $field): array
     {
         // Horários (from/to) só são exigidos nos dias marcados: isso é conferido em after().
@@ -80,6 +80,7 @@ class SpaceRequest extends FormRequest
         ];
     }
 
+    /** @return list<\Closure(Validator): void> */
     public function after(): array
     {
         return [
@@ -186,6 +187,7 @@ class SpaceRequest extends FormRequest
                     "availability.$i.from",
                     'O local está fechado neste dia no horário de funcionamento.'
                 );
+
                 continue;
             }
 

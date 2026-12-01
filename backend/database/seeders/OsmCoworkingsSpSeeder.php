@@ -20,7 +20,12 @@ class OsmCoworkingsSpSeeder extends Seeder
             throw new RuntimeException('Crie um administrador com php artisan coworking:create-admin antes de importar o catálogo.');
         }
 
-        $snapshot = json_decode(file_get_contents(database_path('data/osm_coworkings_sp.json')), true, flags: JSON_THROW_ON_ERROR);
+        $json = file_get_contents(database_path('data/osm_coworkings_sp.json'));
+        if ($json === false) {
+            throw new RuntimeException('Não foi possível ler o catálogo do OpenStreetMap.');
+        }
+
+        $snapshot = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
         $curated = Space::query()->where('state', 'SP')->whereNull('osm_ref')
             ->where('description', 'like', '%'.CoworkingCompaniesSeeder::SOURCE_NOTICE.'%')->get();
         $imported = 0;
@@ -72,6 +77,7 @@ class OsmCoworkingsSpSeeder extends Seeder
         $this->command?->info("OpenStreetMap: {$imported} locais importados/atualizados, {$skipped} duplicatas do catálogo original.");
     }
 
+    /** @param array{name: string, street: ?string, number: ?string, lat: float, lon: float} $entry */
     private static function isDuplicate(Space $curated, array $entry, string $city): bool
     {
         if (self::key($curated->city) === self::key($city)) {
@@ -110,9 +116,12 @@ class OsmCoworkingsSpSeeder extends Seeder
             return null;
         }
 
-        return in_array(strtolower(parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true) ? $url : null;
+        $scheme = parse_url($url, PHP_URL_SCHEME);
+
+        return is_string($scheme) && in_array(strtolower($scheme), ['http', 'https'], true) ? $url : null;
     }
 
+    /** @return list<array{day: int, enabled: bool, from?: string, to?: string}>|null */
     private static function schedule(?string $hours): ?array
     {
         if ($hours === null) {

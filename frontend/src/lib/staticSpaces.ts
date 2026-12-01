@@ -21,6 +21,7 @@ const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEn
         complement: null,
         city: 'São Paulo',
         state: 'SP',
+        timezone: 'America/Sao_Paulo',
         hourly_price: null,
         daily_price: null,
         monthly_price: null,
