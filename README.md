@@ -76,7 +76,9 @@ O banco de dados já conta com seeders realistas contendo dezenas de espaços, f
 
 ### Opção 1: Via Docker Compose (Recomendado)
 
-Todo o ecossistema (Backend, Frontend, MySQL e PhpMyAdmin) sobe com um único comando:
+O comando inicia o frontend, o backend e o serviço MySQL. Com a configuração
+de exemplo (`backend/.env.example`), o Laravel usa **SQLite**: o MySQL fica
+disponível na rede interna do Compose, mas não é usado pelo backend por padrão.
 
 ```bash
 # Na raiz do projeto:
@@ -87,8 +89,21 @@ docker compose up -d
 |---|---|---|
 | **Frontend Web** | [http://localhost:5173](http://localhost:5173) | Interface React com Hot Reload |
 | **Backend API** | [http://localhost:8000](http://localhost:8000) | Servidor Laravel 13 |
-| **PhpMyAdmin** | [http://localhost:8081](http://localhost:8081) | Gerenciador do banco MySQL |
-| **MySQL Database** | `localhost:3306` | Banco de dados relacional |
+| **MySQL** | `db:3306` | Acessível apenas na rede interna do Compose; sem porta publicada no host |
+| **phpMyAdmin** (opcional) | [http://localhost:8081](http://localhost:8081) | Gerencia o MySQL interno, não o SQLite do Laravel |
+
+Para habilitar o phpMyAdmin, execute na raiz:
+
+```bash
+docker compose --profile tools up -d
+```
+
+Para usar o MySQL em vez de SQLite, copie `backend/.env.example` para
+`backend/.env` se o arquivo ainda não existir. Configure
+`DB_CONNECTION=mysql`, `DB_HOST=db` e `DB_PORT=3306`, além de
+`DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD` de acordo com o banco
+e o usuário do serviço `db`. Depois de salvar, reinicie o backend com
+`docker compose restart backend` para aplicar as migrations.
 
 ---
 
