@@ -43,7 +43,7 @@ class SpaceRequest extends FormRequest
             'capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],
 
             'zip_code' => ['nullable', 'regex:/^\d{5}-?\d{3}$/'],
-            'street' => ['required', 'string', 'max:255'],
+            'street' => [$this->bookingEnabled() ? 'required' : 'nullable', 'string', 'max:255'],
             'number' => ['nullable', 'string', 'max:20'],
             'complement' => ['nullable', 'string', 'max:100'],
             'neighborhood' => ['nullable', 'string', 'max:100'],
@@ -56,6 +56,8 @@ class SpaceRequest extends FormRequest
             'is_free' => ['sometimes', 'boolean'],
 
             'is_active' => ['required', 'boolean'],
+            'booking_enabled' => ['sometimes', 'boolean'],
+            'source_url' => ['nullable', 'url:http,https', 'max:2048'],
 
             'amenities' => ['nullable', 'array', 'max:40'],
             'amenities.*' => ['string', 'max:60', 'distinct:ignore_case'],
@@ -70,7 +72,7 @@ class SpaceRequest extends FormRequest
     {
         // Horários (from/to) só são exigidos nos dias marcados: isso é conferido em after().
         return [
-            $field => ['required', 'array', 'size:7'],
+            $field => [$this->bookingEnabled() ? 'required' : 'nullable', 'array', 'size:7'],
             "$field.*.day" => ['required', 'integer', 'between:0,6', 'distinct'],
             "$field.*.enabled" => ['required', 'boolean'],
             "$field.*.from" => ['nullable', 'date_format:H:i'],
@@ -87,20 +89,34 @@ class SpaceRequest extends FormRequest
 
                 $isFree = filter_var($data['is_free'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
-                if (! $isFree
+                $bookingEnabled = $this->bookingEnabled();
+
+                if ($bookingEnabled && ! $isFree
                     && blank($data['hourly_price'] ?? null)
                     && blank($data['daily_price'] ?? null)
                     && blank($data['monthly_price'] ?? null)) {
                     $validator->errors()->add('hourly_price', 'Informe ao menos um preço (hora, dia ou mês) ou marque o local como gratuito.');
                 }
 
-                $this->checkSchedule($validator, 'opening_hours');
-                $this->checkSchedule($validator, 'availability');
+                $this->checkSchedule($validator, 'opening_hours', $bookingEnabled);
+                $this->checkSchedule($validator, 'availability', $bookingEnabled);
+                if ($bookingEnabled) {
+                    $this->checkAvailabilityWithinOpeningHours($validator);
+                }
             },
         ];
     }
 
-    private function checkSchedule(Validator $validator, string $field): void
+    private function bookingEnabled(): bool
+    {
+        $space = $this->route('space');
+
+        return $this->has('booking_enabled')
+            ? $this->boolean('booking_enabled')
+            : (! $space instanceof Space || $space->booking_enabled);
+    }
+
+    private function checkSchedule(Validator $validator, string $field, bool $bookingEnabled): void
     {
         $days = $validator->getData()[$field] ?? null;
 
@@ -132,8 +148,67 @@ class SpaceRequest extends FormRequest
             }
         }
 
-        if ($field === 'availability' && ! $hasEnabledDay) {
+        if ($bookingEnabled && $field === 'opening_hours' && ! $hasEnabledDay) {
+            $validator->errors()->add($field, 'Marque ao menos um dia de funcionamento.');
+        }
+
+        if ($bookingEnabled && $field === 'availability' && ! $hasEnabledDay) {
             $validator->errors()->add($field, 'Marque ao menos um dia disponível para locação.');
+        }
+    }
+
+    private function checkAvailabilityWithinOpeningHours(Validator $validator): void
+    {
+        $data = $validator->getData();
+        $opening = $data['opening_hours'] ?? null;
+        $availability = $data['availability'] ?? null;
+
+        if (! is_array($opening) || ! is_array($availability)) {
+            return;
+        }
+
+        $openingByDay = [];
+        foreach ($opening as $entry) {
+            if (is_array($entry) && isset($entry['day'])) {
+                $openingByDay[(int) $entry['day']] = $entry;
+            }
+        }
+
+        foreach ($availability as $i => $avail) {
+            if (! is_array($avail) || ! filter_var($avail['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                continue;
+            }
+
+            $day = isset($avail['day']) ? (int) $avail['day'] : null;
+            $open = $day !== null ? ($openingByDay[$day] ?? null) : null;
+
+            if (! $open || ! filter_var($open['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+                $validator->errors()->add(
+                    "availability.$i.from",
+                    'O local está fechado neste dia no horário de funcionamento.'
+                );
+
+                continue;
+            }
+
+            $openFrom = $open['from'] ?? null;
+            $openTo = $open['to'] ?? null;
+            $availFrom = $avail['from'] ?? null;
+            $availTo = $avail['to'] ?? null;
+
+            if (is_string($openFrom) && is_string($availFrom) && $openFrom !== '' && $availFrom !== '' && $availFrom < $openFrom) {
+                $validator->errors()->add(
+                    "availability.$i.from",
+                    "O início da locação não pode ser antes da abertura ({$openFrom})."
+                );
+            }
+
+            if (is_string($openTo) && is_string($availTo) && $openTo !== '' && $availTo !== '' && $availTo > $openTo) {
+                $validator->errors()->add(
+                    "availability.$i.to",
+                    "O término da locação não pode passar do fechamento ({$openTo})."
+                );
+            }
         }
     }
 

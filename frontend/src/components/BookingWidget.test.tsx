@@ -15,6 +15,7 @@ const space: Space = {
     street: 'Rua Central', number: null, complement: null, neighborhood: null,
     city: 'São Paulo', state: 'SP', hourly_price: 50, daily_price: null,
     monthly_price: null, is_free: false, rating_avg: null, reviews_count: 0,
+    booking_enabled: true, source_url: null,
     is_favorite: false, owner_id: 2, opening_hours: [], availability: [], timezone: 'America/Sao_Paulo',
     amenities: [], is_active: true, photos: [], cover_url: null, created_at: '', updated_at: '',
 }

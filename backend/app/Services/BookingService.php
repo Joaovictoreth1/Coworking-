@@ -140,11 +140,7 @@ class BookingService
 
     public function quote(Space $space, CarbonImmutable $start, CarbonImmutable $end): float
     {
-        if (! $space->is_active) {
-            throw ValidationException::withMessages([
-                'space_id' => ['Este espaço está temporariamente inativo para reservas.'],
-            ]);
-        }
+        $this->validateBookableSpace($space);
 
         if ($start->isPast()) {
             throw ValidationException::withMessages([
@@ -183,6 +179,21 @@ class BookingService
                 'notes' => $data['notes'] ?? null,
             ]);
         });
+    }
+
+    private function validateBookableSpace(Space $space): void
+    {
+        if (! $space->is_active) {
+            throw ValidationException::withMessages([
+                'space_id' => ['Este espaço está temporariamente inativo para reservas.'],
+            ]);
+        }
+
+        if (! $space->booking_enabled) {
+            throw ValidationException::withMessages([
+                'space_id' => [Space::CATALOG_BOOKING_MESSAGE],
+            ]);
+        }
     }
 
     /**
