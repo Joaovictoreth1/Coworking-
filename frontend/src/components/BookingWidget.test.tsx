@@ -20,10 +20,10 @@ const space: Space = {
     amenities: [], is_active: true, photos: [], cover_url: null, created_at: '', updated_at: '',
 }
 
-function mount() {
+function mount(selectedSpace = space) {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 120_000 } } })
     client.setQueryData(['availability', space.id, '2026-06-10'], { busy: [] })
-    render(<QueryClientProvider client={client}><BookingWidget space={space} /></QueryClientProvider>)
+    render(<QueryClientProvider client={client}><BookingWidget space={selectedSpace} /></QueryClientProvider>)
     return client
 }
 
@@ -63,6 +63,31 @@ test('distinguishes a pending availability check from an invalid time range', as
     fireEvent.change(screen.getByLabelText('Saída'), { target: { value: '08:00' } })
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(screen.getByText('O horário de saída deve ser posterior ao horário de entrada.')).toBeVisible()
+})
+
+test('defaults to the next open slot and does not request previews for closed days or hours', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-14T01:00:00Z'))
+    const fetch = vi.fn(() => Promise.resolve(Response.json({ available: true, duration_hours: 2, total_price: 100 })))
+    vi.stubGlobal('fetch', fetch)
+    mount({
+        ...space,
+        opening_hours: Array.from({ length: 7 }, (_, day) => ({
+            day, enabled: day >= 1 && day <= 5, from: '10:00', to: '12:00',
+        })),
+    })
+
+    const date = screen.getByLabelText('Data')
+    expect(date).toHaveValue('2026-11-16')
+    await screen.findByText('2 horas')
+    expect(fetch).toHaveBeenCalledOnce()
+
+    fireEvent.change(date, { target: { value: '2026-11-14' } })
+    expect(screen.getByText('O espaço não funciona no dia selecionado.')).toBeVisible()
+    fireEvent.change(screen.getByLabelText('Saída'), { target: { value: '13:00' } })
+    fireEvent.change(date, { target: { value: '2026-11-17' } })
+    expect(screen.getByText('O horário de funcionamento neste dia é das 10:00 às 12:00.')).toBeVisible()
+    expect(fetch).toHaveBeenCalledOnce()
 })
 
 test('does not submit a booking when the preview rejects the slot', async () => {
