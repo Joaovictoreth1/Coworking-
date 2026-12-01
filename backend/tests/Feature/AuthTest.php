@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Space;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -125,6 +126,37 @@ class AuthTest extends TestCase
         $response = $this->getJson('/api/auth/me');
 
         $response->assertStatus(401);
+    }
+
+    public function test_expired_token_is_rejected_on_required_authentication(): void
+    {
+        $user = User::factory()->create();
+        $token = $user->createApiToken('test', days: 1);
+
+        $this->withToken($token)->getJson('/api/auth/me')
+            ->assertOk()->assertJsonPath('user.id', $user->id);
+
+        $this->travel(2)->days();
+
+        $this->withToken($token)->getJson('/api/auth/me')
+            ->assertUnauthorized();
+    }
+
+    public function test_expired_token_is_treated_as_guest_on_optional_authentication(): void
+    {
+        $user = User::factory()->create();
+        $space = Space::factory()->create();
+        $user->favoriteSpaces()->attach($space);
+        $token = $user->createApiToken('test', days: 1);
+        $url = "/api/spaces/{$space->id}";
+
+        $this->withToken($token)->getJson($url)
+            ->assertOk()->assertJsonPath('data.is_favorite', true);
+
+        $this->travel(2)->days();
+
+        $this->withToken($token)->getJson($url)
+            ->assertOk()->assertJsonPath('data.is_favorite', false);
     }
 
     public function test_logout_revokes_token(): void
