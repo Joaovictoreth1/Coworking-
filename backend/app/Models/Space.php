@@ -44,6 +44,7 @@ class Space extends Model
         'opening_hours', 'availability', 'amenities', 'is_active',
         'booking_enabled', 'source_url',
         'osm_ref', 'latitude', 'longitude',
+        'catalog_ref', 'catalog_details',
     ];
 
     protected $attributes = ['booking_enabled' => true];
@@ -60,6 +61,7 @@ class Space extends Model
             'booking_enabled' => 'boolean',
             'latitude' => 'float',
             'longitude' => 'float',
+            'catalog_details' => 'array',
         ];
     }
 
