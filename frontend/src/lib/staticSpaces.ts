@@ -3,23 +3,19 @@ import { parseMoney } from './spaces'
 import type { DaySchedule, Paginated, Space, SpaceFilters } from './spaces'
 import catalog from './staticSpaces.json'
 
-type Hours = Pick<DaySchedule, 'from' | 'to'>
-type CatalogEntry = Pick<Space, 'id' | 'name' | 'description' | 'street' | 'number' | 'neighborhood' | 'booking_enabled'> &
-    Partial<Pick<Space, 'zip_code' | 'complement' | 'hourly_price' | 'daily_price' | 'monthly_price' | 'is_free' | 'amenities'>> & {
-        source_url: string
-        weekday_hours?: Hours
-        saturday_hours?: Hours
+type CatalogEntry = Pick<Space, 'id' | 'name' | 'description' | 'street' | 'number' | 'neighborhood' | 'city' | 'source_url' | 'catalog_details'> &
+    Partial<Pick<Space, 'capacity' | 'zip_code' | 'complement' | 'hourly_price' | 'daily_price' | 'monthly_price' | 'is_free' | 'amenities' | 'osm_ref'>> & {
+        opening_hours?: DaySchedule[] | null
     }
 
 const pageSize = 15
 
 const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEntry) => {
-    const { weekday_hours: weekday, saturday_hours: saturday, ...venue } = entry
+    const { opening_hours, ...venue } = entry
     return {
         capacity: null,
         zip_code: null,
         complement: null,
-        city: 'São Paulo',
         state: 'SP',
         timezone: 'America/Sao_Paulo',
         hourly_price: null,
@@ -30,10 +26,7 @@ const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEn
         reviews_count: 0,
         is_favorite: false,
         owner_id: 0,
-        opening_hours: weekday ? Array.from({ length: 7 }, (_, day) => {
-            const hours = day === 6 ? saturday : day === 0 ? undefined : weekday
-            return { day, enabled: !!hours, from: hours?.from ?? '', to: hours?.to ?? '' }
-        }) : [],
+        opening_hours: opening_hours ?? [],
         availability: [],
         amenities: [],
         is_active: true,
@@ -41,6 +34,7 @@ const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEn
         cover_url: null,
         created_at: '',
         updated_at: '',
+        booking_enabled: false,
         ...venue,
     }
 })
