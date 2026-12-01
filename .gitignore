@@ -1,5 +1,8 @@
 node_modules/
 vendor/
+__pycache__/
+bin/
+obj/
 .env
 !.env.example
 *.log
