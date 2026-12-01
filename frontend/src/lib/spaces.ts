@@ -51,6 +51,8 @@ export interface Space {
     booking_enabled: boolean
     source_url: string | null
     osm_ref?: string | null
+    latitude?: number | null
+    longitude?: number | null
     catalog_details?: CatalogDetails | null
     rating_avg: number | null
     reviews_count: number
@@ -84,6 +86,8 @@ export type SpacePayload = Omit<
     | 'opening_hours'
     | 'availability'
     | 'osm_ref'
+    | 'latitude'
+    | 'longitude'
     | 'catalog_details'
 > & { opening_hours: DaySchedule[] | null; availability?: DaySchedule[] }
 
