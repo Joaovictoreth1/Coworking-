@@ -130,6 +130,11 @@ class CoworkingCompaniesSeeder extends Seeder
         });
     }
 
+    /**
+     * @param  array{string, string}|null  $weekday
+     * @param  array{string, string}|null  $saturday
+     * @return list<array{day: int, enabled: bool, from?: string, to?: string}>|null
+     */
     private static function weeklyHours(?array $weekday, ?array $saturday): ?array
     {
         if ($weekday === null) {
