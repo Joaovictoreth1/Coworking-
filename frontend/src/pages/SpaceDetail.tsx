@@ -335,6 +335,12 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     </>
                                 )}
                             </div>
+                            {current?.credit && (
+                                <p className="mt-2 text-xs text-slate-600">
+                                    Foto: <a href={current.credit.source} className="underline">{current.credit.author}</a>
+                                    {' · '}<a href={current.credit.license_url} className="underline">{current.credit.license}</a>
+                                </p>
+                            )}
                             {photoCount > 1 && (
                                 <ul
                                     aria-label="Galeria de fotos do espaço"
@@ -375,6 +381,15 @@ export default function SpaceDetail({ id }: { id: number }) {
                                 <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-700">
                                     {space.description}
                                 </p>
+                            </section>
+                        )}
+
+                        {!!space.catalog_details?.types?.length && (
+                            <section>
+                                <h2 className="font-display text-xl font-semibold text-slate-900">Tipos de espaço</h2>
+                                <ul className="mt-3 list-inside list-disc text-sm text-slate-700">
+                                    {space.catalog_details.types.map(type => <li key={type}>{type}</li>)}
+                                </ul>
                             </section>
                         )}
 
@@ -438,9 +453,9 @@ export default function SpaceDetail({ id }: { id: number }) {
                                       ? 'Reservas apenas pelo site oficial'
                                       : 'Reservas indisponíveis pela plataforma'}
                             </h2>
-                            {STATIC_MODE && (
+                            {(STATIC_MODE || space.catalog_details) && (
                                 <>
-                                    <p className="text-sm text-slate-600">{STATIC_NOTICE}</p>
+                                    {STATIC_MODE && <p className="text-sm text-slate-600">{STATIC_NOTICE}</p>}
                                     {space.is_free && <p className="text-sm font-semibold text-emerald-700">Acesso gratuito</p>}
                                     {priceList(space).map((price) => (
                                         <p key={price.key} className="text-sm">A partir de {formatBRL(price.value)}{price.unit}</p>
@@ -449,10 +464,24 @@ export default function SpaceDetail({ id }: { id: number }) {
                             )}
                             {space.source_url && (
                                 <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">
-                                    {STATIC_MODE
-                                        ? 'Confirmar informações no site oficial'
-                                        : space.osm_ref ? 'Consultar fonte do local' : 'Visitar site oficial'}
+                                    {space.osm_ref ? 'Consultar fonte do local' : 'Confirmar informações no site oficial'}
                                 </a>
+                            )}
+                            {space.catalog_details?.instagram && (
+                                <p><a href={space.catalog_details.instagram} className="text-sm font-semibold text-indigo-700 underline">Instagram</a></p>
+                            )}
+                            {!!space.catalog_details?.sources.length && (
+                                <details className="text-xs text-slate-600">
+                                    <summary className="cursor-pointer font-medium">Fontes e datas de consulta</summary>
+                                    <ul className="mt-2 space-y-2">
+                                        {space.catalog_details.sources.map(source => (
+                                            <li key={source.url}>
+                                                <a className="underline" href={source.url}>{source.fields}</a>
+                                                {' — '}{source.checked_on.split('-').reverse().join('/')}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </details>
                             )}
                             {space.osm_ref && (
                                 <p className="text-xs text-slate-600">
