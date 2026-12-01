@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import ComponentBody from '../components/ComponentBody'
@@ -42,11 +43,30 @@ export default function Home() {
         filtersOn,
         favorites,
     } = useSpaceSearch()
+    const catalogList = useRef<HTMLUListElement>(null)
+
+    useEffect(() => {
+        const list = catalogList.current
+        if (!list || !('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            return
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue
+                entry.target.setAttribute('data-revealed', '')
+                observer.unobserve(entry.target)
+            }
+        }, { threshold: 0.15 })
+
+        list.querySelectorAll('.catalog-card:not([data-revealed])').forEach((card) => observer.observe(card))
+        return () => observer.disconnect()
+    }, [items, errorMessage, isLoading])
 
     return (
         <ComponentBody>
             {/* Hero com busca integrada e atalhos rápidos */}
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
+            <section className="catalog-hero-enter relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
                 <img
                     src={catalogHeroImage.src}
                     alt={catalogHeroImage.alt}
@@ -56,7 +76,7 @@ export default function Home() {
                     decoding="async"
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
                 />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/85 to-indigo-950/65" />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/80 to-indigo-950/45" />
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
@@ -161,7 +181,7 @@ export default function Home() {
                                             sort: preset.sort ?? (filters.sort === 'rating' ? 'recent' : filters.sort),
                                         })
                                     }
-                                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                                    className={`press-feedback rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                                         active
                                             ? 'bg-white text-slate-900 shadow-sm'
                                             : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -270,6 +290,7 @@ export default function Home() {
                             </div>
                         )}
                         <ul
+                            ref={catalogList}
                             aria-label="Lista de espaços"
                             className={`grid gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 ${
                                 isFetching ? 'opacity-60' : ''
@@ -277,7 +298,7 @@ export default function Home() {
                             aria-busy={isFetching}
                         >
                             {items.map((space) => (
-                                <li key={space.id} className="flex">
+                                <li key={space.id} className="catalog-card flex">
                                     <SpaceCard space={space} onToggleFavorite={STATIC_MODE ? undefined : favorites.toggle} />
                                 </li>
                             ))}

@@ -4,13 +4,13 @@ interface SkeletonProps {
 
 /** Bloco base com shimmer. Use para montar placeholders que espelham o conteúdo real. */
 export function Skeleton({ className = '' }: SkeletonProps) {
-    return <div className={`animate-pulse rounded bg-slate-200 ${className}`} />
+    return <div className={`skeleton-shimmer rounded bg-slate-200 ${className}`} />
 }
 
 /** Placeholder fiel ao SpaceCard: mesma moldura, proporção de imagem e blocos de texto. */
 export function SpaceCardSkeleton() {
     return (
-        <div className="flex w-full flex-col overflow-hidden rounded-md border border-slate-200 bg-white">
+        <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
             <Skeleton className="aspect-[4/3] w-full rounded-none" />
             <div className="flex flex-1 flex-col p-4">
                 <Skeleton className="h-5 w-3/4" />

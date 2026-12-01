@@ -12,6 +12,7 @@ import {
     UserIcon,
 } from '../components/icons'
 import Reviews from '../components/Reviews'
+import { Skeleton } from '../components/Skeleton'
 import { Stars } from '../components/StarRating'
 import { ApiError } from '../lib/api'
 import { useFavoriteToggle } from '../lib/favorites'
@@ -175,15 +176,15 @@ export default function SpaceDetail({ id }: { id: number }) {
                     role="status"
                     aria-live="polite"
                     aria-label="Carregando detalhes do espaço"
-                    className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem] animate-pulse"
+                    className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]"
                 >
                     <div className="space-y-6">
-                        <div className="h-9 w-2/3 rounded-lg bg-slate-200" />
-                        <div className="h-4 w-1/2 rounded bg-slate-200" />
-                        <div className="aspect-[16/10] w-full rounded-2xl bg-slate-200" />
-                        <div className="h-24 w-full rounded-xl bg-slate-200" />
+                        <Skeleton className="h-9 w-2/3 rounded-lg" />
+                        <Skeleton className="h-4 w-1/2" />
+                        <Skeleton className="aspect-[16/10] w-full rounded-2xl" />
+                        <Skeleton className="h-24 w-full rounded-xl" />
                     </div>
-                    <div className="h-96 rounded-2xl bg-slate-200" />
+                    <Skeleton className="h-96 rounded-2xl" />
                 </div>
             )}
 
@@ -220,7 +221,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                                 onClick={() =>
                                                     document
                                                         .getElementById('avaliacoes')
-                                                        ?.scrollIntoView({ behavior: 'smooth' })
+                                                        ?.scrollIntoView()
                                                 }
                                                 className="inline-flex items-center gap-2 text-slate-700 hover:underline cursor-pointer"
                                             >
@@ -299,7 +300,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                             width={current.width}
                                             height={current.height}
                                             decoding="async"
-                                            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.01]"
+                                            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.01]"
                                         />
                                     </button>
                                 ) : null}
