@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '../auth/context'
 import { isBookingConflict, useBookingPreviewQuery, useCreateBookingMutation } from '../hooks/useBookings'
 import { ApiError } from '../lib/api'
+import { getBookingScheduleError, getDefaultBookingSlot } from '../lib/bookingSchedule'
 import { navigate } from '../lib/route'
 import { formatBRL, type Space } from '../lib/spaces'
 import { inputClass, primaryButton } from '../lib/ui'
@@ -25,13 +26,10 @@ export function BookingWidget({ space }: BookingWidgetProps) {
     const [nowMs, setNowMs] = useState(() => Date.now())
     const nowInSchedule = useMemo(() => scheduleDateTime(nowMs, space.timezone), [nowMs, space.timezone])
     const todayDate = nowInSchedule.split('T')[0]
-    const [date, setDate] = useState(() => {
-        const tomorrow = new Date(`${todayDate}T00:00:00Z`)
-        tomorrow.setUTCDate(tomorrow.getUTCDate() + 1)
-        return tomorrow.toISOString().split('T')[0]
-    })
-    const [startTime, setStartTime] = useState<string>('09:00')
-    const [endTime, setEndTime] = useState<string>('13:00')
+    const [defaultSlot] = useState(() => getDefaultBookingSlot(space.opening_hours, todayDate))
+    const [date, setDate] = useState(defaultSlot.date)
+    const [startTime, setStartTime] = useState(defaultSlot.start)
+    const [endTime, setEndTime] = useState(defaultSlot.end)
     const [notes, setNotes] = useState<string>('')
 
     useEffect(() => {
@@ -54,7 +52,10 @@ export function BookingWidget({ space }: BookingWidgetProps) {
     const isInvalidOrder = Boolean(startTime && endTime && startTime >= endTime)
     const isPastDateTime = Boolean(startIso && startIso < nowInSchedule)
 
-    const canPreview = space.is_active && hasCompleteInputs && !isInvalidOrder && !isPastDateTime
+    const scheduleError = hasCompleteInputs
+        ? getBookingScheduleError(space.opening_hours, date, startTime, endTime)
+        : null
+    const canPreview = space.is_active && hasCompleteInputs && !isInvalidOrder && !isPastDateTime && !scheduleError
 
     // Consulta prévia e validação em tempo real de conflitos
     const {
@@ -77,10 +78,10 @@ export function BookingWidget({ space }: BookingWidgetProps) {
           ? 'O horário de saída deve ser posterior ao horário de entrada.'
           : isPastDateTime
             ? 'O horário de início não pode ser no passado.'
-            : null
+            : scheduleError
 
     const isNetworkOrServerError =
-        previewError instanceof ApiError && (previewError.status === 0 || previewError.status >= 500)
+        canPreview && previewError instanceof ApiError && (previewError.status === 0 || previewError.status >= 500)
 
     const apiErrorMessage =
         preview?.available === false
@@ -93,10 +94,7 @@ export function BookingWidget({ space }: BookingWidgetProps) {
 
     const errorMessage = localValidationError ?? createConflict?.message ?? apiErrorMessage
     const isBlocked = Boolean(
-        !space.is_active ||
-            !hasCompleteInputs ||
-            isInvalidOrder ||
-            isPastDateTime ||
+        !canPreview ||
             isChecking ||
             createBooking.isPending ||
             preview?.available !== true ||
