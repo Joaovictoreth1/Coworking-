@@ -44,7 +44,7 @@ class SpaceRequest extends FormRequest
             'capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],
 
             'zip_code' => ['nullable', 'regex:/^\d{5}-?\d{3}$/'],
-            'street' => ['required', 'string', 'max:255'],
+            'street' => [$this->bookingEnabled() ? 'required' : 'nullable', 'string', 'max:255'],
             'number' => ['nullable', 'string', 'max:20'],
             'complement' => ['nullable', 'string', 'max:100'],
             'neighborhood' => ['nullable', 'string', 'max:100'],

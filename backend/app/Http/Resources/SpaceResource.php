@@ -33,6 +33,9 @@ class SpaceResource extends JsonResource
             'is_free' => (bool) $this->is_free,
             'booking_enabled' => $this->booking_enabled,
             'source_url' => $this->source_url,
+            'osm_ref' => $this->osm_ref,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
 
             // Preenchidos por Space::withStats(); sem isso, ficam nulos/zerados.
             'rating_avg' => ($avg = ($this->resource->getAttributes()['reviews_avg_rating'] ?? null)) !== null ? round((float) $avg, 1) : null,

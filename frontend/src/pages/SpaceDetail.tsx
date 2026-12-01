@@ -423,7 +423,9 @@ export default function SpaceDetail({ id }: { id: number }) {
                             <h2 className="font-display text-xl font-semibold text-slate-900">
                                 {STATIC_MODE
                                     ? 'Visita e valores'
-                                    : space.source_url ? 'Reservas apenas pelo site oficial' : 'Reservas indisponíveis pela plataforma'}
+                                    : space.source_url && !space.osm_ref
+                                      ? 'Reservas apenas pelo site oficial'
+                                      : 'Reservas indisponíveis pela plataforma'}
                             </h2>
                             {STATIC_MODE && (
                                 <>
@@ -436,8 +438,18 @@ export default function SpaceDetail({ id }: { id: number }) {
                             )}
                             {space.source_url && (
                                 <a href={space.source_url} className="text-sm font-semibold text-indigo-700 underline">
-                                    {STATIC_MODE ? 'Confirmar informações no site oficial' : 'Visitar site oficial'}
+                                    {STATIC_MODE
+                                        ? 'Confirmar informações no site oficial'
+                                        : space.osm_ref ? 'Consultar fonte do local' : 'Visitar site oficial'}
                                 </a>
+                            )}
+                            {space.osm_ref && (
+                                <p className="text-xs text-slate-600">
+                                    Dados ©{' '}
+                                    <a href="https://www.openstreetmap.org/copyright" className="underline">
+                                        colaboradores do OpenStreetMap (ODbL)
+                                    </a>.
+                                </p>
                             )}
                         </aside>
                     ) : <BookingWidget space={space} />}
