@@ -1,5 +1,6 @@
 import { href } from '../lib/route'
 import { APP_NAME, NAV_DROPDOWN, NAV_LINKS, type NavLink } from '../lib/site'
+import { STATIC_MODE } from '../lib/staticMode'
 import Container from './Container'
 import Logo from './Logo'
 
@@ -45,12 +46,16 @@ export default function ComponentFooter() {
                 </div>
                 <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
                     <p>© {new Date().getFullYear()} {APP_NAME}. Todos os direitos reservados.</p>
-                    <p>
-                        Parte do catálogo: dados ©{' '}
-                        <a href="https://www.openstreetmap.org/copyright" className="underline">
-                            colaboradores do OpenStreetMap (ODbL)
-                        </a>.
-                    </p>
+                    {STATIC_MODE ? (
+                        <p>Coworkings, salas privativas e espaços gratuitos em um só lugar.</p>
+                    ) : (
+                        <p>
+                            Parte do catálogo: dados ©{' '}
+                            <a href="https://www.openstreetmap.org/copyright" className="underline">
+                                colaboradores do OpenStreetMap (ODbL)
+                            </a>.
+                        </p>
+                    )}
                 </div>
             </Container>
         </footer>
