@@ -1,4 +1,5 @@
 import { href } from '../lib/route'
+import { getSpaceCover } from '../lib/spaceImages'
 import {
     amenityLabel,
     formatBRL,
@@ -8,7 +9,7 @@ import {
     type Space,
 } from '../lib/spaces'
 import FavoriteButton from './FavoriteButton'
-import { ImageIcon, MapPinIcon, StarIcon, UserIcon } from './icons'
+import { MapPinIcon, StarIcon, UserIcon } from './icons'
 
 function getTodayHours(schedule: DaySchedule[]): string | null {
     const today = new Date().getDay()
@@ -28,6 +29,7 @@ export default function SpaceCard({
     const extra = space.amenities.length - shownAmenities.length
     const prices = priceList(space)
     const todayHours = getTodayHours(space.opening_hours)
+    const cover = getSpaceCover(space)
 
     return (
         <article className="relative flex w-full">
@@ -36,22 +38,19 @@ export default function SpaceCard({
                 className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg"
             >
                 <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-slate-100 text-slate-500">
-                    {space.cover_url ? (
-                        <>
-                            <img
-                                src={space.cover_url}
-                                alt=""
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                            <div
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/45 to-transparent"
-                            />
-                        </>
-                    ) : (
-                        <ImageIcon className="h-8 w-8" />
+                    <img
+                        src={cover.src}
+                        alt={cover.alt}
+                        width={cover.width}
+                        height={cover.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    {cover.illustrative && (
+                        <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-white">
+                            Imagem ilustrativa
+                        </span>
                     )}
 
                     <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
