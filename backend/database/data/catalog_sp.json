@@ -1,0 +1,4783 @@
+{
+  "spaces": [
+    {
+      "id": 1,
+      "name": "WeWork Paulista 1374",
+      "street": "Avenida Paulista",
+      "number": "1374",
+      "neighborhood": "Bela Vista",
+      "zip_code": "01310-100",
+      "description": "Coworking em frente ao MASP. A diária é para o passe individual; a tarifa por hora é para sala de reunião.",
+      "source_url": "https://www.wework.com/pt-BR/buildings/paulista-1374--sao-paulo",
+      "amenities": [
+        "wifi",
+        "coffee",
+        "meeting_rooms"
+      ],
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Alesia Kazantceva",
+          "source": "https://unsplash.com/photos/turned-off-laptop-computer-on-top-of-brown-wooden-table-VWcPlbHglYc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "VWcPlbHglYc.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null
+    },
+    {
+      "id": 2,
+      "name": "WeWork Nações Unidas 12901",
+      "street": "Avenida das Nações Unidas",
+      "number": "12901",
+      "complement": "Torre Norte",
+      "neighborhood": "Brooklin Paulista",
+      "zip_code": "04578-910",
+      "description": "Passe diário, salas de reunião por hora e escritório privativo mensal para uma pessoa.",
+      "source_url": "https://www.wework.com/pt-BR/buildings/nacoes-unidas-12901--sao-paulo",
+      "amenities": [
+        "wifi",
+        "coffee"
+      ],
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Nastuh Abootalebi",
+          "source": "https://unsplash.com/photos/hallway-between-glass-panel-doors-yWwob8kwOCk",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "yWwob8kwOCk.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null
+    },
+    {
+      "id": 3,
+      "name": "WeWork Faria Lima 4055",
+      "street": "Avenida Brigadeiro Faria Lima",
+      "number": "4055",
+      "neighborhood": "Itaim Bibi",
+      "zip_code": "04538-133",
+      "description": "Passes diários, salas de reunião e escritórios privativos. Consulte os valores da unidade.",
+      "source_url": "https://www.wework.com/buildings/faria-lima-4055--sao-paulo",
+      "amenities": [
+        "wifi",
+        "coffee"
+      ],
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Luca Bravo",
+          "source": "https://unsplash.com/photos/apple-macbook-beside-computer-mouse-on-table-9l_326FISzk",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "9l_326FISzk.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null
+    },
+    {
+      "id": 4,
+      "name": "Regus Torre João Salem",
+      "street": "Avenida Paulista",
+      "number": "1079",
+      "complement": "7º e 8º andares",
+      "neighborhood": "Bela Vista",
+      "zip_code": "01311-200",
+      "description": "Escritórios flexíveis e passe diário de coworking na Torre João Salem.",
+      "source_url": "https://www.regus.com/pt/br/1500",
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Rodeo Project Management Software",
+          "source": "https://unsplash.com/photos/black-wooden-table-and-chairs-PYqzYhTNjho",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PYqzYhTNjho.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 5,
+      "name": "Spaces Alameda Santos",
+      "street": "Alameda Santos",
+      "number": "200",
+      "neighborhood": "Cerqueira César",
+      "zip_code": "01418-000",
+      "description": "Escritórios flexíveis e coworking no Edifício Victoria Plaza. Consulte as condições de acesso.",
+      "source_url": "https://www.myspacesworks.com/centre/2025/details",
+      "amenities": [
+        "reception"
+      ],
+      "city": "São Paulo",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/2025/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e horário de recepção"
+          }
+        ],
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo"
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Toa Heftiba",
+          "source": "https://unsplash.com/photos/black-floor-lamp-on-living-room-sofa-FV3GConVSss",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "FV3GConVSss.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false
+    },
+    {
+      "id": 6,
+      "name": "Locus Coworking Avenida Paulista",
+      "street": "Avenida Paulista",
+      "number": "777",
+      "complement": "15º andar",
+      "neighborhood": "Jardim Paulista",
+      "zip_code": "01311-914",
+      "description": "Coworking, escritórios mobiliados e salas de reunião na Avenida Paulista.",
+      "source_url": "https://locus.digital/coworking/",
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://locus.digital/coworking/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de espaço"
+          }
+        ],
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "instagram": "https://www.instagram.com/locus_coworking/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "ergonofis",
+          "source": "https://unsplash.com/photos/wooden-standing-desk-in-home-office-tdnYk4qOGhc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "tdnYk4qOGhc.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 7,
+      "name": "CIVI-CO / Impact Hub São Paulo",
+      "street": "Rua Doutor Virgílio de Carvalho Pinto",
+      "number": "445",
+      "neighborhood": "Pinheiros",
+      "zip_code": "05415-030",
+      "description": "Hub de impacto socioambiental com coworking e espaços para eventos.",
+      "source_url": "https://civi-co.com/contato/",
+      "city": "São Paulo",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://civi-co.com/contato/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e horário de atendimento"
+          }
+        ],
+        "types": [
+          "Estação de trabalho",
+          "Espaço para eventos"
+        ],
+        "instagram": "https://www.instagram.com/civicobr",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Collov Home Design",
+          "source": "https://unsplash.com/photos/home-office-with-green-walls-UUsQk_9bdR8",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "UUsQk_9bdR8.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 8,
+      "name": "Cubo Itaú",
+      "street": "Alameda Vicente Pinzon",
+      "number": "54",
+      "neighborhood": "Vila Olímpia",
+      "zip_code": "04547-130",
+      "description": "Hub de inovação para startups. O acesso depende das regras de associação e visita do Cubo.",
+      "source_url": "https://site.cubo.itau/",
+      "city": "São Paulo",
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://site.cubo.itau/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e perfil do hub"
+          }
+        ],
+        "instagram": "https://www.instagram.com/cubo.network/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "S O C I A L . C U T",
+          "source": "https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "1RT4txDDAbM.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 9,
+      "name": "Teia Centro",
+      "street": "Rua Doutor Bráulio Gomes",
+      "number": "139",
+      "neighborhood": "Centro Histórico",
+      "zip_code": "01047-020",
+      "description": "Coworking público gratuito da Ade Sampa na Hemeroteca Mário de Andrade. As reservas são feitas pelo Teia.",
+      "source_url": "https://adesampa.com.br/teia/work/centro/",
+      "is_free": true,
+      "amenities": [
+        "meeting_rooms"
+      ],
+      "city": "São Paulo",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/centro/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, horário de atendimento e acesso"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "types": [
+          "Estação de trabalho"
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Jean-Philippe Delberghe",
+          "source": "https://unsplash.com/photos/modern-chairs-in-office-workspace-Gdufctyvzjo",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Gdufctyvzjo.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false
+    },
+    {
+      "id": 10,
+      "name": "Teia Taipas",
+      "street": "Rua Diógenes Dourado",
+      "number": "101",
+      "neighborhood": "Taipas",
+      "description": "Coworking público gratuito da Ade Sampa. As reservas são feitas pelo Teia.",
+      "source_url": "https://adesampa.com.br/teia/work/taipas/",
+      "is_free": true,
+      "city": "São Paulo",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/taipas/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, horário de atendimento e acesso"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "types": [
+          "Estação de trabalho"
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Mitchell Luo",
+          "source": "https://unsplash.com/photos/green-palm-plant-xREzOtWzDrQ",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "xREzOtWzDrQ.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 11,
+      "name": "Biblioteca Mário de Andrade — Sala de Estudos",
+      "street": "Rua da Consolação",
+      "number": "94",
+      "neighborhood": "Centro",
+      "zip_code": "01302-000",
+      "description": "Sala pública de estudos no térreo, não um coworking comercial.",
+      "source_url": "https://prefeitura.sp.gov.br/web/cultura/bma/menu/servico",
+      "is_free": true,
+      "city": "São Paulo",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:30",
+          "to": "20:30"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:30",
+          "to": "20:30"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:30",
+          "to": "20:30"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:30",
+          "to": "20:30"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:30",
+          "to": "20:30"
+        },
+        {
+          "day": 6,
+          "enabled": true,
+          "from": "10:00",
+          "to": "17:00"
+        }
+      ],
+      "catalog_details": {
+        "sources": [],
+        "photo": {
+          "alt": "Fachada da Biblioteca Mário de Andrade, São Paulo",
+          "author": "Lucas B. Salles (Dornicke)",
+          "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_M%C3%A1rio_de_Andrade.jpg",
+          "license": "Domínio público",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "illustrative": false,
+          "file": "mario-de-andrade.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 1001,
+      "name": "Eureka Coworking",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": "Rua Ernesto de Oliveira",
+      "number": null,
+      "neighborhood": null,
+      "zip_code": "04116-170",
+      "latitude": -23.5929132,
+      "longitude": -46.623603,
+      "osm_ref": "osm:node/5138765265",
+      "source_url": "https://www.openstreetmap.org/node/5138765265",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/5138765265",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Benjamin Child",
+          "source": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "GWe0dlVD9e0.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1002,
+      "name": "Ninho coworking",
+      "description": "Espaço de trabalho compartilhado no Itaguá, com informações de uso mantidas pela comunidade local.",
+      "city": "Ubatuba",
+      "street": "Rua Leovigildo Dias Vieira",
+      "number": "1534",
+      "neighborhood": "Itaguá",
+      "zip_code": "11680-000",
+      "latitude": -23.4575976,
+      "longitude": -45.0588679,
+      "osm_ref": "osm:node/5685593368",
+      "source_url": "https://wiki.ubatuba.cc/doku.php?id=ninho:ninho",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/5685593368",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://wiki.ubatuba.cc/doku.php?id=ninho:ninho",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e página da comunidade"
+          }
+        ],
+        "types": [
+          "Estação de trabalho"
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Raj Rana",
+          "source": "https://unsplash.com/photos/chairs-beside-table-zCQsBI7ZltQ",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "zCQsBI7ZltQ.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1004,
+      "name": "Google for Startups Campus São Paulo",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": "Rua Coronel Oscar Porto",
+      "number": "70",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5710641,
+      "longitude": -46.649791,
+      "osm_ref": "osm:node/6073219264",
+      "source_url": "https://www.openstreetmap.org/node/6073219264",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "19:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "19:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "19:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "19:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "19:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/6073219264",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Igor Omilaev",
+          "source": "https://unsplash.com/photos/a-room-filled-with-lots-of-desks-and-computers-_VOotpSw5nc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "_VOotpSw5nc.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1005,
+      "name": "ÔSHI Apollo Center",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São José dos Campos",
+      "street": "Avenida Nove de Julho",
+      "number": "765",
+      "neighborhood": "Jardim Apolo",
+      "zip_code": "12243-000",
+      "latitude": -23.199553,
+      "longitude": -45.8951578,
+      "osm_ref": "osm:node/6532250296",
+      "source_url": "https://www.openstreetmap.org/node/6532250296",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/6532250296",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Musemind",
+          "source": "https://unsplash.com/photos/a-room-with-a-desk-and-a-chair-srTPWPbK0Dg",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "srTPWPbK0Dg.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1006,
+      "name": "Workflex",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São José dos Campos",
+      "street": "Rua dos Piquirões",
+      "number": "40",
+      "neighborhood": "Parque Residencial Aquarius",
+      "zip_code": "12246-020",
+      "latitude": -23.2149312,
+      "longitude": -45.9089249,
+      "osm_ref": "osm:node/6932166625",
+      "source_url": "https://www.openstreetmap.org/node/6932166625",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/6932166625",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Francesco Liotti",
+          "source": "https://unsplash.com/photos/a-desk-with-a-chair-and-a-vase-of-flowers-3HP6_D9hxFY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "3HP6_D9hxFY.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1007,
+      "name": "Flexpoint Office",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Santana de Parnaíba",
+      "street": "Avenida Valville",
+      "number": "189A",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.4480229,
+      "longitude": -46.8945607,
+      "osm_ref": "osm:node/10916472299",
+      "source_url": "https://www.openstreetmap.org/node/10916472299",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/10916472299",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Raychel Espiritu",
+          "source": "https://unsplash.com/photos/black-metal-table-and-chairs-kTlUazWP5b0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "kTlUazWP5b0.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1008,
+      "name": "Ibrawork Open Innovation",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5595237,
+      "longitude": -46.661378,
+      "osm_ref": "osm:node/10990133927",
+      "source_url": "https://www.openstreetmap.org/node/10990133927",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/10990133927",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Volodymyr Proskurovskyi",
+          "source": "https://unsplash.com/photos/closeup-photo-of-co-working-neon-light-sign-TNJdsXC_wtY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "TNJdsXC_wtY.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1009,
+      "name": "Sextante Coworking",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": "Rua Alceu Wamosy",
+      "number": "20",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5790948,
+      "longitude": -46.6358129,
+      "osm_ref": "osm:node/10992121087",
+      "source_url": "https://www.openstreetmap.org/node/10992121087",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/10992121087",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Petr",
+          "source": "https://unsplash.com/photos/green-potted-plants-on-gray-couch-BN7UlHMejko",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "BN7UlHMejko.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1010,
+      "name": "Base Coworking",
+      "description": "Espaço Base Coworking em São Paulo. Confira no site os formatos disponíveis para visita.",
+      "city": "São Paulo",
+      "street": "Avenida Francisco Matarazzo",
+      "number": "1705",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5260407,
+      "longitude": -46.6791122,
+      "osm_ref": "osm:node/11125446805",
+      "source_url": "https://basecoworking.space/",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/11125446805",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://basecoworking.space/",
+            "checked_on": "2026-12-01",
+            "fields": "Site e Instagram"
+          }
+        ],
+        "instagram": "https://www.instagram.com/basecoworkingspace/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Annie Spratt",
+          "source": "https://unsplash.com/photos/a-room-with-a-desk-chair-and-two-windows-P6hueeKfmQE",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "P6hueeKfmQE.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1011,
+      "name": "King Coworking",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Campinas",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -22.8505136,
+      "longitude": -47.0430163,
+      "osm_ref": "osm:node/11592315634",
+      "source_url": "https://www.openstreetmap.org/node/11592315634",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/11592315634",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Mia Baker",
+          "source": "https://unsplash.com/photos/office-hallway-with-glass-walls-jjhvyxm34nY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "jjhvyxm34nY.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1012,
+      "name": "Escinter",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5548836,
+      "longitude": -46.6887002,
+      "osm_ref": "osm:node/12879115834",
+      "source_url": "https://www.openstreetmap.org/node/12879115834",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/12879115834",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Dan Gold",
+          "source": "https://unsplash.com/photos/empty-chair-in-front-of-table-Q1zJtNdMEQY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Q1zJtNdMEQY.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1013,
+      "name": "Borboleta",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Sorocaba",
+      "street": "Avenida Presidente Kennedy",
+      "number": "239",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5106525,
+      "longitude": -47.4675743,
+      "osm_ref": "osm:node/13332644971",
+      "source_url": "https://www.openstreetmap.org/node/13332644971",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/13332644971",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Andreas Strandman",
+          "source": "https://unsplash.com/photos/white-and-silver-table-lamp-on-brown-wooden-table-4LaFanthIOw",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "4LaFanthIOw.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1014,
+      "name": "gowork",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5802293,
+      "longitude": -46.6820644,
+      "osm_ref": "osm:node/13338904567",
+      "source_url": "https://www.openstreetmap.org/node/13338904567",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/13338904567",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Croissant",
+          "source": "https://unsplash.com/photos/yellow-sofa-near-wall-matzZGQk4o4",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "matzZGQk4o4.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1015,
+      "name": "youw",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.5725607,
+      "longitude": -46.6894981,
+      "osm_ref": "osm:node/13338911083",
+      "source_url": "https://www.openstreetmap.org/node/13338911083",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/13338911083",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "nrd",
+          "source": "https://unsplash.com/photos/a-desk-with-a-computer-and-a-keyboard-on-it-LFbIWlI0GFw",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "LFbIWlI0GFw.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1016,
+      "name": "Espaço Sequoia",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São José dos Campos",
+      "street": "Avenida da Aclimação",
+      "number": "622",
+      "neighborhood": "Jardim Alvorada",
+      "zip_code": "12240-570",
+      "latitude": -23.2252105,
+      "longitude": -45.9128833,
+      "osm_ref": "osm:node/13790916285",
+      "source_url": "https://www.openstreetmap.org/node/13790916285",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/13790916285",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "nrd",
+          "source": "https://unsplash.com/photos/an-empty-office-with-a-long-table-and-chairs-DeDWCcLUHSs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "DeDWCcLUHSs.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1017,
+      "name": "Grand Plaza Work",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Santo André",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.6486149,
+      "longitude": -46.5317562,
+      "osm_ref": "osm:node/13854603094",
+      "source_url": "https://www.openstreetmap.org/node/13854603094",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/13854603094",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Annie Spratt",
+          "source": "https://unsplash.com/photos/a-desk-with-a-chair-and-a-window-in-the-background-cpDBPCwTs2s",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "cpDBPCwTs2s.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1018,
+      "name": "It Coworking",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Presidente Prudente",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -22.1228777,
+      "longitude": -51.3915472,
+      "osm_ref": "osm:node/14212062972",
+      "source_url": "https://www.openstreetmap.org/node/14212062972",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/14212062972",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Rodeo Project Management Software",
+          "source": "https://unsplash.com/photos/brown-wooden-table-with-chairs-V5Pg4sc6CAs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "V5Pg4sc6CAs.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1019,
+      "name": "Innovare Cowork",
+      "description": "Salas para profissionais de saúde, estética e negócios em Vinhedo.",
+      "city": "Vinhedo",
+      "street": "Avenida Páscoa Zanetti Trevisan",
+      "number": "510",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.0382352,
+      "longitude": -46.9816884,
+      "osm_ref": "osm:node/14256937323",
+      "source_url": "https://innovarecoworking.com.br/",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/14256937323",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://innovarecoworking.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de sala"
+          }
+        ],
+        "types": [
+          "Sala de atendimento",
+          "Escritório privativo"
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Denys Striyeshyn",
+          "source": "https://unsplash.com/photos/brown-wooden-table-and-chairs-wJ7yGwz2-00",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "wJ7yGwz2-00.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1020,
+      "name": "Workspace",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.560178,
+      "longitude": -46.6748277,
+      "osm_ref": "osm:way/334734582",
+      "source_url": "https://www.openstreetmap.org/way/334734582",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/334734582",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Don Kaveen",
+          "source": "https://unsplash.com/photos/a-room-with-a-desk-and-a-laptop-on-it-p2u7eu00DCA",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "p2u7eu00DCA.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1021,
+      "name": "Casa B2Mamy",
+      "description": "Espaço da comunidade B2Mamy voltado a mães empreendedoras, em Pinheiros.",
+      "city": "São Paulo",
+      "street": "Rua Mateus Grou",
+      "number": "576",
+      "neighborhood": "Pinheiros",
+      "zip_code": "05415-040",
+      "latitude": -23.5612312,
+      "longitude": -46.6860162,
+      "osm_ref": "osm:way/450156506",
+      "source_url": "https://www.b2mamy.com.br/",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/450156506",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://www.b2mamy.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, perfil da comunidade e Instagram"
+          }
+        ],
+        "instagram": "https://www.instagram.com/b2mamy",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Declan Sun",
+          "source": "https://unsplash.com/photos/an-office-with-a-plant-in-the-middle-of-the-room-fftMS_6sRHo",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "fftMS_6sRHo.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1022,
+      "name": "Teia Pinheiros",
+      "description": "Coworking público da Ade Sampa na Rua Sumidouro. O acesso segue as regras do programa Teia.",
+      "city": "São Paulo",
+      "street": "Rua Sumidouro",
+      "number": "580",
+      "neighborhood": "Pinheiros",
+      "zip_code": "05428-010",
+      "latitude": -23.5642099,
+      "longitude": -46.7011672,
+      "osm_ref": "osm:way/450169186",
+      "source_url": "https://adesampa.com.br/teia/work/pinheiros/",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/450169186",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/work/pinheiros/",
+            "checked_on": "2026-12-01",
+            "fields": "Nome atual, endereço e horário de atendimento"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "types": [
+          "Estação de trabalho"
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Declan Sun",
+          "source": "https://unsplash.com/photos/an-office-with-a-desk-and-chairs-and-a-window-HYYHvBsZOfU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "HYYHvBsZOfU.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 1023,
+      "name": "Unique Building Offices",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Vinhedo",
+      "street": "Rua Célia P. Monteiro",
+      "number": "250",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.0369242,
+      "longitude": -46.9866309,
+      "osm_ref": "osm:way/558480248",
+      "source_url": "https://www.openstreetmap.org/way/558480248",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/558480248",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Minh Pham",
+          "source": "https://unsplash.com/photos/brown-and-white-wooden-desk-with-chair-and-laptop-lB9ylP8e9Sg",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "lB9ylP8e9Sg.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1024,
+      "name": "Global Labs",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Araraquara",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -21.7976837,
+      "longitude": -48.1745884,
+      "osm_ref": "osm:way/614283374",
+      "source_url": "https://www.openstreetmap.org/way/614283374",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "23:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "23:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "23:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "23:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "23:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/614283374",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Caroline Badran",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-glass-walls-and-plants-B74lBYC3PXI",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "B74lBYC3PXI.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1025,
+      "name": "Co-necta Coworking",
+      "description": "Coworking da Vila Ema com estrutura de trabalho para profissionais autônomos e empresas.",
+      "city": "São José dos Campos",
+      "street": "Praça Chuí",
+      "number": "35",
+      "neighborhood": "Vila Ema",
+      "zip_code": "12243-380",
+      "latitude": -23.2073633,
+      "longitude": -45.8977508,
+      "osm_ref": "osm:way/638633401",
+      "source_url": "https://www.co-necta.com/",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/638633401",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://www.co-necta.com/",
+            "checked_on": "2026-12-01",
+            "fields": "Perfil do espaço e Instagram"
+          }
+        ],
+        "instagram": "https://instagram.com/conectacoworking",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Ryan Ancill",
+          "source": "https://unsplash.com/photos/brown-wooden-table-with-black-laptop-computer-on-top-5684tm9pat8",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "5684tm9pat8.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1026,
+      "name": "Vilinha",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São José dos Campos",
+      "street": "Rua José Francisco Alves",
+      "number": "173",
+      "neighborhood": "Vila Ema",
+      "zip_code": "12243-060",
+      "latitude": -23.2062037,
+      "longitude": -45.9023996,
+      "osm_ref": "osm:way/638633572",
+      "source_url": "https://www.openstreetmap.org/way/638633572",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/638633572",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Aalo Lens",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-desks-and-chairs-IN_YVhv-Le8",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "IN_YVhv-Le8.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1027,
+      "name": "L'Oasi Coworking",
+      "description": "Coworking na Vila Adyana com estações de trabalho, escritórios privativos e salas de atendimento.",
+      "city": "São José dos Campos",
+      "street": "Rua Coronel José Domingues de Vasconcelos",
+      "number": "181",
+      "neighborhood": "Vila Adyana",
+      "zip_code": "12243-840",
+      "latitude": -23.1960432,
+      "longitude": -45.892789,
+      "osm_ref": "osm:way/659590451",
+      "source_url": "https://loasicoworking.com.br/",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "20:00"
+        },
+        {
+          "day": 6,
+          "enabled": true,
+          "from": "09:00",
+          "to": "13:00"
+        }
+      ],
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/659590451",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://loasicoworking.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de espaço"
+          }
+        ],
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo",
+          "Sala de atendimento"
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Alexandru Acea",
+          "source": "https://unsplash.com/photos/turned-on-flat-screen-monitor-and-laptop-on-desk-Zg9R__O-8fM",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Zg9R__O-8fM.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1029,
+      "name": "Grand Hub",
+      "description": "Coworking e salas comerciais na região do Taquaral, em Campinas. Também oferece serviços de escritório virtual.",
+      "city": "Campinas",
+      "street": "Rua José Lins do Rego",
+      "number": "129",
+      "neighborhood": "Parque Alto Taquaral",
+      "zip_code": null,
+      "latitude": -22.8649933,
+      "longitude": -47.0525028,
+      "osm_ref": "osm:way/1047741184",
+      "source_url": "https://grandhub.com.br/",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1047741184",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          },
+          {
+            "url": "https://grandhub.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Perfil e tipos de espaço"
+          }
+        ],
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo"
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Nathan Van Egmond",
+          "source": "https://unsplash.com/photos/silver-macbook-pro-on-brown-wooden-desk-naL5IO2dT40",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "naL5IO2dT40.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1030,
+      "name": "Espaço Empresarial",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Descalvado",
+      "street": "Rua Nicolau Antônio Lobo",
+      "number": null,
+      "neighborhood": null,
+      "zip_code": "13690-000",
+      "latitude": -21.9106281,
+      "longitude": -47.6208772,
+      "osm_ref": "osm:way/1209443684",
+      "source_url": "https://www.openstreetmap.org/way/1209443684",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1209443684",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Patrick Langwallner",
+          "source": "https://unsplash.com/photos/white-flower-in-vase-on-table-4eld0s-hwoo",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "4eld0s-hwoo.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1031,
+      "name": "Área p/ 160 pessoas",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "São Paulo",
+      "street": null,
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.6439836,
+      "longitude": -46.7205353,
+      "osm_ref": "osm:way/1500323992",
+      "source_url": "https://www.openstreetmap.org/way/1500323992",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1500323992",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Domingo Alvarez E",
+          "source": "https://unsplash.com/photos/white-and-red-chalk-board-Niv2v0idsv0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Niv2v0idsv0.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1032,
+      "name": "Think Tech & Coworking",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Boituva",
+      "street": "Avenida Zélia de Lima Rosa",
+      "number": null,
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.2937699,
+      "longitude": -47.6508295,
+      "osm_ref": "osm:way/1503798058",
+      "source_url": "https://www.openstreetmap.org/way/1503798058",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1503798058",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Domingo Alvarez E",
+          "source": "https://unsplash.com/photos/white-and-brown-window-blinds-tkhUqM1Eq1E",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "tkhUqM1Eq1E.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 1033,
+      "name": "Casa da Juventude Wiliam Paulo Venâncio Pereira",
+      "description": "Localização registrada no OpenStreetMap. Confirme funcionamento e acesso antes de visitar.",
+      "city": "Boituva",
+      "street": "Rua Benedito Rodrigues de Melo",
+      "number": "300",
+      "neighborhood": null,
+      "zip_code": null,
+      "latitude": -23.2933492,
+      "longitude": -47.6491209,
+      "osm_ref": "osm:way/1504083399",
+      "source_url": "https://www.openstreetmap.org/way/1504083399",
+      "opening_hours": null,
+      "catalog_details": {
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1504083399",
+            "checked_on": "2026-11-27",
+            "fields": "Registro geográfico, endereço e horários quando presentes"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Ahmet Sali",
+          "source": "https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-desk-yApMfJ8sh18",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "yApMfJ8sh18.webp"
+        }
+      },
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 2001,
+      "name": "Teia Grajaú",
+      "description": "Unidade pública da Ade Sampa no bairro Cantinho do Céu. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Maria Moassab Barbour",
+      "number": "S/N",
+      "neighborhood": "Cantinho do Céu",
+      "source_url": "https://adesampa.com.br/teia/work/grajau/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/grajau/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-space-with-computers-and-plants-DKV-jw5Hu0g",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "DKV-jw5Hu0g.webp"
+        }
+      },
+      "zip_code": "04849-503",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2002,
+      "name": "Teia Interlagos",
+      "description": "Unidade pública da Ade Sampa no bairro Interlagos. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Av. Interlagos",
+      "number": "6122",
+      "neighborhood": "Interlagos",
+      "source_url": "https://adesampa.com.br/teia/work/interlagos/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/interlagos/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "JP Lockwood",
+          "source": "https://unsplash.com/photos/black-leather-padded-chair-beside-brown-wooden-table-vYXBUftnh9s",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "vYXBUftnh9s.webp"
+        }
+      },
+      "zip_code": "04777-000",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2003,
+      "name": "Teia Lapa",
+      "description": "Unidade pública da Ade Sampa no bairro Vila Romana. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Catão",
+      "number": "611",
+      "neighborhood": "Vila Romana",
+      "source_url": "https://adesampa.com.br/teia/work/lapa/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/lapa/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-desks-and-plants-lZkRGePI5HA",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "lZkRGePI5HA.webp"
+        }
+      },
+      "zip_code": "05049-000",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2004,
+      "name": "Teia Parque Novo Mundo",
+      "description": "Unidade pública da Ade Sampa no bairro Parque Vila Maria. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Av. Ernesto Augusto Lopes",
+      "number": "100",
+      "neighborhood": "Parque Vila Maria",
+      "source_url": "https://adesampa.com.br/teia/work/parque-novo-mundo/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/parque-novo-mundo/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-lounge-area-with-seating-and-desks-OomWjRY_qPY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "OomWjRY_qPY.webp"
+        }
+      },
+      "zip_code": "02169-030",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2005,
+      "name": "Teia Pinheirinho",
+      "description": "Unidade pública da Ade Sampa no bairro Conjunto City Jaraguá. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Camilo Zanotti",
+      "number": "92",
+      "neighborhood": "Conjunto City Jaraguá",
+      "source_url": "https://adesampa.com.br/teia/work/pinheirinho/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/pinheirinho/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Samuel Regan-Asante",
+          "source": "https://unsplash.com/photos/black-office-rolling-chair-near-brown-window-curtain-Z4qAX447FEU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Z4qAX447FEU.webp"
+        }
+      },
+      "zip_code": "02998-080",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2006,
+      "name": "Teia São Miguel Paulista",
+      "description": "Unidade pública da Ade Sampa no bairro Vila Jacuí. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Ana Flora Pinheiro de Sousa",
+      "number": "76",
+      "neighborhood": "Vila Jacuí",
+      "source_url": "https://adesampa.com.br/teia/work/sao-miguel-paulista/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/sao-miguel-paulista/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-plants-and-hanging-lights-5hGx8Ak_0as",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "5hGx8Ak_0as.webp"
+        }
+      },
+      "zip_code": "08060-150",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2007,
+      "name": "Teia Tamanduateí",
+      "description": "Unidade pública da Ade Sampa no bairro Vila Independência. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Av. Presidente Wilson",
+      "number": "4801",
+      "neighborhood": "Vila Independência",
+      "source_url": "https://adesampa.com.br/teia/work/tamanduatei/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/tamanduatei/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-plants-and-desk-mBcar0a3Fj8",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "mBcar0a3Fj8.webp"
+        }
+      },
+      "zip_code": "03153-001",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2008,
+      "name": "Teia Perus",
+      "description": "Unidade pública da Ade Sampa no bairro Vila Perus. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Antônio Maia",
+      "number": "651",
+      "neighborhood": "Vila Perus",
+      "source_url": "https://adesampa.com.br/teia/work/teia-perus/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/teia-perus/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Sanni Sahil",
+          "source": "https://unsplash.com/photos/black-computer-monitor-on-desk-xv8XBza8Z5k",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "xv8XBza8Z5k.webp"
+        }
+      },
+      "zip_code": "05204-110",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2009,
+      "name": "Teia Três Lagos",
+      "description": "Unidade pública da Ade Sampa no bairro Jardim Belcito. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Maria Moura da Conceição",
+      "number": "S/N",
+      "neighborhood": "Jardim Belcito",
+      "source_url": "https://adesampa.com.br/teia/work/tres-lagos/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/tres-lagos/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Lance Anderson",
+          "source": "https://unsplash.com/photos/macbook-pro-on-brown-wooden-desk-9lPRtU-mZRg",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "9lPRtU-mZRg.webp"
+        }
+      },
+      "zip_code": "04855-257",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2010,
+      "name": "Teia Vergueiro",
+      "description": "Unidade pública da Ade Sampa no bairro Liberdade. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Rua Vergueiro",
+      "number": "1000",
+      "neighborhood": "Liberdade",
+      "source_url": "https://adesampa.com.br/teia/work/vergueiro/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/vergueiro/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-wooden-beams-and-plants-3pfPFO8XRbI",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "3pfPFO8XRbI.webp"
+        }
+      },
+      "zip_code": "01504-000",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "10:00",
+          "to": "19:00"
+        },
+        {
+          "day": 6,
+          "enabled": true,
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2011,
+      "name": "Teia Vila Curuçá",
+      "description": "Unidade pública da Ade Sampa no bairro Itaim Paulista. A rede Teia oferece estações gratuitas de trabalho; consulte as condições de uso e o agendamento oficial.",
+      "city": "São Paulo",
+      "street": "Av. Marechal Tito",
+      "number": "3452",
+      "neighborhood": "Itaim Paulista",
+      "source_url": "https://adesampa.com.br/teia/work/vila-curuca/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://adesampa.com.br/teia/work/vila-curuca/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          },
+          {
+            "url": "https://adesampa.com.br/teia/faq-teia/",
+            "checked_on": "2026-12-01",
+            "fields": "Gratuidade e regras de uso"
+          }
+        ],
+        "instagram": "https://www.instagram.com/adesampa/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Tiago ib Machado",
+          "source": "https://unsplash.com/photos/modern-office-workspace-with-indoor-plants-HjKoLK6Eif0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "HjKoLK6Eif0.webp"
+        }
+      },
+      "zip_code": "08161-495",
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "08:00",
+          "to": "17:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "is_free": true,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "amenities": []
+    },
+    {
+      "id": 2101,
+      "name": "GoWork Itaim Bibi 2",
+      "description": "Escritórios flexíveis em prédio na Rua Renato Paes de Barros, perto da Avenida Nove de Julho.",
+      "city": "São Paulo",
+      "street": "Rua Renato Paes de Barros",
+      "number": "33",
+      "neighborhood": "Itaim Bibi",
+      "source_url": "https://www.gowork.com.br/coworking-9-julho-sao-paulo/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-9-julho-sao-paulo/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-desks-with-computers-and-hanging-lights-hjdM_mlzzWY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "hjdM_mlzzWY.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2102,
+      "name": "GoWork Alameda Santos",
+      "description": "Salas privativas na Alameda Santos, a poucos minutos da estação Brigadeiro.",
+      "city": "São Paulo",
+      "street": "Alameda Santos",
+      "number": "647",
+      "neighborhood": null,
+      "source_url": "https://www.gowork.com.br/coworking-alameda-santos-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-alameda-santos-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Haberdoedas",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-wooden-beams-and-plants-lilNr5W_FFU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "lilNr5W_FFU.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2103,
+      "name": "GoWork Funchal",
+      "description": "Escritórios flexíveis na Rua Funchal, com acesso pela estação Vila Olímpia.",
+      "city": "São Paulo",
+      "street": "Rua Funchal",
+      "number": "538",
+      "neighborhood": "Vila Olímpia",
+      "source_url": "https://www.gowork.com.br/coworking-berrini-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-berrini-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Julia",
+          "source": "https://unsplash.com/photos/green-plants-on-white-wooden-table-UNVvKmnjzKs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "UNVvKmnjzKs.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2104,
+      "name": "GoWork Paulista 475",
+      "description": "Escritórios e salas na Avenida Paulista, em frente à estação Brigadeiro.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "475",
+      "neighborhood": null,
+      "source_url": "https://www.gowork.com.br/coworking-brigadeiro-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-brigadeiro-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Mindspace Studio",
+          "source": "https://unsplash.com/photos/white-round-table-with-chairs-537j94qTwDc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "537j94qTwDc.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2105,
+      "name": "GoWork Paulista 2202",
+      "description": "Escritórios flexíveis na Avenida Paulista, no trecho da Consolação.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "2202",
+      "neighborhood": null,
+      "source_url": "https://www.gowork.com.br/coworking-consolacao-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-consolacao-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "kate.sade",
+          "source": "https://unsplash.com/photos/a-conference-room-with-chairs-and-a-large-painting-on-the-wall-OiHtbBm6tj4",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "OiHtbBm6tj4.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2106,
+      "name": "GoWork Fradique Coutinho",
+      "description": "Escritórios flexíveis na Rua dos Pinheiros, no entorno da estação Fradique Coutinho.",
+      "city": "São Paulo",
+      "street": "Rua dos Pinheiros",
+      "number": "498",
+      "neighborhood": "Pinheiros",
+      "source_url": "https://www.gowork.com.br/coworking-fradique-coutinho-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-fradique-coutinho-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Colin White",
+          "source": "https://unsplash.com/photos/a-conference-room-with-a-large-table-and-chairs-PvNXRpRfbwo",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PvNXRpRfbwo.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2107,
+      "name": "GoWork Jardim Paulista",
+      "description": "Salas privativas em edifício na Alameda Ministro Rocha Azevedo, perto da Avenida Paulista.",
+      "city": "São Paulo",
+      "street": "Alameda Ministro Rocha Azevedo",
+      "number": "912",
+      "neighborhood": "Jardim Paulista",
+      "source_url": "https://www.gowork.com.br/coworking-jardim-paulista-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-jardim-paulista-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Aleksandrs Karevs",
+          "source": "https://unsplash.com/photos/a-conference-room-with-a-large-table-and-chairs-ZCDA1-cih6o",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "ZCDA1-cih6o.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2108,
+      "name": "GoWork Butantã 468",
+      "description": "Unidade em Pinheiros com escritórios flexíveis, perto da estação Faria Lima.",
+      "city": "São Paulo",
+      "street": "Rua Butantã",
+      "number": "468",
+      "neighborhood": "Pinheiros",
+      "source_url": "https://www.gowork.com.br/coworking-morumbi-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-morumbi-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Jakub Żerdzicki",
+          "source": "https://unsplash.com/photos/orange-chairs-around-a-conference-room-table-Jrq1Bmb2Mmk",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Jrq1Bmb2Mmk.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2109,
+      "name": "GoWork Paulista 302",
+      "description": "Escritórios privativos junto à estação Brigadeiro, com internet e recepção.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "302",
+      "neighborhood": null,
+      "source_url": "https://www.gowork.com.br/coworking-bela-vista-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-bela-vista-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Musemind",
+          "source": "https://unsplash.com/photos/a-conference-room-with-a-long-table-and-chairs-Xm67QMObhNs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Xm67QMObhNs.webp"
+        }
+      },
+      "amenities": [
+        "wifi",
+        "reception"
+      ],
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null
+    },
+    {
+      "id": 2110,
+      "name": "GoWork Joaquim Antunes",
+      "description": "Unidade em Pinheiros com salas privativas e atendimento bilíngue.",
+      "city": "São Paulo",
+      "street": "Rua Joaquim Antunes",
+      "number": "470",
+      "neighborhood": "Pinheiros",
+      "source_url": "https://www.gowork.com.br/coworking-joaquim-antunes-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-joaquim-antunes-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "andy chiu",
+          "source": "https://unsplash.com/photos/modern-conference-room-with-large-table-and-chairs-Je5JlRkxseU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Je5JlRkxseU.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2111,
+      "name": "GoWork Amauri 227",
+      "description": "Prédio de escritórios flexíveis com recepção na Rua Amauri.",
+      "city": "São Paulo",
+      "street": "Rua Amauri",
+      "number": "227",
+      "neighborhood": "Itaim Bibi",
+      "source_url": "https://www.gowork.com.br/coworking-rua-amauri-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-rua-amauri-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Neon Wang",
+          "source": "https://unsplash.com/photos/modern-conference-room-with-long-wooden-table-and-chairs-eyz70mo9x-E",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "eyz70mo9x-E.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2112,
+      "name": "GoWork Itaim Bibi 1",
+      "description": "Prédio no Itaim Bibi com escritórios flexíveis e espaço de gravação.",
+      "city": "São Paulo",
+      "street": "Rua Renato Paes de Barros",
+      "number": "618",
+      "neighborhood": "Itaim Bibi",
+      "source_url": "https://www.gowork.com.br/coworking-santo-amaro-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-santo-amaro-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Petr",
+          "source": "https://unsplash.com/photos/green-and-black-chair-beside-green-plant-i5IuumGvics",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "i5IuumGvics.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2113,
+      "name": "GoWork Amauri 116",
+      "description": "Unidade na Rua Amauri com salas privativas e andares para equipes.",
+      "city": "São Paulo",
+      "street": "Rua Amauri",
+      "number": "116",
+      "neighborhood": "Itaim Bibi",
+      "source_url": "https://www.gowork.com.br/coworking-jardim-europa-sp/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://www.gowork.com.br/coworking-jardim-europa-sp/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/goworkcoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "NEW DATA SERVICES",
+          "source": "https://unsplash.com/photos/two-chairs-near-the-window-nZ50HrjAFNc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "nZ50HrjAFNc.webp"
+        }
+      },
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2201,
+      "name": "Eureka Norte-Sul 1549",
+      "description": "Unidade no Cambuí com mesas dedicadas e salas privativas.",
+      "city": "Campinas",
+      "street": "Avenida José de Souza Campos",
+      "number": "1549",
+      "neighborhood": "Cambuí",
+      "source_url": "https://eurekacoworking.com/locais/av-norte-sul-1549/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/av-norte-sul-1549/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "David Marquez",
+          "source": "https://unsplash.com/photos/conference-room-with-black-table-8ZGZYOLeYz0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "8ZGZYOLeYz0.webp"
+        }
+      },
+      "complement": "5º e 7º andares",
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2202,
+      "name": "Eureka Norte-Sul 507",
+      "description": "Coworking, reuniões e eventos no Cambuí, em Campinas.",
+      "city": "Campinas",
+      "street": "Avenida José de Souza Campos",
+      "number": "507",
+      "neighborhood": "Cambuí",
+      "source_url": "https://eurekacoworking.com/locais/av-norte-sul-507/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo",
+          "Sala de reunião",
+          "Espaço para eventos"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/av-norte-sul-507/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Musemind",
+          "source": "https://unsplash.com/photos/an-office-with-yellow-and-black-accents-and-a-glass-wall-PEjEZzNx4GY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PEjEZzNx4GY.webp"
+        }
+      },
+      "complement": "1º andar",
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2203,
+      "name": "Eureka Paulista 2439",
+      "description": "Coworking e salas de reunião perto da estação Consolação.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "2439",
+      "neighborhood": null,
+      "source_url": "https://eurekacoworking.com/locais/av-paulista-2439/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo",
+          "Sala de reunião",
+          "Espaço para eventos"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/av-paulista-2439/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "ASR Design Studio",
+          "source": "https://unsplash.com/photos/a-long-table-with-a-bunch-of-chairs-around-it-ri3EqQWYahM",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "ri3EqQWYahM.webp"
+        }
+      },
+      "complement": "3º, 4º, 5º, 11º e 15º andares",
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2204,
+      "name": "Eureka Paulista 460",
+      "description": "Escritórios privativos para equipes na Avenida Paulista.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "460",
+      "neighborhood": null,
+      "source_url": "https://eurekacoworking.com/locais/av-paulista-460/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/av-paulista-460/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Slidebean",
+          "source": "https://unsplash.com/photos/brown-wooden-table-set-m2RFkLGL8Qs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "m2RFkLGL8Qs.webp"
+        }
+      },
+      "complement": "2ª sobreloja",
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2205,
+      "name": "Eureka Paulista 688",
+      "description": "Coworking e salas de reunião com terraço na Avenida Paulista.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "688",
+      "neighborhood": null,
+      "source_url": "https://eurekacoworking.com/locais/av-paulista-688/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/av-paulista-688/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Jakub Żerdzicki",
+          "source": "https://unsplash.com/photos/orange-and-pink-chairs-at-a-wooden-table-Ct6XLcNY_80",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Ct6XLcNY_80.webp"
+        }
+      },
+      "complement": "2º, 17º e 18º andares",
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2206,
+      "name": "Eureka Casa Guararapes",
+      "description": "Espaço da Eureka com salas de reunião e foco em eventos corporativos.",
+      "city": "São Paulo",
+      "street": "Avenida Brasil",
+      "number": "637",
+      "neighborhood": null,
+      "source_url": "https://eurekacoworking.com/locais/casa-guararapes/",
+      "catalog_details": {
+        "types": [
+          "Sala de reunião",
+          "Espaço para eventos"
+        ],
+        "sources": [
+          {
+            "url": "https://eurekacoworking.com/locais/casa-guararapes/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/eurekacoworking/",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Jakub Żerdzicki",
+          "source": "https://unsplash.com/photos/orange-chairs-around-a-wooden-conference-table-0_OlKblZ4eY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "0_OlKblZ4eY.webp"
+        }
+      },
+      "complement": null,
+      "capacity": null,
+      "zip_code": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2301,
+      "name": "Workflex Jardim Satélite",
+      "description": "Unidade Workflex identificada na Avenida Andrômeda. Consulte os planos e as condições de visita diretamente com o operador.",
+      "city": "São José dos Campos",
+      "street": "Avenida Andrômeda",
+      "number": "227",
+      "neighborhood": "Jardim Satélite",
+      "source_url": "https://www.meuworkflex.com.br/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://www.meuworkflex.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/grupoworkflex",
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Invest Europe",
+          "source": "https://unsplash.com/photos/modern-conference-room-with-frosted-glass-and-bDABXzkqexg",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "bDABXzkqexg.webp"
+        }
+      },
+      "zip_code": "12230-000",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2302,
+      "name": "Workflex Jardim Aquarius",
+      "description": "Unidade Workflex na Avenida Comendador Vicente de Paulo Penido. Confirme o tipo de espaço e disponibilidade com o operador.",
+      "city": "São José dos Campos",
+      "street": "Avenida Comendador Vicente de Paulo Penido",
+      "number": "564",
+      "neighborhood": "Jardim Aquarius",
+      "source_url": "https://www.meuworkflex.com.br/",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho"
+        ],
+        "sources": [
+          {
+            "url": "https://www.meuworkflex.com.br/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e dados publicados da unidade"
+          }
+        ],
+        "instagram": "https://www.instagram.com/grupoworkflex",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Lowell So",
+          "source": "https://unsplash.com/photos/black-and-gray-office-rolling-chair-beside-white-window-curtain--EljnGHqRvU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "-EljnGHqRvU.webp"
+        }
+      },
+      "zip_code": "12246-856",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 4592,
+      "name": "IWG Paulista Casa das Rosas",
+      "description": "Espaço de trabalho junto à Casa das Rosas, no início da Avenida Paulista.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "37",
+      "neighborhood": "Bela Vista",
+      "source_url": "https://www.myspacesworks.com/centre/1592/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/1592/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "David Marquez",
+          "source": "https://unsplash.com/photos/conference-table-in-modern-meeting-room-YnqYhUioGRY",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "YnqYhUioGRY.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": null,
+      "complement": "4º andar",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 9931,
+      "name": "IWG Jardins – Tutoia",
+      "description": "Estações e salas na Rua Manuel da Nóbrega, na região do Paraíso.",
+      "city": "São Paulo",
+      "street": "Rua Manuel da Nóbrega",
+      "number": "676",
+      "neighborhood": "Paraíso",
+      "source_url": "https://www.myspacesworks.com/centre/6931/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/6931/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Fatih Beki",
+          "source": "https://unsplash.com/photos/conference-table-in-library-with-bookshelves-8yCw47vChI0",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "8yCw47vChI0.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "04001-002",
+      "complement": null,
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 9979,
+      "name": "IWG Liberdade – São Joaquim",
+      "description": "Escritórios flexíveis na Avenida da Liberdade, na região da estação São Joaquim.",
+      "city": "São Paulo",
+      "street": "Avenida da Liberdade",
+      "number": "851",
+      "neighborhood": "Liberdade",
+      "source_url": "https://www.myspacesworks.com/centre/6979/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/6979/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Neon Wang",
+          "source": "https://unsplash.com/photos/modern-conference-room-with-long-wooden-table-and-chairs-rm3PeMyY2GU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "rm3PeMyY2GU.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "01503-001",
+      "complement": "Térreo, 1º e 2º andares",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 7427,
+      "name": "IWG Paulista Center 3",
+      "description": "Escritórios mobiliados no edifício do Shopping Center 3.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "2064",
+      "neighborhood": null,
+      "source_url": "https://www.myspacesworks.com/centre/4427/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/4427/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Aalo Lens",
+          "source": "https://unsplash.com/photos/modern-office-with-desks-and-wood-accents-PeRMFBdrScs",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PeRMFBdrScs.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "01310-200",
+      "complement": "14º andar",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 10335,
+      "name": "IWG Centro XV de Novembro",
+      "description": "Escritórios flexíveis no centro histórico, junto ao edifício da Bolsa.",
+      "city": "São Paulo",
+      "street": "Rua XV de Novembro",
+      "number": "228",
+      "neighborhood": "Centro",
+      "source_url": "https://www.myspacesworks.com/centre/7335/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/7335/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "Caroline Badran",
+          "source": "https://unsplash.com/photos/modern-conference-room-with-leather-chairs-and-table-Q31mm9jfUWU",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "Q31mm9jfUWU.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "01013-000",
+      "complement": "2º andar",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 3323,
+      "name": "IWG Paulista Consolação – Edifício São Luiz",
+      "description": "Espaço de trabalho no Edifício São Luiz, no trecho da Avenida Paulista próximo à Consolação.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "2300",
+      "neighborhood": null,
+      "source_url": "https://www.myspacesworks.com/centre/323/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/323/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "sala de reunião",
+          "author": "David Marquez",
+          "source": "https://unsplash.com/photos/conference-table-in-modern-meeting-room-3I2hBX2ruq4",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "3I2hBX2ruq4.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "01310-300",
+      "complement": "Pilotis",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 9995,
+      "name": "Regus Frei Caneca – Bela Vista",
+      "description": "Unidade Regus na região da Frei Caneca, a poucos quarteirões da Paulista.",
+      "city": "São Paulo",
+      "street": "Rua Antônio Carlos",
+      "number": "220",
+      "neighborhood": "Consolação",
+      "source_url": "https://www.myspacesworks.com/centre/6995/details",
+      "catalog_details": {
+        "types": [
+          "Estação de trabalho",
+          "Sala de reunião",
+          "Escritório privativo"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myspacesworks.com/centre/6995/details",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço, tipos de espaço e horário de recepção"
+          }
+        ],
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "The Yardcoworking",
+          "source": "https://unsplash.com/photos/modern-office-interior-with-chairs-and-desks-K-Cj2udYd4g",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "K-Cj2udYd4g.webp"
+        }
+      },
+      "opening_hours": [
+        {
+          "day": 0,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        },
+        {
+          "day": 1,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 2,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 3,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 4,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 5,
+          "enabled": true,
+          "from": "09:00",
+          "to": "18:00"
+        },
+        {
+          "day": 6,
+          "enabled": false,
+          "from": "",
+          "to": ""
+        }
+      ],
+      "zip_code": "01309-010",
+      "complement": "1º andar",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "amenities": []
+    },
+    {
+      "id": 2401,
+      "name": "Club Coworking Avenida Paulista",
+      "description": "Unidade perto do metrô Consolação que também recebe eventos corporativos.",
+      "city": "São Paulo",
+      "street": "Avenida Paulista",
+      "number": "2028",
+      "neighborhood": "Bela Vista",
+      "source_url": "https://clubcoworking.com.br/locais/club-coworking-av-paulista/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião",
+          "Espaço para eventos"
+        ],
+        "sources": [
+          {
+            "url": "https://clubcoworking.com.br/locais/club-coworking-av-paulista/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de espaço"
+          }
+        ],
+        "instagram": "https://www.instagram.com/clubcoworkingbr/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "A Space Office",
+          "source": "https://unsplash.com/photos/modern-office-space-with-desks-chairs-and-sofa-PFaIaIwhlGc",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PFaIaIwhlGc.webp"
+        }
+      },
+      "zip_code": "01310-927",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2402,
+      "name": "Club Coworking Faria Lima",
+      "description": "Salas privativas e de reunião na esquina da Juscelino Kubitschek com a Faria Lima.",
+      "city": "São Paulo",
+      "street": "Avenida Presidente Juscelino Kubitschek",
+      "number": "1327",
+      "neighborhood": "Itaim Bibi",
+      "source_url": "https://clubcoworking.com.br/locais/club-coworking-faria-lima/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://clubcoworking.com.br/locais/club-coworking-faria-lima/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de espaço"
+          }
+        ],
+        "instagram": "https://www.instagram.com/clubcoworkingbr/",
+        "photo": {
+          "alt": "ambiente interno de trabalho",
+          "author": "Marc Wieland",
+          "source": "https://unsplash.com/photos/modern-office-with-city-view-from-high-floor-PK-XFfQgDGw",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "PK-XFfQgDGw.webp"
+        }
+      },
+      "zip_code": "04543-011",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    },
+    {
+      "id": 2403,
+      "name": "Club Coworking Pinheiros",
+      "description": "Escritórios e salas de reunião na Rua Pais Leme, perto da estação Pinheiros.",
+      "city": "São Paulo",
+      "street": "Rua Pais Leme",
+      "number": "524",
+      "neighborhood": "Pinheiros",
+      "source_url": "https://clubcoworking.com.br/locais/club-coworking-pinheiros/",
+      "catalog_details": {
+        "types": [
+          "Escritório privativo",
+          "Sala de reunião"
+        ],
+        "sources": [
+          {
+            "url": "https://clubcoworking.com.br/locais/club-coworking-pinheiros/",
+            "checked_on": "2026-12-01",
+            "fields": "Endereço e tipos de espaço"
+          }
+        ],
+        "instagram": "https://www.instagram.com/clubcoworkingbr/",
+        "photo": {
+          "alt": "ambiente de trabalho com mesas",
+          "author": "Marc Wieland",
+          "source": "https://unsplash.com/photos/modern-office-space-with-city-view-and-desks-56U797Gamac",
+          "license": "Licença Unsplash",
+          "license_url": "https://unsplash.com/license",
+          "illustrative": true,
+          "file": "56U797Gamac.webp"
+        }
+      },
+      "zip_code": "05424-010",
+      "capacity": null,
+      "hourly_price": null,
+      "daily_price": null,
+      "monthly_price": null,
+      "booking_enabled": false,
+      "is_free": false,
+      "opening_hours": null,
+      "amenities": []
+    }
+  ],
+  "retired": [
+    {
+      "osm_ref": "osm:way/724162823",
+      "name": "Campus Girassol",
+      "reason": "O operador informa encerramento em 31/03/2026.",
+      "source": {
+        "url": "https://www.campusgirassol.com.br/",
+        "checked_on": "2026-12-01",
+        "fields": "Encerramento das atividades"
+      }
+    }
+  ]
+}

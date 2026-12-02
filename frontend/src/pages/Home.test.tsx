@@ -24,7 +24,7 @@ test.each([false, true])('catalog cards stay rendered with reduced motion = %s',
         return observer
     })
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
-        data: [{ ...getStaticSpace(1), name: 'Coworking Centro', amenities: [] }],
+        data: [{ ...getStaticSpace(1), catalog_details: null, name: 'Coworking Centro', amenities: [] }],
         meta: { total: 1, current_page: 1, last_page: 1 },
     })))
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })

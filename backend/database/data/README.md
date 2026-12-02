@@ -23,3 +23,23 @@ Não versione arquivos PBF. Após migrar, com um administrador cadastrado e o ca
 ```sh
 php artisan db:seed --class=OsmCoworkingsSpSeeder --force
 ```
+
+## Catálogo ampliado
+
+`catalog_sp.json` reúne registros curados, registros derivados do OSM e novas unidades
+consultadas nas páginas dos operadores. Cada consulta verificada registra a URL, a data e
+os campos a que se aplica. Os registros somente OSM não confirmam atendimento atual.
+Os preços indisponíveis não são estimados. O conjunto `retired` guarda os fechamentos
+confirmados para desativar os cadastros existentes sem apagar histórico.
+
+Após migrar e cadastrar um administrador, rode:
+
+```sh
+php artisan db:seed --class=CatalogEnrichmentSeeder --force
+```
+
+Esse comando inclui as unidades anteriores; não é preciso executar os seeders legados.
+Ao editar a fonte, copie a projeção `spaces` para `frontend/src/lib/staticSpaces.json`
+(os contextos Docker do backend e do frontend são separados). As fotos locais e seus
+créditos ficam em `frontend/src/assets/workspaces/`. Cadastros publicados fora do catálogo
+curado podem continuar fornecendo fotografias pelo endpoint de fotos.

@@ -15,6 +15,23 @@ export interface SpacePhoto {
     url: string
 }
 
+export interface CatalogPhoto {
+    file: string
+    alt: string
+    author: string
+    source: string
+    license: string
+    license_url: string
+    illustrative: boolean
+}
+
+export interface CatalogDetails {
+    photo: CatalogPhoto
+    instagram?: string
+    types?: string[]
+    sources: { url: string; checked_on: string; fields: string }[]
+}
+
 export interface Space {
     id: number
     name: string
@@ -34,6 +51,7 @@ export interface Space {
     booking_enabled: boolean
     source_url: string | null
     osm_ref?: string | null
+    catalog_details?: CatalogDetails | null
     rating_avg: number | null
     reviews_count: number
     is_favorite: boolean
@@ -66,6 +84,7 @@ export type SpacePayload = Omit<
     | 'opening_hours'
     | 'availability'
     | 'osm_ref'
+    | 'catalog_details'
 > & { opening_hours: DaySchedule[] | null; availability?: DaySchedule[] }
 
 export interface Paginated<T> {
