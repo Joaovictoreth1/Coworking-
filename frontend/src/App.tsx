@@ -6,6 +6,7 @@ import { ToastContainer } from './components/Toast'
 import { href, navigate, useRoute, useRouteId, type Route } from './lib/route'
 import { STATIC_MODE, STATIC_NOTICE } from './lib/staticMode'
 import { primaryButton } from './lib/ui'
+import { bookingIntentQuery, readBookingIntent } from './lib/bookingIntent'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -34,6 +35,7 @@ const ROUTE_TITLES: Record<Route, string> = {
     spaces: 'Gerenciar locais · Coworking Brasil',
     'space-new': 'Novo espaço · Coworking Brasil',
     'space-edit': 'Editar espaço · Coworking Brasil',
+    'not-found': 'Página não encontrada · Coworking Brasil',
 }
 
 function FullScreenLoader({ label }: { label: string }) {
@@ -66,7 +68,11 @@ function AppContent() {
     useEffect(() => {
         if (loading || STATIC_MODE) return
         // Logou/cadastrou? Sai das telas de autenticação e cai na home ou painel.
-        if (user && isAuthRoute) navigate('home')
+        if (user && isAuthRoute) {
+            const intent = readBookingIntent(window.location.hash)
+            if (intent) navigate('space-detail', intent.spaceId, bookingIntentQuery(intent))
+            else navigate('home')
+        }
         // Rotas protegidas exigem login
         if (!user && isPrivateRoute) navigate('login')
         // Rotas exclusivas de admin bloqueiam usuários comuns
@@ -89,13 +95,18 @@ function AppContent() {
         return <FullScreenLoader label="Carregando aplicação..." />
     }
 
-    if (!user && route === 'login') return <Login onGoRegister={() => navigate('register')} />
-    if (!user && route === 'register') return <Register onGoLogin={() => navigate('login')} />
+    function continueAuth(next: 'login' | 'register') {
+        const intent = readBookingIntent(window.location.hash)
+        navigate(next, undefined, intent ? bookingIntentQuery(intent) : '')
+    }
+
+    if (!user && route === 'login') return <Login onGoRegister={() => continueAuth('register')} />
+    if (!user && route === 'register') return <Register onGoLogin={() => continueAuth('login')} />
 
     if (route === 'space-detail' && routeId !== null) return <SpaceDetail key={routeId} id={routeId} />
 
     if (route === 'favorites') return user ? <Favorites /> : null
-    if (route === 'my-bookings') return user ? <MyBookings /> : null
+    if (route === 'my-bookings') return user ? <MyBookings admin={user.is_admin} /> : null
 
     if (isAdminRoute) {
         if (!user) return null
@@ -105,7 +116,17 @@ function AppContent() {
         if (route === 'space-edit' && routeId !== null) return <SpaceForm key={routeId} id={routeId} />
     }
 
-    return <Home />
+    if (route === 'home') return <Home />
+
+    return (
+        <ComponentBody>
+            <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+                <h1 className="font-display text-2xl font-bold text-slate-900">Página não encontrada</h1>
+                <p>O endereço mudou ou não está mais disponível.</p>
+                <a href={href('home')} className={primaryButton}>Voltar ao catálogo</a>
+            </section>
+        </ComponentBody>
+    )
 }
 
 export default function App() {

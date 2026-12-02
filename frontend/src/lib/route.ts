@@ -11,6 +11,7 @@ export type Route =
     | 'favorites'
     | 'my-bookings'
     | 'admin-dashboard'
+    | 'not-found'
 
 type StaticRoute = Exclude<Route, 'space-edit' | 'space-detail'>
 
@@ -23,6 +24,7 @@ const PATHS: Record<StaticRoute, string> = {
     favorites: '#/favoritos',
     'my-bookings': '#/minhas-reservas',
     'admin-dashboard': '#/admin/dashboard',
+    'not-found': '#/pagina-nao-encontrada',
 }
 
 const EDIT_PATH = /^#\/admin\/locais\/(\d+)\/editar$/
@@ -43,7 +45,7 @@ function parse(hash: string): Route {
     if (hash === PATHS['admin-dashboard']) return 'admin-dashboard'
     if (EDIT_PATH.test(hash)) return 'space-edit'
     if (DETAIL_PATH.test(hash)) return 'space-detail'
-    return 'home'
+    return hash === '' || hash === PATHS.home ? 'home' : 'not-found'
 }
 
 function subscribe(callback: () => void) {
@@ -52,12 +54,12 @@ function subscribe(callback: () => void) {
 }
 
 export function useRoute(): Route {
-    return useSyncExternalStore(subscribe, () => parse(window.location.hash))
+    return useSyncExternalStore(subscribe, () => parse(window.location.hash.split('?')[0]))
 }
 
 /** Id das rotas com parâmetro (#/locais/12 e #/admin/locais/12/editar), ou null nas outras. */
 export function useRouteId(): number | null {
-    return useSyncExternalStore(subscribe, () => parseId(window.location.hash))
+    return useSyncExternalStore(subscribe, () => parseId(window.location.hash.split('?')[0]))
 }
 
 export function href(
@@ -73,6 +75,6 @@ export function href(
     return PATHS[route as StaticRoute] ?? '#/'
 }
 
-export function navigate(route: Route | 'space', id?: number) {
-    window.location.hash = href(route, id)
+export function navigate(route: Route | 'space', id?: number, query = '') {
+    window.location.hash = href(route, id) + query
 }
