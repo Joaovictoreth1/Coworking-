@@ -32,6 +32,8 @@
 		header @assets Cache-Control "public, max-age=31536000, immutable"
 		@html not path /assets/*
 		header @html Cache-Control "no-cache"
+		@react_entry path / /index.html
+		header @react_entry Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://viacep.com.br"
 		try_files {path} /index.html
 		file_server
 	}

@@ -59,7 +59,7 @@ class SpaceRequest extends FormRequest
             'booking_enabled' => ['sometimes', 'boolean'],
             'source_url' => ['nullable', 'url:http,https', 'max:2048'],
 
-            'amenities' => ['nullable', 'array', 'max:40'],
+            'amenities' => ['nullable', 'array', 'list', 'max:40'],
             'amenities.*' => ['string', 'max:60', 'distinct:ignore_case'],
 
             ...$this->scheduleRules('opening_hours'),
@@ -72,7 +72,7 @@ class SpaceRequest extends FormRequest
     {
         // Horários (from/to) só são exigidos nos dias marcados: isso é conferido em after().
         return [
-            $field => [$this->bookingEnabled() ? 'required' : 'nullable', 'array', 'size:7'],
+            $field => [$this->bookingEnabled() ? 'required' : 'nullable', 'array', 'list', 'size:7'],
             "$field.*.day" => ['required', 'integer', 'between:0,6', 'distinct'],
             "$field.*.enabled" => ['required', 'boolean'],
             "$field.*.from" => ['nullable', 'date_format:H:i'],

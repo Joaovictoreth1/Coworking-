@@ -17,6 +17,7 @@ test('describes the São Paulo catalog without promising reservations in static 
 
     expect(screen.getByText(/Explore coworkings.*em São Paulo/)).toBeVisible()
     expect(screen.getByText(/Consulte o site oficial/)).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Catálogo em HTML para consultar offline' })).toHaveAttribute('href', expect.stringMatching(/\/catalogo\.html$/))
     expect(screen.queryByText(/confirmação imediata|voucher digital/)).not.toBeInTheDocument()
 })
 

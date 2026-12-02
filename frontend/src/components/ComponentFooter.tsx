@@ -48,7 +48,9 @@ export default function ComponentFooter() {
                 <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
                     <p>© {new Date().getFullYear()} {APP_NAME}. Todos os direitos reservados.</p>
                     {STATIC_MODE ? (
-                        <p>Coworkings, salas privativas e espaços gratuitos em um só lugar.</p>
+                        <a className="underline" href={`${import.meta.env.BASE_URL}catalogo.html`}>
+                            Catálogo em HTML para consultar offline
+                        </a>
                     ) : (
                         <p>
                             Parte do catálogo: dados ©{' '}

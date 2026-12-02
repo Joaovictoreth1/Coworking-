@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Reservation;
 use App\Models\Space;
 use App\Models\SpacePhoto;
 use App\Models\User;
@@ -359,6 +360,49 @@ class AdminSpaceTest extends TestCase
 
         $this->assertDatabaseMissing('spaces', ['id' => $space->id]);
         Storage::disk('public')->assertMissing($photo->path);
+    }
+
+    public function test_structured_space_fields_must_be_json_lists(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->withToken($admin->createApiToken())->postJson('/api/admin/spaces', [
+            'name' => 'Local informativo',
+            'city' => 'São Paulo',
+            'state' => 'SP',
+            'is_active' => true,
+            'booking_enabled' => false,
+            'amenities' => ['internet' => 'Wi-Fi'],
+            'opening_hours' => array_combine(
+                ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+                array_map(static fn (int $day) => ['day' => $day, 'enabled' => false], range(0, 6)),
+            ),
+        ])->assertUnprocessable()->assertJsonValidationErrors(['amenities', 'opening_hours']);
+
+        $this->assertDatabaseMissing('spaces', ['name' => 'Local informativo']);
+    }
+
+    public function test_only_confirmed_reservations_that_have_not_ended_block_deletion(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $space = Space::factory()->create();
+        $future = Reservation::factory()->create(['space_id' => $space->id]);
+        Reservation::factory()->create([
+            'space_id' => $space->id,
+            'starts_at' => now()->subDays(2),
+            'ends_at' => now()->subDay(),
+        ]);
+
+        $this->withHeader('Authorization', 'Bearer '.$admin->createApiToken())
+            ->deleteJson("/api/admin/spaces/{$space->id}")
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('space');
+        $this->assertDatabaseHas('reservations', ['id' => $future->id]);
+        $this->assertModelExists($space);
+
+        $future->update(['status' => Reservation::STATUS_CANCELLED]);
+        $this->deleteJson("/api/admin/spaces/{$space->id}")->assertOk();
+        $this->assertModelMissing($space);
     }
 
     public function test_photo_upload_reorder_validation_and_delete(): void

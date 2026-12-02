@@ -26,13 +26,27 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) => $request->is('api', 'api/*') || $request->expectsJson(),
         );
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request): Response {
-            if ($request->is('api/*') && $response instanceof JsonResponse && $response->getStatusCode() >= 400) {
+            if (! $request->is('api', 'api/*')) {
+                return $response;
+            }
+
+            $status = $response->getStatusCode();
+            if ($status >= 500) {
+                $response->headers->remove('Content-Length');
+
+                return new JsonResponse(['message' => 'Erro interno do servidor.'], $status, $response->headers->all());
+            }
+
+            if ($response instanceof JsonResponse && $status >= 400) {
                 $data = $response->getData(true);
-                if (! is_string($data['message'] ?? null) || $data['message'] === '') {
-                    $data['message'] = Response::$statusTexts[$response->getStatusCode()] ?? 'Erro inesperado.';
+                if (! is_array($data)) {
+                    $data = [];
+                }
+                if (! is_string($data['message'] ?? null) || trim($data['message']) === '') {
+                    $data['message'] = Response::$statusTexts[$status] ?? 'Erro inesperado.';
                     $response->setData($data);
                 }
             }

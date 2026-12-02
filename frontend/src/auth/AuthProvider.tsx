@@ -21,7 +21,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             })
             .catch((err) => {
                 // Só descarta o token se o servidor disse que ele é inválido
-                if (err instanceof ApiError && err.status === 401) tokenStorage.clear()
+                if (!cancelled && err instanceof ApiError && err.status === 401 && tokenStorage.get() === token) {
+                    tokenStorage.clear()
+                }
             })
             .finally(() => {
                 if (!cancelled) setLoading(false)
