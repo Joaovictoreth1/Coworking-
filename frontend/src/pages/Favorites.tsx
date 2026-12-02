@@ -64,7 +64,7 @@ export default function Favorites() {
     function goToPage(next: number) {
         setPage(next)
         setLoading(true)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.scrollTo({ top: 0 })
     }
 
     return (
