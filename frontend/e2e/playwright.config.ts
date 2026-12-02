@@ -18,11 +18,12 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
     webServer: [
-        ...(!process.env.E2E_EXTERNAL_API ? [{
-            command: 'php artisan serve --host=127.0.0.1 --port=8010 --no-reload',
-            cwd: fileURLToPath(new URL('../../backend', import.meta.url)),
+        {
+            command: 'node e2e/serve-api.mjs',
+            cwd: frontend,
             url: `${api}/up`,
-        }] : []),
+            gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },
+        },
         {
             command: 'node e2e/serve.mjs api',
             cwd: frontend,

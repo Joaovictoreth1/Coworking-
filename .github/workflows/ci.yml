@@ -31,23 +31,9 @@ jobs:
           php-version: '8.4'
           extensions: pdo_sqlite, bcmath, intl, zip
           coverage: none
-      - name: Install and seed Laravel
+      - name: Install Laravel
         working-directory: backend
-        env:
-          APP_ENV: testing
-          DB_CONNECTION: sqlite
-          CACHE_STORE: array
-          SESSION_DRIVER: array
-          QUEUE_CONNECTION: sync
-        run: |
-          composer install --no-interaction --no-progress --prefer-dist
-          cp .env.example .env
-          php artisan key:generate
-          export DB_DATABASE="$RUNNER_TEMP/coworking-e2e.sqlite"
-          touch "$DB_DATABASE"
-          php artisan migrate --seed --force
-          printf 'APP_ENV=%s\nDB_CONNECTION=%s\nDB_DATABASE=%s\nCACHE_STORE=%s\nSESSION_DRIVER=%s\nQUEUE_CONNECTION=%s\n' \
-            "$APP_ENV" "$DB_CONNECTION" "$DB_DATABASE" "$CACHE_STORE" "$SESSION_DRIVER" "$QUEUE_CONNECTION" >> "$GITHUB_ENV"
+        run: composer install --no-interaction --no-progress --prefer-dist
       - name: Install Playwright Chromium
         working-directory: frontend
         run: |
