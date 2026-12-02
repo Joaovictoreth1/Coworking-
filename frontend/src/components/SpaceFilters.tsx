@@ -75,7 +75,7 @@ export default function SpaceFilters({ value, options, onChange, onClear }: Spac
             {/* Título invisível para leitores de tela melhorar a semântica da <section> */}
             <h2 id="filters-heading" className="sr-only">Filtros de busca</h2>
             <div className="mb-4 grid gap-3 border-b border-slate-100 pb-4 sm:grid-cols-3">
-                {([['city', 'Cidade'], ['brand', 'Rede / marca'], ['type', 'Tipo de espaço']] as const).map(([key, label]) => (
+                {([['city', 'Cidade'], ['brand', 'Rede / marca'], ['type', 'Tipo de espaço'], ['amenity', 'Comodidade']] as const).map(([key, label]) => (
                     <label key={key} className="min-w-0 text-xs font-medium text-slate-700">
                         {label}
                         <select value={value[key]} onChange={(event) => setFilter(key, event.target.value)}
@@ -86,6 +86,21 @@ export default function SpaceFilters({ value, options, onChange, onClear }: Spac
                         </select>
                     </label>
                 ))}
+                <label className="text-xs font-medium text-slate-700">
+                    Capacidade mínima
+                    <input type="number" min="1" max="100000" value={value.capacity}
+                        onChange={(event) => setFilter('capacity', event.target.value)}
+                        className={`mt-1 h-10 w-full px-3 text-sm ${inputClass(false)}`} />
+                </label>
+                <label className="text-xs font-medium text-slate-700">
+                    Dia de locação (horário cadastrado)
+                    <select value={value.weekday} onChange={(event) => setFilter('weekday', event.target.value)}
+                        className={`mt-1 h-10 w-full px-3 text-sm ${inputClass(false)}`}>
+                        <option value="">Qualquer dia</option>
+                        {['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'].map((day, index) =>
+                            <option key={day} value={index}>{day}</option>)}
+                    </select>
+                </label>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-3">
                     <label className="flex items-center gap-2 text-sm text-slate-700">
                         <input type="checkbox" checked={value.hours} onChange={(event) => setFilter('hours', event.target.checked)} />

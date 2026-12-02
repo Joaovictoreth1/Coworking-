@@ -14,10 +14,13 @@ export type CatalogFilters = Omit<FilterState, 'sort'> & {
     type: string
     hours: boolean
     favorites: boolean
+    capacity: string
+    amenity: string
+    weekday: string
 }
 
 export const emptyCatalogFilters: CatalogFilters = {
-    ...EMPTY_FILTERS, city: '', brand: '', type: '', hours: false, favorites: false,
+    ...EMPTY_FILTERS, city: '', brand: '', type: '', hours: false, favorites: false, capacity: '', amenity: '', weekday: '',
 }
 
 export const normalize = (value: string) =>
@@ -39,6 +42,7 @@ export function catalogOptions(spaces: Space[]) {
         city: distinct(spaces.map((space) => space.city)),
         brand: distinct(spaces.map(brandOf)),
         type: distinct(spaces.flatMap((space) => space.catalog_details?.types ?? [])),
+        amenity: [...new Map(spaces.flatMap((space) => space.amenities).map((value) => [normalize(value), value])).values()].sort(collator.compare),
     }
 }
 
@@ -72,6 +76,13 @@ export function discoverSpaces(spaces: Space[], search: string, filters: Catalog
         if (filters.type && !space.catalog_details?.types?.includes(filters.type)) return false
         if (filters.hours && !hasHours(space)) return false
         if (filters.favorites && !space.is_favorite) return false
+        if (filters.capacity && (space.capacity === null || space.capacity < Number(filters.capacity))) return false
+        if (filters.amenity && !space.amenities.some((item) => normalize(item) === normalize(filters.amenity))) return false
+        if (filters.weekday) {
+            const schedule = space.availability.length ? space.availability : space.opening_hours
+            if (!space.booking_enabled || !schedule.some(({ day, enabled, from, to }) =>
+                day === Number(filters.weekday) && enabled && from && to)) return false
+        }
         return (!filters.priceType && !range) || prices(space, filters.priceType).some(
             (price) => !range || (price >= (min ?? 0) && price <= (max ?? Infinity)),
         )
@@ -110,6 +121,9 @@ export function readCatalogLocation(hash: string): CatalogLocation {
             minPrice: params.get('min') ?? '', maxPrice: params.get('max') ?? '', sort,
             priceType: price === 'free' || price === 'hourly' || price === 'daily' || price === 'monthly' ? price : '',
             hours: params.get('hours') === '1', favorites: params.get('favorites') === '1',
+            capacity: /^[1-9]\d{0,5}$/.test(params.get('capacity') ?? '') ? params.get('capacity')! : '',
+            amenity: params.get('amenity') ?? '',
+            weekday: /^[0-6]$/.test(params.get('weekday') ?? '') ? params.get('weekday')! : '',
         },
     }
 }
@@ -118,6 +132,7 @@ export function catalogHash({ search, filters, page, view }: CatalogLocation) {
     const params = new URLSearchParams()
     const values = {
         q: search.trim(), city: filters.city, brand: filters.brand, type: filters.type,
+        capacity: filters.capacity, amenity: filters.amenity, weekday: filters.weekday,
         hours: filters.hours ? '1' : '', favorites: filters.favorites ? '1' : '',
         price: filters.priceType, min: filters.minPrice, max: filters.maxPrice,
         sort: filters.sort !== 'recent' ? filters.sort : '',
