@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import { BookingWidget } from '../components/BookingWidget'
+import BookingNavigation from '../components/BookingNavigation'
 import ComponentBody from '../components/ComponentBody'
 import FavoriteButton from '../components/FavoriteButton'
 import {
@@ -279,6 +280,12 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2">
+                                    {!STATIC_MODE && space.booking_enabled !== false && (
+                                        <button type="button" className={secondaryButton}
+                                            onClick={() => document.getElementById('booking-date')?.focus()}>
+                                            Ver agenda
+                                        </button>
+                                    )}
                                     <button
                                         type="button"
                                         onClick={handleShare}
@@ -323,6 +330,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                             alt={current.alt}
                                             width={current.width}
                                             height={current.height}
+                                            fetchPriority="high"
                                             decoding="async"
                                             className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.01]"
                                         />
@@ -557,7 +565,10 @@ export default function SpaceDetail({ id }: { id: number }) {
                                 </p>
                             )}
                         </aside>
-                    ) : <BookingWidget space={space} />}
+                    ) : <div className="space-y-3">
+                        {user && <BookingNavigation current="agenda" spaceId={space.id} admin={user.is_admin} />}
+                        <BookingWidget space={space} />
+                    </div>}
                 </div>
             )}
 

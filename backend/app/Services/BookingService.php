@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Booking;
+use App\Models\Reservation;
 use App\Models\Space;
 use App\Models\User;
-use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Validation\ValidationException;
@@ -258,16 +258,21 @@ class BookingService
         $activeSpaces = Space::where('is_active', true)->count();
         $totalSpaces = Space::count();
 
-        // Reservas ativas hoje
-        $today = Carbon::today();
-        $activeBookingsToday = Booking::where('status', Booking::STATUS_CONFIRMED)
-            ->whereDate('start_time', '<=', $today)
-            ->whereDate('end_time', '>=', $today)
-            ->count();
-
-        $occupancyRate = $activeSpaces > 0
-            ? round(($activeBookingsToday / $activeSpaces) * 100, 1)
-            : 0.0;
+        $today = CarbonImmutable::today(config('coworking.timezone'));
+        $start = $today->utc();
+        $end = $today->addDay()->utc();
+        $now = CarbonImmutable::now('UTC');
+        $bookable = Space::query()->where('is_active', true)->where('booking_enabled', true);
+        $bookableCount = (clone $bookable)->count();
+        $occupied = (clone $bookable)->where(function ($query) use ($start, $end) {
+            $query->whereHas('bookings', fn ($booking) => $booking
+                ->where('status', Booking::STATUS_CONFIRMED)->where('start_time', '<', $end)->where('end_time', '>', $start))
+                ->orWhereHas('reservations', fn ($reservation) => $reservation->confirmed()
+                    ->where('starts_at', '<', $end)->where('ends_at', '>', $start));
+        })->count();
+        $activeReservations = Booking::whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED])
+            ->where('end_time', '>', $now)->count()
+            + Reservation::query()->confirmed()->where('ends_at', '>', $now)->count();
 
         return [
             'total_bookings' => $totalBookings,
@@ -278,7 +283,8 @@ class BookingService
             'total_revenue' => $totalRevenue,
             'active_spaces' => $activeSpaces,
             'total_spaces' => $totalSpaces,
-            'occupancy_rate' => min(100.0, $occupancyRate),
+            'occupancy_rate' => $bookableCount ? round(100 * $occupied / $bookableCount, 1) : 0.0,
+            'active_reservations' => $activeReservations,
         ];
     }
 }

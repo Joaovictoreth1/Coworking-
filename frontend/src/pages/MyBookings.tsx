@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import ComponentBody from '../components/ComponentBody'
+import BookingNavigation from '../components/BookingNavigation'
 import { SearchIcon } from '../components/icons'
 import { BookingCardSkeleton } from '../components/Skeleton'
 import { useCancelBookingMutation, useUserBookingsQuery } from '../hooks/useBookings'
@@ -61,7 +62,7 @@ function getStatusBadge(status: Booking['status']) {
     }
 }
 
-export default function MyBookings() {
+export default function MyBookings({ admin = false }: { admin?: boolean }) {
     const [selectedTab, setSelectedTab] = useState<StatusFilter>('')
     const [page, setPage] = useState(1)
     const [searchQuery, setSearchQuery] = useState('')
@@ -79,13 +80,28 @@ export default function MyBookings() {
     // Fecha modais abertos ao pressionar Escape
     useEffect(() => {
         if (!selectedVoucher && cancellingId === null) return
+        const previous = document.activeElement
+        const dialog = document.querySelector<HTMLElement>(selectedVoucher ? '#booking-voucher-dialog' : '#booking-cancel-dialog')
+        dialog?.focus()
         const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Tab' && dialog) {
+                const controls = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select:not([disabled]), textarea:not([disabled])'))
+                const next = e.shiftKey ? controls.at(-1) : controls[0]
+                const edge = e.shiftKey ? controls[0] : controls.at(-1)
+                if (document.activeElement === edge || !dialog.contains(document.activeElement) || document.activeElement === dialog) {
+                    e.preventDefault()
+                    next?.focus()
+                }
+            }
             if (e.key !== 'Escape') return
             if (selectedVoucher) setSelectedVoucher(null)
             else if (cancellingId !== null && !cancelMutation.isPending) setCancellingId(null)
         }
         document.addEventListener('keydown', onKeyDown)
-        return () => document.removeEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+            if (previous instanceof HTMLElement) previous.focus()
+        }
     }, [selectedVoucher, cancellingId, cancelMutation.isPending])
 
     const filteredBookings = useMemo(() => {
@@ -139,6 +155,8 @@ export default function MyBookings() {
                         Explorar Mais Espaços
                     </a>
                 </div>
+
+                <div className="pt-4"><BookingNavigation current="history" admin={admin} /></div>
 
                 {/* Abas de Filtro e Busca */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-5 border-b border-slate-100">
@@ -370,6 +388,8 @@ export default function MyBookings() {
                 >
                     <div
                         role="dialog"
+                        id="booking-voucher-dialog"
+                        tabIndex={-1}
                         aria-modal="true"
                         aria-labelledby="voucher-modal-title"
                         className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-100 space-y-6"
@@ -481,6 +501,8 @@ export default function MyBookings() {
                 >
                     <div
                         role="dialog"
+                        id="booking-cancel-dialog"
+                        tabIndex={-1}
                         aria-modal="true"
                         aria-labelledby="cancel-booking-modal-title"
                         className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-100 space-y-4"

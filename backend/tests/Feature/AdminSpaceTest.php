@@ -9,6 +9,7 @@ use App\Models\Reservation;
 use App\Models\Space;
 use App\Models\SpacePhoto;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -131,6 +132,37 @@ class AdminSpaceTest extends TestCase
                 'active_spaces',
                 'occupancy_rate',
             ]);
+    }
+
+    public function test_occupancy_counts_each_bookable_place_once_across_both_contracts(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $spaces = Space::factory()->count(3)->create(['is_active' => true, 'booking_enabled' => true]);
+        Space::factory()->create(['is_active' => true, 'booking_enabled' => false]);
+        $this->travelTo(CarbonImmutable::parse('2030-02-03 12:00:00', 'UTC'));
+        $start = now()->addHours(2);
+        Booking::factory()->count(2)->create([
+            'space_id' => $spaces[0]->id,
+            'start_time' => $start,
+            'end_time' => $start->copy()->addHour(),
+            'status' => Booking::STATUS_CONFIRMED,
+        ]);
+        Reservation::factory()->create([
+            'space_id' => $spaces[1]->id,
+            'starts_at' => $start,
+            'ends_at' => $start->copy()->addHour(),
+        ]);
+        Booking::factory()->create([
+            'space_id' => $spaces[2]->id,
+            'start_time' => $start,
+            'end_time' => $start->copy()->addHour(),
+            'status' => Booking::STATUS_CANCELLED,
+        ]);
+
+        $this->withToken($admin->createApiToken())->getJson('/api/admin/metrics')
+            ->assertOk()
+            ->assertJsonPath('occupancy_rate', 66.7)
+            ->assertJsonPath('active_reservations', 3);
     }
 
     public function test_global_booking_routes_require_administrator_role(): void

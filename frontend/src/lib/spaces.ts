@@ -183,6 +183,7 @@ export interface AdminMetrics {
     active_spaces: number
     total_spaces: number
     occupancy_rate: number
+    active_reservations?: number
 }
 
 export const PRICE_TYPES: { value: PriceType | ''; label: string; unit: string }[] = [
