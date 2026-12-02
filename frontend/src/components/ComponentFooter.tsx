@@ -37,8 +37,9 @@ export default function ComponentFooter() {
                             </span>
                         </a>
                         <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">
-                            Encontre e reserve coworkings, salas de reunião e estações de trabalho em
-                            todo o Brasil — com confirmação imediata e voucher digital.
+                            {STATIC_MODE
+                                ? 'Explore coworkings, salas de reunião e estações de trabalho em São Paulo. Consulte o site oficial de cada local para confirmar horários e valores.'
+                                : 'Encontre e reserve coworkings, salas de reunião e estações de trabalho em todo o Brasil — com confirmação imediata e voucher digital.'}
                         </p>
                     </div>
                     <FooterColumn title="Navegação" links={NAV_LINKS} />
