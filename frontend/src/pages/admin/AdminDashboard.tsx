@@ -7,6 +7,7 @@ import {
     useAdminUpdateBookingStatusMutation,
 } from '../../hooks/useBookings'
 import { ApiError } from '../../lib/api'
+import BookingNavigation from '../../components/BookingNavigation'
 import { formatBookingDate, formatBookingTime } from '../../lib/bookingTime'
 import { href } from '../../lib/route'
 import { formatBRL, type Booking } from '../../lib/spaces'
@@ -117,7 +118,7 @@ export default function AdminDashboard() {
                             Dashboard Administrativo
                         </h1>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <a href={href('admin_spaces')} className={secondaryButton}>
                             Gerenciar Espaços
                         </a>
@@ -128,6 +129,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Erro ao carregar métricas */}
+                <BookingNavigation current="dashboard" admin />
                 {metricsError && (
                     <div
                         role="alert"
@@ -181,7 +183,7 @@ export default function AdminDashboard() {
                                     <span className="text-3xl font-black text-indigo-600">
                                         {metrics?.occupancy_rate ?? 0}%
                                     </span>
-                                    <span className="text-xs text-slate-500">dos locais ativos</span>
+                                    <span className="text-xs text-slate-600">dos locais reserváveis com reserva confirmada hoje</span>
                                 </div>
                                 <div className="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
                                     <div
@@ -196,24 +198,16 @@ export default function AdminDashboard() {
                     {/* Total de Reservas */}
                     <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
                         <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                            Total de Reservas
+                            Reservas ativas
                         </span>
                         {loadingMetrics ? (
                             <Skeleton className="h-8 w-3/4 mt-2" />
                         ) : (
                             <div className="mt-2">
                                 <span className="text-3xl font-black text-slate-900">
-                                    {metrics?.total_bookings ?? 0}
+                                    {metrics?.active_reservations ?? '—'}
                                 </span>
-                                <div className="flex items-center gap-2 text-xs text-slate-500 mt-1">
-                                    <span className="text-emerald-600 font-semibold">
-                                        {metrics?.confirmed_bookings ?? 0} ativas
-                                    </span>
-                                    <span>·</span>
-                                    <span className="text-amber-600 font-semibold">
-                                        {metrics?.cancelled_bookings ?? 0} canceladas
-                                    </span>
-                                </div>
+                                <p className="mt-1 text-xs text-slate-600">Pendentes ou confirmadas e ainda não encerradas</p>
                             </div>
                         )}
                     </div>

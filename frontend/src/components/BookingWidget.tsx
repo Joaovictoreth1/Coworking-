@@ -2,7 +2,9 @@ import { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '../auth/context'
 import { isBookingConflict, useBookingPreviewQuery, useCreateBookingMutation } from '../hooks/useBookings'
 import { ApiError } from '../lib/api'
-import { getBookingScheduleError, getDefaultBookingSlot } from '../lib/bookingSchedule'
+import { bookingIntentQuery, readBookingIntent } from '../lib/bookingIntent'
+import { getBookingScheduleError, getDefaultBookingSlot, scheduleDateTime } from '../lib/bookingSchedule'
+import BookingSlots from './BookingSlots'
 import { navigate } from '../lib/route'
 import { formatBRL, type Space } from '../lib/spaces'
 import { inputClass, primaryButton } from '../lib/ui'
@@ -11,22 +13,18 @@ interface BookingWidgetProps {
     space: Space
 }
 
-function scheduleDateTime(timestamp: number, timeZone: string) {
-    const parts = new Intl.DateTimeFormat('en', {
-        timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-    }).formatToParts(timestamp)
-    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((value) => value.type === type)?.value
-    return `${part('year')}-${part('month')}-${part('day')}T${part('hour')}:${part('minute')}:${part('second')}`
-}
-
 export function BookingWidget({ space }: BookingWidgetProps) {
     const { user } = useAuth()
 
     const [nowMs, setNowMs] = useState(() => Date.now())
     const nowInSchedule = useMemo(() => scheduleDateTime(nowMs, space.timezone), [nowMs, space.timezone])
     const todayDate = nowInSchedule.split('T')[0]
-    const [defaultSlot] = useState(() => getDefaultBookingSlot(space.opening_hours, todayDate))
+    const [defaultSlot] = useState(() => {
+        const intent = readBookingIntent(window.location.hash)
+        return intent?.spaceId === space.id && intent.date >= todayDate
+            ? intent
+            : getDefaultBookingSlot(space.availability.length ? space.availability : space.opening_hours, todayDate)
+    })
     const [date, setDate] = useState(defaultSlot.date)
     const [startTime, setStartTime] = useState(defaultSlot.start)
     const [endTime, setEndTime] = useState(defaultSlot.end)
@@ -35,6 +33,13 @@ export function BookingWidget({ space }: BookingWidgetProps) {
     useEffect(() => {
         const timer = window.setInterval(() => setNowMs(Date.now()), 30_000)
         return () => window.clearInterval(timer)
+    }, [])
+
+    useEffect(() => {
+        const query = new URLSearchParams(window.location.hash.split('?')[1])
+        if (query.get('agenda') === '1' || readBookingIntent(window.location.hash)) {
+            document.getElementById('booking-date')?.focus()
+        }
     }, [])
 
     // A API interpreta horários sem offset no fuso do espaço.
@@ -53,9 +58,10 @@ export function BookingWidget({ space }: BookingWidgetProps) {
     const isPastDateTime = Boolean(startIso && startIso < nowInSchedule)
 
     const scheduleError = hasCompleteInputs
-        ? getBookingScheduleError(space.opening_hours, date, startTime, endTime)
+        ? getBookingScheduleError(space.availability.length ? space.availability : space.opening_hours, date, startTime, endTime)
         : null
-    const canPreview = space.is_active && hasCompleteInputs && !isInvalidOrder && !isPastDateTime && !scheduleError
+    const hasBookableRate = space.is_free || Boolean(space.hourly_price || space.daily_price)
+    const canPreview = space.is_active && hasBookableRate && hasCompleteInputs && !isInvalidOrder && !isPastDateTime && !scheduleError
 
     // Consulta prévia e validação em tempo real de conflitos
     const {
@@ -74,7 +80,9 @@ export function BookingWidget({ space }: BookingWidgetProps) {
 
     const localValidationError = !space.is_active
         ? 'Este espaço está temporariamente inativo para novas reservas.'
-        : isInvalidOrder
+        : !hasBookableRate
+          ? 'O local não informou uma tarifa para este tipo de reserva.'
+          : isInvalidOrder
           ? 'O horário de saída deve ser posterior ao horário de entrada.'
           : isPastDateTime
             ? 'O horário de início não pode ser no passado.'
@@ -108,7 +116,9 @@ export function BookingWidget({ space }: BookingWidgetProps) {
         if (!space.is_active) return
 
         if (!user) {
-            navigate('login')
+            const intent = { spaceId: space.id, date, start: startTime, end: endTime }
+            const query = bookingIntentQuery(intent)
+            navigate('login', undefined, readBookingIntent(query) ? query : '')
             return
         }
 
@@ -179,6 +189,11 @@ export function BookingWidget({ space }: BookingWidgetProps) {
                         required
                     />
                 </div>
+
+                {space.is_active && hasBookableRate && date >= todayDate && (
+                    <BookingSlots spaceId={space.id} date={date} now={nowInSchedule}
+                        onPick={(start, end) => { setStartTime(start); setEndTime(end) }} />
+                )}
 
                 {/* Intervalo de Horário */}
                 <div className="grid grid-cols-2 gap-3">
@@ -281,7 +296,7 @@ export function BookingWidget({ space }: BookingWidgetProps) {
                         </div>
                         <div className="flex justify-between text-sm font-bold text-slate-900 pt-2 border-t border-slate-200/80">
                             <span>Total estimado:</span>
-                            <span className="text-base text-emerald-600">
+                            <span className="text-base text-emerald-800">
                                 {preview.total_price === 0 ? 'Gratuito' : formatBRL(preview.total_price)}
                             </span>
                         </div>
@@ -291,7 +306,7 @@ export function BookingWidget({ space }: BookingWidgetProps) {
                 {/* Botão de Ação */}
                 <button
                     type="submit"
-                    disabled={user ? isBlocked : !space.is_active}
+                    disabled={user ? isBlocked : !space.is_active || !hasBookableRate}
                     className={`${primaryButton} w-full py-3.5 text-base font-semibold shadow-md disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                     {createBooking.isPending ? (

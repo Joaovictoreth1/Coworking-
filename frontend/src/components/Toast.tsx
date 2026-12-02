@@ -3,7 +3,7 @@ import { useToastStore, type ToastType } from '../store/useToastStore'
 function getToastStyles(type: ToastType): string {
     switch (type) {
         case 'success':
-            return 'bg-emerald-600 text-white border-emerald-700 shadow-emerald-900/20'
+            return 'bg-emerald-700 text-white border-emerald-800 shadow-emerald-900/20'
         case 'error':
             return 'bg-rose-600 text-white border-rose-700 shadow-rose-900/20'
         case 'warning':
@@ -22,7 +22,7 @@ export function ToastContainer() {
     return (
         <aside
             aria-label="Notificações do sistema"
-            className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"
+            className="fixed inset-x-4 bottom-5 z-50 ml-auto flex max-w-sm flex-col gap-2 pointer-events-none sm:right-5"
         >
             {toasts.map((toast) => (
                 <div
@@ -37,7 +37,7 @@ export function ToastContainer() {
                     <button
                         type="button"
                         onClick={() => removeToast(toast.id)}
-                        className="opacity-75 hover:opacity-100 transition-opacity p-1 text-lg leading-none cursor-pointer"
+                        className="rounded p-1 text-lg leading-none cursor-pointer hover:bg-black/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                         aria-label="Fechar notificação"
                     >
                         <span aria-hidden="true">&times;</span>

@@ -27,8 +27,14 @@ test('shows the local schedule on the booking card and voucher for timestamps re
     render(<QueryClientProvider client={client}><MyBookings /></QueryClientProvider>)
 
     expect(await screen.findByText(/^09:00 às 13:00/)).toBeVisible()
-    fireEvent.click(screen.getByRole('button', { name: /Comprovante/ }))
+    const trigger = screen.getByRole('button', { name: /Comprovante/ })
+    trigger.focus()
+    fireEvent.click(trigger)
     expect(screen.getByText('Horário / Período:').parentElement).toHaveTextContent('09:00 às 13:00 (4h)')
+    expect(screen.getByRole('dialog')).toHaveFocus()
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
 })
 
 test('navigates booking pages and resets to page one when the status changes', async () => {

@@ -17,6 +17,12 @@ export interface BookingPreviewResult {
     errors?: Record<string, string[]>
 }
 
+export interface DayAvailability {
+    timezone: string
+    window: { from: string; to: string } | null
+    busy: { starts_at: string; ends_at: string }[]
+}
+
 export interface AdminBookingFilters {
     status?: string
     space_id?: number
@@ -29,6 +35,9 @@ export interface AdminBookingFilters {
 // A API de reserva mora ao lado dos seus tipos (Booking/AdminMetrics em spaces.ts),
 // com respostas totalmente tipadas — sem `unknown` nem casts nos hooks.
 export const bookingsApi = {
+    availability: (spaceId: number, date: string) =>
+        request<DayAvailability>(`/spaces/${spaceId}/availability?${new URLSearchParams({ date })}`),
+
     preview: (spaceId: number, data: { start_time: string; end_time: string }) =>
         request<BookingPreviewResult>(`/spaces/${spaceId}/bookings/preview`, {
             method: 'POST',
