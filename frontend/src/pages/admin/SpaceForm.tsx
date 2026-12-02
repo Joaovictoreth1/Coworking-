@@ -318,7 +318,7 @@ export default function SpaceForm({ id }: { id: number | null }) {
             () =>
                 document
                     .querySelector('[data-error="true"]')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+                    ?.scrollIntoView({ block: 'center' }),
             50,
         )
     }

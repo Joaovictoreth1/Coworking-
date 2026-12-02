@@ -95,7 +95,7 @@ export function useSpaceSearch() {
 
     const goToPage = useCallback((next: number) => {
         setPage(next)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.scrollTo({ top: 0 })
     }, [])
 
     const errorMessage = query.isError
