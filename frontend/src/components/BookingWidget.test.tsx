@@ -103,6 +103,17 @@ test('does not submit a booking when the preview rejects the slot', async () => 
     expect(fetch).toHaveBeenCalledTimes(1)
 })
 
+test('hides the slot picker when the space only has a monthly rate', () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    mount({ ...space, hourly_price: null, monthly_price: 600 })
+
+    expect(screen.getByText('O local não informou uma tarifa para este tipo de reserva.')).toBeVisible()
+    expect(screen.queryByText('Ver horários livres e ocupados')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Horário Indisponível' })).toBeDisabled()
+    expect(fetch).not.toHaveBeenCalled()
+})
+
 test('shows the quoted price and submits the selected slot', async () => {
     const fetch = vi.fn()
         .mockImplementationOnce(() => Promise.resolve(Response.json({ available: true, duration_hours: 4, total_price: 200 })))

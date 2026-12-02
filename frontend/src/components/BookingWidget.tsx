@@ -190,7 +190,7 @@ export function BookingWidget({ space }: BookingWidgetProps) {
                     />
                 </div>
 
-                {space.is_active && date >= todayDate && (
+                {space.is_active && hasBookableRate && date >= todayDate && (
                     <BookingSlots spaceId={space.id} date={date} now={nowInSchedule}
                         onPick={(start, end) => { setStartTime(start); setEndTime(end) }} />
                 )}
