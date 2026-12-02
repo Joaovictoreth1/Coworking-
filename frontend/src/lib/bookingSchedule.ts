@@ -16,20 +16,34 @@ export function availabilitySlots(day: DayAvailability, date: string, now: strin
     const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
     const clock = (minute: number) =>
         `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`
+    const boundary = (value: string, roundUp = false) => {
+        const timestamp = Date.parse(value)
+        const local = scheduleDateTime(timestamp, timezone)
+        const localDate = local.slice(0, 10)
+        if (localDate < date) return 0
+        if (localDate > date) return 1440
+        return minutes(local.slice(11, 16)) + (roundUp && timestamp % 60_000 !== 0 ? 1 : 0)
+    }
     const intervals = busy.map(({ starts_at, ends_at }) => ({
-        start: scheduleDateTime(Date.parse(starts_at), timezone),
-        end: scheduleDateTime(Date.parse(ends_at), timezone),
+        start: boundary(starts_at),
+        end: boundary(ends_at, true),
     }))
     const slots = []
     const last = window.to === '00:00' ? 1439 : minutes(window.to)
     for (let minute = minutes(window.from); minute < last; minute += 60) {
-        const start = clock(minute)
-        const end = clock(Math.min(minute + 60, last))
-        const startAt = `${date}T${start}:00`
-        const endAt = `${date}T${end}:00`
-        const state = startAt < now ? 'past'
-            : intervals.some((item) => item.start < endAt && item.end > startAt) ? 'busy' : 'free'
-        slots.push({ start, end, state })
+        const blockEnd = Math.min(minute + 60, last)
+        const overlapping = intervals.filter(({ start, end }) => start < blockEnd && end > minute)
+        const boundaries = [...new Set([minute, blockEnd, ...overlapping.flatMap(({ start, end }) =>
+            [Math.max(start, minute), Math.min(end, blockEnd)])])].sort((a, b) => a - b)
+        for (let i = 1; i < boundaries.length; i++) {
+            const from = boundaries[i - 1]
+            const to = boundaries[i]
+            const start = clock(from)
+            const end = clock(to)
+            const state = `${date}T${start}:00` < now ? 'past'
+                : overlapping.some((item) => item.start < to && item.end > from) ? 'busy' : 'free'
+            slots.push({ start, end, state })
+        }
     }
     return slots
 }
