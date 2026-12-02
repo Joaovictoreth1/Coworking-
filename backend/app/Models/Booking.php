@@ -19,7 +19,6 @@ use Illuminate\Support\Carbon;
 class Booking extends Model
 {
     /** @use HasFactory<BookingFactory> */
-    /** @use HasFactory<BookingFactory> */
     use HasFactory;
 
     public const STATUS_PENDING = 'pending';
@@ -66,15 +65,6 @@ class Booking extends Model
     public function space(): BelongsTo
     {
         return $this->belongsTo(Space::class);
-    }
-
-    /**
-     * @param  Builder<Booking>  $query
-     * @return Builder<Booking>
-     */
-    public function scopeActive(Builder $query): Builder
-    {
-        return $query->where('status', '!=', self::STATUS_CANCELLED);
     }
 
     /**
