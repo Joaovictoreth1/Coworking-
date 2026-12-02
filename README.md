@@ -1,270 +1,133 @@
-# 🏢 Coworking Platform — Sistema Completo de Gestão e Reservas
+# Coworking Brasil
 
-[![CI — Continuous Integration](https://github.com/Joaovictoreth1/Coworking-/actions/workflows/ci.yml/badge.svg)](https://github.com/Joaovictoreth1/Coworking-/actions/workflows/ci.yml)
-[![Backend Tests](https://img.shields.io/badge/Backend%20Tests-36%20passed%20%2F%20148%20assertions-emerald?style=flat-square&logo=php)](backend/)
-[![Frontend Build](https://img.shields.io/badge/Frontend-Vite%20%2B%20React%2019%20Build%20OK-blue?style=flat-square&logo=react)](frontend/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict%20Type%20Safe-blue?style=flat-square&logo=typescript)](frontend/)
-[![Laravel](https://img.shields.io/badge/Laravel-13.x%20(PHP%208.4)-red?style=flat-square&logo=laravel)](backend/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38bdf8?style=flat-square&logo=tailwindcss)](frontend/)
+Encontre coworkings, salas de reunião e outros espaços de trabalho. Na aplicação conectada à API, você pode consultar horários e preços, reservar, cancelar e acompanhar seu histórico. Os espaços de referência do catálogo não recebem reservas pela plataforma: confirme disponibilidade e condições com o próprio local.
 
-Uma plataforma moderna e escalável para **descoberta, agendamento e gerenciamento de espaços de coworking, salas de reunião, escritórios privativos e auditórios**. 
+## Qual versão abrir?
 
-A solução integra **Backend robusto em Laravel 13**, **Frontend web em React 19 com TypeScript**, **Mobile em Flutter** e banco de dados relacional com validação estrita contra **conflitos de horário (Double-Booking)**.
+| Versão | Onde acessar | O que funciona |
+| --- | --- | --- |
+| **Aplicação com API** | [Desenvolvimento local](#inicio-rapido) ou seu domínio Docker | Catálogo, disponibilidade, orçamento, login, reservas, favoritos, avaliações e gestão. |
+| **GitHub Pages** | [Abrir a versão estática](https://joaovictoreth1.github.io/Coworking-/) | Interface React com dados incluídos no build. Não exige backend; não oferece login ou reservas reais. |
+| **HTML autônomo** | [Abrir no Pages](https://joaovictoreth1.github.io/Coworking-/catalogo.html) · [Código-fonte](frontend/public/catalogo.html) | Salve como `catalogo.html` e abra com dois cliques. Catálogo, comparação e simulações locais sem servidor. Mapas e links externos precisam de internet. |
 
-### Catálogo em HTML
+### Funcionalidades
 
-- [Abrir catálogo no GitHub Pages](https://joaovictoreth1.github.io/Coworking-/catalogo.html).
-- [Ver ou baixar o código em um único arquivo](frontend/public/catalogo.html). Abra `catalogo.html` diretamente no navegador, sem instalar dependências. Catálogo, fotos, favoritos, comparação, estatísticas e reservas de demonstração funcionam localmente. Mapas e links externos precisam de internet. Para reservas reais, confirme com cada espaço.
+- Busca e filtros de cidade, capacidade, preço, comodidades e dias de locação, quando há dados.
+- Agenda com horários livres e ocupados, retomada após login e orçamento calculado pela API. O backend impede reservas em conflito, inclusive entre os contratos `Booking` e `Reservation`.
+- Histórico, comprovante e cancelamento; gestão de espaços e, para administradores, métricas de reservas ativas e de ocupação.
+- Catálogo de referência do Brasil, com fontes e créditos nas fichas. Fotos ilustrativas não comprovam a estrutura do local.
 
----
+## Arquitetura
 
-## 📐 Arquitetura do Sistema
-
-```
-                  ┌────────────────────────────────────────┐
-                  │          React 19 + TypeScript         │
-                  │   Vite, TailwindCSS, TanStack Query,   │
-                  │             Zustand Stores             │
-                  └───────────────────┬────────────────────┘
-                                      │ HTTP / JSON (Bearer Token)
-                                      ▼
-                  ┌────────────────────────────────────────┐
-                  │            Laravel 13 API              │
-                  │      PHP 8.4, Service Layer, ORM       │
-                  ├────────────────────────────────────────┤
-                  │  • SpaceSchedule (trava por espaço)    │
-                  │  • AuthenticateApiToken & EnsureAdmin  │
-                  │  • FormRequests & API Resources        │
-                  └───────────────────┬────────────────────┘
-                                      │
-                   ┌──────────────────┴──────────────────┐
-                   ▼                                     ▼
-        ┌─────────────────────┐               ┌─────────────────────┐
-        │     MySQL 8.0       │               │   SQLite In-Memory  │
-        │   (Docker Prod/Dev) │               │   (Testes Rápidos)  │
-        └─────────────────────┘               └─────────────────────┘
+```mermaid
+flowchart LR
+    Browser[Navegador] -->|React / TypeScript em dev| Vite[Vite]
+    Browser -->|REST em dev| API[Laravel / PHP]
+    Browser -->|React e REST em produção| Caddy[Caddy]
+    Caddy -->|Proxy REST /api| API
+    Mobile[Flutter / Dart] -->|REST / JSON| API
+    API --> DB[(MySQL no Docker / SQLite local)]
+    API -. produção .-> Redis[(Redis)]
+    Browser --> Pages[GitHub Pages: React com dados estáticos]
+    Browser --> HTML[catalogo.html: dados e lógica no arquivo]
 ```
 
----
+## Início rápido
 
-## ⚡ Regras de Negócio Críticas
-
-1. **Blindagem contra Double-Booking (Conflito de Horário):**
-   - O `SpaceSchedule` consulta as duas tabelas: uma reserva sobrepõe outra se `[start_time < new_end]` e `[end_time > new_start]`.
-   - `BookingService` e `ReservationService` serializam gravações no mesmo espaço com `SELECT … FOR UPDATE` em MySQL.
-   - Conflitos retornam **422** no contrato `bookings` e **409** no contrato `reservations`.
-2. **Cálculo Automático de Tarifação:**
-   - Calcula a duração em horas (`ceil(diffInMinutes / 60)`).
-   - Aplica tarifas por hora (`hourly_price`), pacotes de diárias (`daily_price`) ou modalidade gratuita (`is_free`).
-3. **Controle de Acesso Baseado em Papéis (RBAC):**
-   - `admin`: Gerenciamento completo de todos os espaços (CRUD), aprovação/rejeição de reservas e acesso a KPIs consolidados.
-   - `cliente` / `user`: Descoberta pública de espaços, simulação de preços em tempo real, criação e cancelamento de suas próprias reservas. Proprietários também gerenciam somente os seus espaços existentes.
-4. **Ciclo de Vida das Reservas:**
-   - Estados: `pending` ➔ `confirmed` ➔ `completed` ou `cancelled`.
-
----
-
-## 🔑 Credenciais de Teste (Populadas via Seeder)
-
-O banco de dados já conta com seeders realistas contendo dezenas de espaços, fotos, comodidades, avaliações e reservas pré-configuradas:
-
-| Perfil | E-mail | Senha | Papel |
-|---|---|---|---|
-| **Administrador** | `admin@teste.com` | `12345678` | Administrador geral do sistema |
-| **Cliente 1** | `ana@teste.com` | `12345678` | Usuário comum / Locatário |
-| **Cliente 2** | `bruno@teste.com` | `12345678` | Usuário comum / Locatário |
-| **Cliente 3** | `carla@teste.com` | `12345678` | Usuário comum / Locatário |
-
----
-
-## 🚀 Como Executar o Projeto Localmente
-
-### Opção 1: Via Docker Compose (Recomendado)
-
-O comando inicia o frontend, o backend e o serviço MySQL. Com a configuração
-de exemplo (`backend/.env.example`), o Laravel usa **SQLite**: o MySQL fica
-disponível na rede interna do Compose, mas não é usado pelo backend por padrão.
+**Pré-requisitos:** Git, Docker com Compose v2 e, para os atalhos, GNU Make. PHP, Node e Flutter não são necessários no host para abrir a aplicação com Docker.
 
 ```bash
-# Na raiz do projeto:
-docker compose up -d
+git clone https://github.com/Joaovictoreth1/Coworking-.git
+cd Coworking-
+make setup
+# Sem Make: docker compose up -d --build --wait
 ```
 
-| Serviço | URL Local | Descrição |
-|---|---|---|
-| **Frontend Web** | [http://localhost:5173](http://localhost:5173) | Interface React com Hot Reload |
-| **Backend API** | [http://localhost:8000](http://localhost:8000) | Servidor Laravel 13 |
-| **MySQL** | `db:3306` | Acessível apenas na rede interna do Compose; sem porta publicada no host |
-| **phpMyAdmin** (opcional) | [http://localhost:8081](http://localhost:8081) | Gerencia o MySQL interno, não o SQLite do Laravel |
+O Compose instala as dependências, cria a chave local, aplica migrations e carrega dois conjuntos de dados: espaços e contas fictícios em endereços brasileiros (`DatabaseSeeder`) e fichas de referência de São Paulo (`CatalogEnrichmentSeeder`). Os dados persistem no volume MySQL. As contas abaixo são **exclusivas de desenvolvimento**; o seeder de demonstração é bloqueado em produção.
 
-Para habilitar o phpMyAdmin, execute na raiz:
+| Acesso | Endereço ou credencial |
+| --- | --- |
+| Aplicação web | <http://localhost:5173/> |
+| API, catálogo e liveness | <http://localhost:8000/api/spaces> · <http://localhost:8000/up> |
+| Administrador | `admin@teste.com` |
+| Clientes | `ana@teste.com`, `bruno@teste.com`, `carla@teste.com` |
+| Senha local das quatro contas | `12345678` |
+
+`make dev` inicia os mesmos serviços no primeiro plano. Use `docker compose logs -f backend frontend` para acompanhar a inicialização e `docker compose down` para parar sem apagar o banco. Opcionalmente, `docker compose --profile tools up -d` habilita o phpMyAdmin em <http://localhost:8081/>. Se alguma porta estiver ocupada, copie [`.env.example`](.env.example) para `.env` **na raiz** e altere a porta correspondente.
+
+### Sem Docker
+
+Use PHP 8.4 com PDO SQLite, BCMath, Intl e Zip, Composer 2 e Node 22 (**22.13+**). O setup nativo instala dependências e prepara a chave; a primeira execução da aplicação também precisa do banco e dos seeders:
 
 ```bash
-docker compose --profile tools up -d
+make setup-native
+(cd backend && touch database/database.sqlite && php artisan migrate --seed && php artisan db:seed --class=CatalogEnrichmentSeeder && php artisan storage:link)
 ```
 
-Para usar o MySQL em vez de SQLite, copie `backend/.env.example` para
-`backend/.env` se o arquivo ainda não existir. Configure
-`DB_CONNECTION=mysql`, `DB_HOST=db` e `DB_PORT=3306`, além de
-`DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD` de acordo com o banco
-e o usuário do serviço `db`. Depois de salvar, reinicie o backend com
-`docker compose restart backend` para aplicar as migrations.
+Depois, rode `cd backend && php artisan serve` e `cd frontend && npm run dev` **em terminais separados**. Para o app móvel, instale Flutter 3.50.1; a partir de `mobile/`, rode `flutter pub get` e `flutter run`. Veja [mobile/README.md](mobile/README.md) para as opções de emulador e dispositivo.
 
----
+## Variáveis de ambiente
 
-### Opção 2: Execução Nativa Separada
+Copie apenas os exemplos necessários. Nunca faça commit das cópias preenchidas. As variáveis `VITE_*` usadas pelo frontend são públicas; não coloque chaves privadas nelas.
 
-#### 1. Backend (Laravel)
-```bash
-cd backend
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --force
-php artisan db:seed --force
-php artisan storage:link
-php artisan serve --port=8000
-```
+| Arquivo / variável | Uso |
+| --- | --- |
+| [`.env.example`](.env.example) → `.env` na raiz | Opcional. `COWORKING_API_PORT`, `COWORKING_WEB_PORT` e `COWORKING_PMA_PORT` configuram as portas locais. `DB_DATABASE` e `DB_PASSWORD` configuram o MySQL local; mudanças não reconfiguram um volume existente. |
+| [`backend/.env.example`](backend/.env.example) → `backend/.env` | `APP_ENV`, `APP_DEBUG`, `APP_URL` e `APP_KEY` controlam ambiente, diagnóstico, URL e criptografia. Gere e preserve a chave do ambiente. |
+| Backend: `DB_CONNECTION`, `DB_DATABASE`, `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` | SQLite por padrão na execução nativa. O Compose local fornece a configuração MySQL dentro do container. |
+| Backend: `COWORKING_TIMEZONE`, `CORS_ALLOWED_ORIGINS`, `TRUSTED_PROXIES` | Fuso padrão para horários sem offset (os instantes são persistidos em UTC), origens HTTP(S) exatas do frontend e IPs/CIDRs dos proxies confiáveis. Em produção, use HTTPS e não use curingas. |
+| Backend: `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION`, `REDIS_*`, `MAIL_*`, `AWS_*` | Drivers e configurações dos serviços opcionais; consulte os comentários no exemplo. O login da API usa token Bearer, não a sessão interna do Laravel. |
+| [`frontend/.env.example`](frontend/.env.example) → `frontend/.env` | `VITE_API_URL` termina em `/api` sem barra final. `VITE_STATIC_DATA=true` seleciona o catálogo estático. Passe `VITE_BASE_PATH` no ambiente do processo do Vite (por exemplo, `/Coworking-/`). |
+| [`.env.production.example`](.env.production.example) → `.env.production` | `SITE_ADDRESS`, `HTTP_PORT` e `HTTPS_PORT` configuram o Caddy. Configure URL HTTPS, chave, senhas MySQL distintas, rede/IP do proxy e origens. `RUN_MIGRATIONS` controla migrations no startup; `COWORKING_ENV_FILE` altera o arquivo injetado no container. |
+| Flutter: `API_URL` | Passe `--dart-define=API_URL=https://seu-dominio.example/api`; o padrão do emulador Android é `http://10.0.2.2:8000/api`. |
 
-#### 2. Frontend (React + Vite)
+## Testes e qualidade
+
+Com os pré-requisitos nativos e `make setup-native` executado:
+
+| Comando | O que executa |
+| --- | --- |
+| `make test` | PHPUnit (SQLite em memória) e Vitest. |
+| `make lint` | Pint, ESLint e TypeScript. |
+| `make e2e` | Chromium headless, API Laravel com SQLite descartável e smokes de Pages/HTML. |
+| `make quality` | Gate completo local: Pint, Larastan, backend com cobertura, frontend, Flutter e auditorias. Requer Flutter e PCOV ou Xdebug no modo coverage. |
+| `make prod-build` | Valida a configuração e compila as duas imagens Docker de produção sem iniciar serviços. |
+
+Antes do primeiro E2E, rode `cd frontend && npx playwright install chromium` (use `--with-deps` se faltarem bibliotecas no Linux). O E2E ocupa `8010`, `4175` e `4176` e não usa o banco de desenvolvimento. Veja [frontend/e2e/README.md](frontend/e2e/README.md) para modo interativo e relatórios.
+
+A CI também roda PHPUnit com MySQL para exercitar o bloqueio de reservas concorrentes; esses cenários são ignorados no SQLite. Para repeti-los localmente, aponte `php artisan test` para um banco **dedicado a testes** com `DB_CONNECTION=mysql` e as variáveis de conexão corretas. O PHPUnit recria o esquema. O gate de cobertura exige 90% de linhas em `backend/app/Services`.
+
+## Publicação
+
+### GitHub Pages
+
+Configure **Settings → Pages → Source → GitHub Actions**. O [workflow de Pages](.github/workflows/pages.yml) roda em pushes para `main` ou por execução manual. Ele usa `VITE_STATIC_DATA=true` e `VITE_BASE_PATH=/Coworking-/`; ajuste o caminho se mudar o nome do repositório. Para conferir o build local:
+
 ```bash
 cd frontend
-npm install
-npm run dev
+VITE_STATIC_DATA=true VITE_BASE_PATH=/Coworking-/ npm run build
+VITE_BASE_PATH=/Coworking-/ npm run preview
 ```
 
----
+O Vite copia `frontend/public/catalogo.html` sem processá-lo. O resultado fica em `frontend/dist/catalogo.html` e é publicado ao lado da SPA.
 
-## 🧪 Bateria de Testes Automatizados e Qualidade
+### Docker com API
 
-### Testes do Backend (PHPUnit / Feature Tests)
-A suíte de testes de integração roda em ambiente SQLite isolado em memória:
+Siga o [guia de produção](DEPLOY.md): copie o exemplo para `.env.production`, configure domínio HTTPS e segredos, gere a chave com Artisan, suba `docker-compose.prod.yml` e crie o primeiro administrador com `coworking:create-admin`. **Não use a stack local nem as credenciais de demonstração em produção.** Só o Caddy publica portas; a API Laravel, o MySQL e o Redis ficam na rede interna.
 
-```bash
-# Via container:
-docker exec coworking-backend php artisan test
+## API: pontos de entrada
 
-# Ou localmente:
-cd backend && php artisan test
-```
+| Método e rota | Uso |
+| --- | --- |
+| `POST /api/auth/login` | Login; envia o token Bearer para as chamadas autenticadas. |
+| `GET /api/spaces`, `GET /api/spaces/{id}` | Catálogo e ficha. |
+| `GET /api/spaces/{id}/availability?date=AAAA-MM-DD` | Intervalos de disponibilidade. |
+| `POST /api/spaces/{id}/bookings/preview` | Orçamento sem criar reserva. |
+| `POST /api/spaces/{id}/bookings`, `GET /api/bookings`, `POST /api/bookings/{id}/cancel` | Fluxo autenticado de reserva. |
+| `GET /api/admin/metrics` | Métricas para administradores. |
 
-Use PHP 8.4 com PCOV ou Xdebug (modo `coverage`), Composer, Node 22 e Flutter 3.50.1:
+Na web, o token fica na sessão da aba (`sessionStorage`) e continua acessível ao JavaScript. A política CSP da entrada React no Caddy é somente de relatório; ela não bloqueia recursos nem se aplica ao catálogo autônomo.
 
-```bash
-make setup
-make quality      # Pint, Larastan, cobertura, web, Flutter e auditorias
-make prod-build   # valida o Compose e compila as duas imagens
-```
+## Licença
 
-O gate de cobertura exige **90% de linhas em `backend/app/Services`**. A CI também roda a
-suíte com MySQL 8; SQLite não executa os dois testes de processo concorrente. Para rodar
-esses testes em um banco **exclusivo para testes** (o PHPUnit recria o esquema):
-
-```bash
-cd backend
-DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=coworking_test \
-  DB_USERNAME=coworking php artisan test
-```
-
-Forneça `DB_PASSWORD` no ambiente, não no comando. O fluxo de autenticação usa tokens
-Bearer da aplicação, não sessão de navegador.
-
-Na web, o token fica na sessão da aba (`sessionStorage`); recarregar mantém a
-sessão, mas fechar a aba normalmente a encerra. Tokens antigos no `localStorage`
-são descartados, exigindo novo login. A validade e a revogação no servidor não
-mudam. O token continua acessível ao JavaScript; cookies HttpOnly com proteção
-CSRF e armazenamento seguro nativo no Flutter são etapas separadas. O Caddy
-envia uma CSP apenas em modo de relatório na entrada React, sem bloquear
-recursos nem coletar relatórios em um servidor. O catálogo autônomo não recebe
-essa política.
-
-### Validação do Frontend (TypeScript + ESLint + Build)
-```bash
-# Via container:
-docker exec coworking-frontend npm run lint
-docker exec coworking-frontend npm run build
-
-# Ou localmente:
-cd frontend && npm run lint && npm run typecheck && npm test && npm run build
-```
-
-## Variáveis de ambiente e deploy
-
-| Variáveis | Uso |
-|---|---|
-| `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_KEY` | Em produção: `production`, `false`, URL HTTPS e chave persistente gerada pelo Artisan. |
-| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | SQLite no desenvolvimento nativo; MySQL 8 no Compose de produção. O Compose fornece driver, host e porta; use senhas distintas para aplicação e root. |
-| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION`, `REDIS_CLIENT`, `REDIS_HOST`, `REDIS_PORT` | Cache/limitação em Redis no Compose; a API usa tokens para autenticação. |
-| `COWORKING_TIMEZONE` | Fuso IANA dos horários de funcionamento; instantes são persistidos em UTC. |
-| `CORS_ALLOWED_ORIGINS` | Origens exatas separadas por vírgula, sem caminhos ou barra final; apenas HTTPS em produção, vazio para mesma origem. |
-| `TRUSTED_PROXIES`, `COWORKING_PROXY_SUBNET`, `COWORKING_PROXY_IP` | Confie somente no IP/CIDR do proxy real; ajuste os três juntos se a sub-rede padrão colidir com outra rede. |
-| `RUN_MIGRATIONS`, `COWORKING_ENV_FILE` | Execução de migrations no boot (`true` ou `false`); caminho alternativo do arquivo de ambiente do Compose. |
-| `SITE_ADDRESS`, `HTTP_PORT`, `HTTPS_PORT` | Domínio e portas públicas do Caddy. |
-| `VITE_API_URL`, `API_URL` | URL da API no build web (padrão em produção: `/api`) e no build Flutter (`--dart-define=API_URL=…`). |
-
-Veja os exemplos em [backend/.env.example](backend/.env.example),
-[frontend/.env.example](frontend/.env.example) e [.env.production.example](.env.production.example).
-Siga [DEPLOY.md](DEPLOY.md) para instalar, executar migrations e fazer backup. Antes de
-atualizar, faça backup de MySQL e do volume de fotos, preserve a `APP_KEY` e substitua
-configurações antigas de proxy/CORS com curingas. Esta atualização não adiciona migrations
-nem corrige conflitos históricos: revise os dados antes de liberar reservas e não misture
-réplicas com código antigo e novo durante a troca.
-
----
-
-## 📡 Referência dos Principais Endpoints da API
-
-### Autenticação (`/api/auth`)
-| Método | Endpoint | Descrição | Acesso |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Cria uma nova conta de usuário | Público |
-| `POST` | `/api/auth/login` | Autentica e gera Bearer Token | Público |
-| `GET` | `/api/auth/me` | Retorna o perfil do usuário logado | Autenticado |
-| `POST` | `/api/auth/logout` | Revoga o token da sessão | Autenticado |
-
-### Espaços Públicos (`/api/spaces`)
-| Método | Endpoint | Descrição | Acesso |
-|---|---|---|---|
-| `GET` | `/api/spaces` | Catálogo paginado com busca e filtros | Público / Opcional |
-| `GET` | `/api/spaces/{id}` | Detalhes completos do local e fotos | Público |
-| `POST` | `/api/spaces/{id}/bookings/preview` | Simulação em tempo real de preço e disponibilidade | Público |
-| `GET` | `/api/spaces/{id}/reviews` | Avaliações do local com paginação | Público |
-
-### Reservas do Cliente (`/api/bookings`)
-| Método | Endpoint | Descrição | Acesso |
-|---|---|---|---|
-| `GET` | `/api/bookings` | Lista as reservas do usuário autenticado | Cliente |
-| `POST` | `/api/spaces/{id}/bookings` | Cria uma nova reserva (com validação anti-conflito) | Cliente |
-| `GET` | `/api/bookings/{id}` | Detalhes de uma reserva específica | Cliente / Admin |
-| `POST` | `/api/bookings/{id}/cancel` | Cancela uma reserva ativa | Cliente / Admin |
-
-### Painel Administrativo (`/api/admin`)
-| Método | Endpoint | Descrição | Acesso |
-|---|---|---|---|
-| `GET` | `/api/admin/metrics` | KPIs (taxa de ocupação, receita estimada, reservas) | Admin |
-| `GET` | `/api/admin/bookings` | Listagem geral de reservas com filtros | Admin |
-| `PATCH`| `/api/admin/bookings/{id}/status` | Aprova, conclui ou cancela reservas | Admin |
-| `POST` | `/api/admin/spaces` | Cadastra novo espaço com comodidades e horários | Admin |
-| `PUT`  | `/api/admin/spaces/{id}` | Atualiza dados de um espaço existente | Proprietário / Admin |
-| `DELETE`| `/api/admin/spaces/{id}` | Remove um espaço do sistema | Proprietário / Admin |
-
-Os contratos `bookings` e `reservations` usam a mesma trava transacional por espaço e
-tratam intervalos adjacentes como não conflitantes. `GET /api/spaces/{id}/availability?date=AAAA-MM-DD`
-combina os intervalos ocupados dos dois contratos. Um conflito retorna 422 em `bookings`
-e 409 em `reservations`; clientes devem lidar com uma rejeição na criação mesmo após um
-preview bem-sucedido, pois o preview não bloqueia o horário.
-
-```bash
-API=http://localhost:8000/api
-# Horários sem offset são interpretados em COWORKING_TIMEZONE; use uma data futura.
-curl -sS "$API/spaces/1/bookings/preview" -H 'Content-Type: application/json' \
-  -d '{"start_time":"2030-06-10T10:00:00","end_time":"2030-06-10T12:00:00"}'
-curl -sS "$API/bookings?page=1&per_page=20&status=confirmed" \
-  -H "Authorization: Bearer $TOKEN"
-```
-
----
-
-## 📄 Licença
-
-Distribuído sob licença MIT. Desenvolvido com padrões de Engenharia de Software Sênior.
+Distribuído sob a licença MIT.
