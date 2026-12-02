@@ -1,9 +1,25 @@
-.PHONY: setup backend web mobile audit quality prod-build
+.PHONY: setup setup-native dev test e2e lint backend web mobile audit quality prod-build
 
 setup:
-	cd backend && composer install && if [ ! -f .env ]; then cp .env.example .env && php artisan key:generate; fi
+	docker compose up -d --build --wait
+
+dev:
+	docker compose up --build
+
+setup-native:
+	cd backend && composer install && { test -f .env || cp .env.example .env; } && { grep -q '^APP_KEY=.' .env || php artisan key:generate; }
 	cd frontend && npm ci
-	cd mobile && flutter pub get
+
+test:
+	cd backend && APP_ENV=testing DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL= php artisan test
+	cd frontend && npm test
+
+e2e:
+	cd frontend && npm run e2e
+
+lint:
+	cd backend && vendor/bin/pint --test
+	cd frontend && npm run lint && npm run typecheck
 
 backend:
 	cd backend && vendor/bin/pint --test
