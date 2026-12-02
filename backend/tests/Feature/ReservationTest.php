@@ -283,4 +283,31 @@ class ReservationTest extends TestCase
             ->getJson("/api/admin/spaces/{$this->space->id}/reservations")
             ->assertOk();
     }
+
+    public function test_public_availability_combines_both_contracts_and_excludes_cancelled_intervals(): void
+    {
+        $customer = User::factory()->create();
+        $active = $this->book($customer, $this->hourly('10:00', '11:00'))->assertCreated()->json('data');
+        $cancelled = $this->book($customer, $this->hourly('11:00', '12:00'))->assertCreated()->json('data.id');
+        $this->deleteJson("/api/reservations/{$cancelled}")->assertOk();
+        $this->flushHeaders();
+
+        $booking = Booking::factory()->for($this->space)->create([
+            'start_time' => '2026-11-10 12:00:00',
+            'end_time' => '2026-11-10 13:00:00',
+            'status' => Booking::STATUS_CONFIRMED,
+        ]);
+        Booking::factory()->for($this->space)->create([
+            'start_time' => '2026-11-10 15:00:00',
+            'end_time' => '2026-11-10 16:00:00',
+            'status' => Booking::STATUS_CANCELLED,
+        ]);
+
+        $this->getJson("/api/spaces/{$this->space->id}/availability?date=2026-11-10")
+            ->assertOk()
+            ->assertJsonPath('busy', [
+                ['starts_at' => $booking->start_time->toIso8601String(), 'ends_at' => $booking->end_time->toIso8601String()],
+                ['starts_at' => $active['starts_at'], 'ends_at' => $active['ends_at']],
+            ]);
+    }
 }
