@@ -9,6 +9,7 @@ use App\Models\Space;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -77,23 +78,33 @@ class SpaceController extends Controller
 
     public function destroy(Request $request, Space $space): JsonResponse
     {
-        $this->authorizeSpace($request, $space);
+        $photoPaths = DB::transaction(function () use ($request, $space) {
+            $space = Space::query()->lockForUpdate()->findOrFail($space->id);
+            $this->authorizeSpace($request, $space);
+            $now = now()->utc();
 
-        $hasActiveFutureBookings = $space->bookings()
-            ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED])
-            ->where('end_time', '>', now()->utc())
-            ->exists();
+            $hasActiveFutureBookings = $space->bookings()
+                ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED])
+                ->where('end_time', '>', $now)
+                ->exists();
 
-        if ($hasActiveFutureBookings) {
-            throw ValidationException::withMessages([
-                'space' => ['Não é possível excluir um local com reservas ativas futuras. Desative o local ou cancele as reservas primeiro.'],
-            ]);
-        }
+            $hasActiveReservations = $space->reservations()
+                ->confirmed()
+                ->where('ends_at', '>', $now)
+                ->exists();
 
-        // Guarda os caminhos e apaga do disco somente após confirmar a exclusão no banco.
-        $photoPaths = $space->photos()->pluck('path')->all();
+            if ($hasActiveFutureBookings || $hasActiveReservations) {
+                throw ValidationException::withMessages([
+                    'space' => ['Não é possível excluir um local com reservas ativas futuras. Desative o local ou cancele as reservas primeiro.'],
+                ]);
+            }
 
-        $space->delete();
+            // Guarda os caminhos e apaga do disco somente após confirmar a exclusão no banco.
+            $photoPaths = $space->photos()->pluck('path')->all();
+            $space->delete();
+
+            return $photoPaths;
+        }, 3);
 
         foreach ($photoPaths as $path) {
             Storage::disk('public')->delete($path);

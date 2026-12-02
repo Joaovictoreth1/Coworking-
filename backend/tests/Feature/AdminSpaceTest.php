@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Reservation;
 use App\Models\Space;
 use App\Models\SpacePhoto;
 use App\Models\User;
@@ -359,6 +360,28 @@ class AdminSpaceTest extends TestCase
 
         $this->assertDatabaseMissing('spaces', ['id' => $space->id]);
         Storage::disk('public')->assertMissing($photo->path);
+    }
+
+    public function test_cannot_delete_space_with_confirmed_reservations_until_cancelled(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->withHeader('Authorization', 'Bearer '.$admin->createApiToken('admin-test'));
+        $space = Space::factory()->create(['user_id' => $admin->id]);
+        $reservation = Reservation::factory()->create(['space_id' => $space->id]);
+
+        $this->deleteJson("/api/admin/spaces/{$space->id}")
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['space']);
+
+        $this->assertDatabaseHas('reservations', [
+            'id' => $reservation->id,
+            'status' => Reservation::STATUS_CONFIRMED,
+        ]);
+
+        $reservation->update(['status' => Reservation::STATUS_CANCELLED]);
+
+        $this->deleteJson("/api/admin/spaces/{$space->id}")->assertOk();
+        $this->assertDatabaseMissing('spaces', ['id' => $space->id]);
     }
 
     public function test_photo_upload_reorder_validation_and_delete(): void
