@@ -26,7 +26,7 @@ function catalogImage(space: SpaceWithImages): SpaceImage | undefined {
     const src = catalogImages[`../assets/workspaces/catalog/${credit.file}`]
     if (!src) return
     return {
-        src, width: 800, height: 500, credit,
+        src, width: 600, height: 375, credit,
         alt: credit.illustrative ? `Imagem ilustrativa: ${credit.alt}` : credit.alt,
         illustrative: credit.illustrative,
     }
