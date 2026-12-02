@@ -14,7 +14,7 @@ A solução integra **Backend robusto em Laravel 13**, **Frontend web em React 1
 ### Catálogo em HTML
 
 - [Abrir catálogo no GitHub Pages](https://joaovictoreth1.github.io/Coworking-/catalogo.html).
-- [Ver ou baixar o código em um único arquivo](frontend/public/catalogo.html). Abra `catalogo.html` diretamente no navegador, sem instalar dependências. A busca, os filtros e as fichas funcionam localmente; fotos e links externos precisam de internet.
+- [Ver ou baixar o código em um único arquivo](frontend/public/catalogo.html). Abra `catalogo.html` diretamente no navegador, sem instalar dependências. Catálogo, fotos, favoritos, comparação, estatísticas e reservas de demonstração funcionam localmente. Mapas e links externos precisam de internet. Para reservas reais, confirme com cada espaço.
 
 ---
 
