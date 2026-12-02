@@ -4,11 +4,43 @@ export const API_URL: string =
     import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
 const TOKEN_KEY = 'auth_token'
+let inMemoryToken: string | null = null
+
+function clearLegacyToken() {
+    try {
+        localStorage.removeItem(TOKEN_KEY)
+    } catch {
+        // O navegador pode bloquear o armazenamento.
+    }
+}
 
 export const tokenStorage = {
-    get: () => localStorage.getItem(TOKEN_KEY),
-    set: (token: string) => localStorage.setItem(TOKEN_KEY, token),
-    clear: () => localStorage.removeItem(TOKEN_KEY),
+    get: () => {
+        clearLegacyToken()
+        try {
+            return inMemoryToken ?? sessionStorage.getItem(TOKEN_KEY)
+        } catch {
+            return inMemoryToken
+        }
+    },
+    set: (token: string) => {
+        clearLegacyToken()
+        inMemoryToken = token
+        try {
+            sessionStorage.setItem(TOKEN_KEY, token)
+        } catch {
+            // Em memória, a sessão só dura até recarregar a página.
+        }
+    },
+    clear: () => {
+        clearLegacyToken()
+        inMemoryToken = null
+        try {
+            sessionStorage.removeItem(TOKEN_KEY)
+        } catch {
+            // O navegador pode bloquear o armazenamento.
+        }
+    },
 }
 
 export interface User {
@@ -62,7 +94,13 @@ export async function request<T>(
     const data = await res.json().catch(() => null)
 
     if (!res.ok) {
-        throw new ApiError(data?.message ?? 'Erro inesperado.', res.status, data?.errors ?? {})
+        const message = typeof data?.message === 'string' && data.message.trim() !== '' ? data.message : 'Erro inesperado.'
+        const errors: Record<string, string[]> = Object.fromEntries(
+            Object.entries(data?.errors ?? {}).filter((entry): entry is [string, string[]] =>
+                Array.isArray(entry[1]) && entry[1].every((item) => typeof item === 'string'),
+            ),
+        )
+        throw new ApiError(message, res.status, errors)
     }
 
     return data as T

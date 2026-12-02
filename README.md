@@ -169,6 +169,15 @@ DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=coworking_test \
 Forneça `DB_PASSWORD` no ambiente, não no comando. O fluxo de autenticação usa tokens
 Bearer da aplicação, não sessão de navegador.
 
+Na web, o token fica na sessão da aba (`sessionStorage`); recarregar mantém a
+sessão, mas fechar a aba normalmente a encerra. Tokens antigos no `localStorage`
+são descartados, exigindo novo login. A validade e a revogação no servidor não
+mudam. O token continua acessível ao JavaScript; cookies HttpOnly com proteção
+CSRF e armazenamento seguro nativo no Flutter são etapas separadas. O Caddy
+envia uma CSP apenas em modo de relatório na entrada React, sem bloquear
+recursos nem coletar relatórios em um servidor. O catálogo autônomo não recebe
+essa política.
+
 ### Validação do Frontend (TypeScript + ESLint + Build)
 ```bash
 # Via container:
