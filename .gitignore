@@ -13,3 +13,4 @@ obj/
 Thumbs.db
 
 .env.production
+frontend/e2e/.artifacts/

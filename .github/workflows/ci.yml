@@ -3,7 +3,6 @@ name: CI
 on:
   push:
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -17,3 +16,39 @@ jobs:
     uses: ./.github/workflows/mobile.yml
   docker:
     uses: ./.github/workflows/docker.yml
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, bcmath, intl, zip
+          coverage: none
+      - name: Install Laravel
+        working-directory: backend
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run browser tests
+        working-directory: frontend
+        run: npm run e2e
+      - name: Upload Playwright report and traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure
+          path: |
+            frontend/e2e/.artifacts/report/
+            frontend/e2e/.artifacts/results/
+          include-hidden-files: true
+          if-no-files-found: ignore

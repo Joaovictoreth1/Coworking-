@@ -15,6 +15,27 @@ class BookingTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_public_quote_matches_authenticated_total_for_a_partial_hour(): void
+    {
+        $space = Space::factory()->create(['opening_hours' => null, 'hourly_price' => 35]);
+        $user = User::factory()->create();
+        $start = Carbon::now()->addDay()->setTime(10, 0);
+        $payload = [
+            'start_time' => $start->toIso8601String(),
+            'end_time' => $start->copy()->addMinutes(75)->toIso8601String(),
+        ];
+        $url = "/api/spaces/{$space->id}/bookings";
+
+        $this->postJson("{$url}/preview", $payload)->assertOk()
+            ->assertJsonPath('duration_hours', 2)
+            ->assertJsonPath('total_price', 70);
+        $this->postJson($url, $payload)->assertUnauthorized();
+        $this->assertDatabaseCount('bookings', 0);
+
+        $this->withToken($user->createApiToken('test'))->postJson($url, $payload)->assertCreated()
+            ->assertJsonPath('data.total_price', 70);
+    }
+
     public function test_booking_preview_quotes_free_and_daily_only_spaces(): void
     {
         $start = Carbon::now()->addDays(2)->startOfDay();
