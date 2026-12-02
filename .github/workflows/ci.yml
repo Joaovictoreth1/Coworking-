@@ -3,7 +3,6 @@ name: CI
 on:
   push:
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -17,3 +16,53 @@ jobs:
     uses: ./.github/workflows/mobile.yml
   docker:
     uses: ./.github/workflows/docker.yml
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, bcmath, intl, zip
+          coverage: none
+      - name: Install and seed Laravel
+        working-directory: backend
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          CACHE_STORE: array
+          SESSION_DRIVER: array
+          QUEUE_CONNECTION: sync
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          cp .env.example .env
+          php artisan key:generate
+          export DB_DATABASE="$RUNNER_TEMP/coworking-e2e.sqlite"
+          touch "$DB_DATABASE"
+          php artisan migrate --seed --force
+          printf 'APP_ENV=%s\nDB_CONNECTION=%s\nDB_DATABASE=%s\nCACHE_STORE=%s\nSESSION_DRIVER=%s\nQUEUE_CONNECTION=%s\n' \
+            "$APP_ENV" "$DB_CONNECTION" "$DB_DATABASE" "$CACHE_STORE" "$SESSION_DRIVER" "$QUEUE_CONNECTION" >> "$GITHUB_ENV"
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run browser tests
+        working-directory: frontend
+        run: npm run e2e
+      - name: Upload Playwright report and traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure
+          path: |
+            frontend/e2e/.artifacts/report/
+            frontend/e2e/.artifacts/results/
+          include-hidden-files: true
+          if-no-files-found: ignore
