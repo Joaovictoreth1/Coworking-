@@ -173,7 +173,9 @@ export default function SpaceDetail({ id }: { id: number }) {
     }, [lightboxOpen, prevPhoto, nextPhoto])
 
     async function handleShare() {
-        const url = window.location.href
+        const link = new URL(href('space-detail', id), window.location.href)
+        link.search = ''
+        const url = link.href
         if (navigator.share && space) {
             try {
                 await navigator.share({ title: space.name, url })
