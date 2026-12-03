@@ -17,13 +17,14 @@ import { Skeleton } from '../components/Skeleton'
 import SpaceMap from '../components/SpaceMap'
 import { Stars } from '../components/StarRating'
 import { ApiError } from '../lib/api'
-import { catalogHash, catalogQueryKey, emptyCatalogFilters, loadCatalog, normalize } from '../lib/catalogDiscovery'
+import { catalogHash, catalogQueryKey, emptyCatalogFilters, loadCatalog } from '../lib/catalogDiscovery'
 import { useFavoriteToggle } from '../lib/favorites'
 import { toggleLocalFavorite, useLocalFavorites } from '../lib/localFavorites'
 import { mapLocations } from '../lib/mapLocations'
 import { openingStatus } from '../lib/openingStatus'
 import { href } from '../lib/route'
 import { getSpaceGallery } from '../lib/spaceImages'
+import { normalizeSpaceText } from '../lib/spaceSearch'
 import {
     WEEKDAYS,
     amenityLabel,
@@ -93,7 +94,7 @@ export default function SpaceDetail({ id }: { id: number }) {
     const useLocal = STATIC_MODE || !user
     const mapSpaces = useMemo(() => space ? [space] : [], [space])
     const relatedQuery = useQuery({ queryKey, queryFn: loadCatalog, staleTime: 60_000, enabled: !!space?.city })
-    const related = space ? relatedQuery.data?.filter((other) => other.id !== id && normalize(other.city) === normalize(space.city)).slice(0, 3) ?? [] : []
+    const related = space ? relatedQuery.data?.filter((other) => other.id !== id && normalizeSpaceText(other.city) === normalizeSpaceText(space.city)).slice(0, 3) ?? [] : []
     const status = space && openingStatus(space.opening_hours, space.timezone, now)
     const location = mapLocations(mapSpaces)[0]
     const destination = location ? `${location.latitude},${location.longitude}` : space?.street ? formatAddress(space) : null

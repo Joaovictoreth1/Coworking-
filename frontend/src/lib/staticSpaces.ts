@@ -1,5 +1,5 @@
 import { ApiError } from './api'
-import { parseMoney } from './spaces'
+import { searchSpaces, sortSpacesByPrice } from './spaceSearch'
 import type { DaySchedule, Paginated, Space, SpaceFilters } from './spaces'
 import catalog from './staticSpaces.json'
 
@@ -39,48 +39,11 @@ const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEn
     }
 })
 
-function normalize(value: string): string {
-    return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR').trim()
-}
-
-function prices(space: Space, type: SpaceFilters['priceType']): number[] {
-    if (type === 'free') return space.is_free ? [0] : []
-    if (type) {
-        const price = space[`${type}_price`]
-        return price === null ? [] : [price]
-    }
-    if (space.is_free) return [0]
-    return [space.hourly_price, space.daily_price, space.monthly_price].filter((price) => price !== null)
-}
-
 export function listStaticSpaces(filters: SpaceFilters): Paginated<Space> {
-    const term = normalize(filters.q ?? '')
-    let min = parseMoney(filters.minPrice ?? '')
-    let max = parseMoney(filters.maxPrice ?? '')
-    if (min !== null && max !== null && min > max) [min, max] = [max, min]
-    const hasRange = filters.priceType !== 'free' && (min !== null || max !== null)
-
-    const results = spaces.filter((space) => {
-        if (term && ![space.name, space.street, space.neighborhood, space.city].some((value) =>
-            value && normalize(value).includes(term),
-        )) return false
-        if (!filters.priceType && !hasRange) return true
-
-        return prices(space, filters.priceType).some((price) =>
-            !hasRange || (price >= (min ?? 0) && price <= (max ?? Infinity)),
-        )
-    })
-
+    const results = searchSpaces(spaces, filters)
     const sort = filters.sort
     if (sort === 'price_asc' || sort === 'price_desc') {
-        results.sort((a, b) => {
-            const first = Math.min(...prices(a, filters.priceType))
-            const second = Math.min(...prices(b, filters.priceType))
-            if (first === second) return 0
-            if (first === Infinity) return 1
-            if (second === Infinity) return -1
-            return sort === 'price_asc' ? first - second : second - first
-        })
+        sortSpacesByPrice(results, sort, filters.priceType)
     }
 
     const page = filters.page ?? 1
