@@ -4,6 +4,7 @@ import { STATIC_MODE } from './staticMode'
 const key = `coworking.catalog-favorites.${STATIC_MODE ? 'static' : 'api'}`
 const changed = 'coworking:favorites-changed'
 let memory = '[]'
+let unsaved = false
 
 export function parseFavorites(value: string): Set<number> {
     try {
@@ -17,11 +18,13 @@ export function parseFavorites(value: string): Set<number> {
 }
 
 function read() {
+    if (unsaved) return memory
     try {
-        return window.localStorage.getItem(key) ?? memory
+        memory = window.localStorage.getItem(key) ?? '[]'
     } catch {
-        return memory
+        // Usa o último estado conhecido quando o armazenamento é bloqueado.
     }
+    return memory
 }
 
 function subscribe(callback: () => void) {
@@ -39,8 +42,9 @@ export function toggleLocalFavorite(id: number) {
     memory = JSON.stringify([...current])
     try {
         window.localStorage.setItem(key, memory)
+        unsaved = false
     } catch {
-        // Mantém os favoritos nesta aba quando o armazenamento é bloqueado.
+        unsaved = true
     }
     window.dispatchEvent(new Event(changed))
 }
