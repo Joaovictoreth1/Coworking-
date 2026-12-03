@@ -4,12 +4,12 @@ __pycache__/
 bin/
 obj/
 .env
+.env.*
 !.env.example
+!.env.*.example
 *.log
 .vs/
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
-
-.env.production
