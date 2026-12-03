@@ -1,5 +1,6 @@
-import { expect, test } from 'vitest'
-import { catalogHash, catalogOptions, discoverSpaces, emptyCatalogFilters, readCatalogLocation } from './catalogDiscovery'
+import { expect, test, vi } from 'vitest'
+import { catalogHash, catalogOptions, discoverSpaces, emptyCatalogFilters, loadCatalog, readCatalogLocation } from './catalogDiscovery'
+import { publicSpacesApi } from './spaces'
 import { getStaticSpace, listStaticSpaces } from './staticSpaces'
 
 test('restores filters, query, pagination and map view from the hash', () => {
@@ -43,4 +44,18 @@ test('combines text and inverted price bounds while keeping unpriced venues last
     expect(names(discoverSpaces(spaces, 'cafe', {
         ...emptyCatalogFilters, sort: 'price_desc',
     }))).toEqual(['Café caro', 'Café barato', 'Café sem preço'])
+})
+
+test('collects catalog pages in order without returning duplicate venues', async () => {
+    const venue = getStaticSpace(1)
+    const list = vi.spyOn(publicSpacesApi, 'list').mockImplementation(async ({ page = 1 }) => ({
+        data: [{ ...venue, id: page === 2 ? 1 : page }],
+        meta: { current_page: page, last_page: 6, per_page: 1, total: 6 },
+    }))
+    try {
+        expect((await loadCatalog()).map(({ id }) => id)).toEqual([1, 3, 4, 5, 6])
+        expect(list.mock.calls.map(([filters]) => filters.page ?? 1)).toEqual([1, 2, 3, 4, 5, 6])
+    } finally {
+        list.mockRestore()
+    }
 })
