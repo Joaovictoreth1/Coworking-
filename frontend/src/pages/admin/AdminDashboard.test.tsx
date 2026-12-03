@@ -32,6 +32,8 @@ test('shows booking times and dates in the scheduling timezone on the admin list
     render(<QueryClientProvider client={client}><AdminDashboard /></QueryClientProvider>)
 
     const row = await screen.findByRole('row', { name: /#11/ })
+    expect(screen.getByRole('link', { name: 'Gerenciar Espaços' })).toHaveAttribute('href', '#/admin/locais')
+    expect(screen.getByRole('link', { name: '+ Novo Espaço' })).toHaveAttribute('href', '#/admin/locais/novo')
     expect(row).toHaveTextContent('09:00 às 13:00 (4h)')
     const previousDay = screen.getByRole('row', { name: /#12/ })
     expect(within(previousDay).getByText('09/06/2029')).toBeVisible()
