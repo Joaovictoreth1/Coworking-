@@ -27,3 +27,20 @@ test('sorts by name, city and completeness without changing baseline order', () 
     expect(discoverSpaces(spaces, '', { ...emptyCatalogFilters, sort: 'complete' })).toEqual([a, b])
     expect(spaces).toEqual([b, a])
 })
+
+test('combines text and inverted price bounds while keeping unpriced venues last', () => {
+    const venue = getStaticSpace(2001)
+    const spaces = [
+        { ...venue, name: 'Café sem preço', is_free: false, hourly_price: null },
+        { ...venue, name: 'Café caro', is_free: false, hourly_price: 40 },
+        { ...venue, name: 'Café barato', is_free: false, hourly_price: 10 },
+        { ...venue, name: 'Biblioteca', is_free: true, hourly_price: null },
+    ]
+    const names = (results: typeof spaces) => results.map((space) => space.name)
+    expect(names(discoverSpaces(spaces, 'cafe', {
+        ...emptyCatalogFilters, priceType: 'hourly', minPrice: '50', maxPrice: '10', sort: 'price_asc',
+    }))).toEqual(['Café barato', 'Café caro'])
+    expect(names(discoverSpaces(spaces, 'cafe', {
+        ...emptyCatalogFilters, sort: 'price_desc',
+    }))).toEqual(['Café caro', 'Café barato', 'Café sem preço'])
+})
