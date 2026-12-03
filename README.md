@@ -11,9 +11,10 @@ Uma plataforma moderna e escalável para **descoberta, agendamento e gerenciamen
 
 A solução integra **Backend robusto em Laravel 13**, **Frontend web em React 19 com TypeScript**, **Mobile em Flutter** e banco de dados relacional com validação estrita contra **conflitos de horário (Double-Booking)**.
 
-### Catálogo em HTML
+### Catálogo sem instalar o projeto
 
-- [Abrir catálogo no GitHub Pages](https://joaovictoreth1.github.io/Coworking-/catalogo.html).
+- [Abrir a demonstração React no GitHub Pages](https://joaovictoreth1.github.io/Coworking-/). Use a busca, os filtros e o mapa com dados estáticos; login e reservas reais não estão disponíveis.
+- [Abrir o catálogo HTML no GitHub Pages](https://joaovictoreth1.github.io/Coworking-/catalogo.html).
 - [Ver ou baixar o código em um único arquivo](frontend/public/catalogo.html). Abra `catalogo.html` diretamente no navegador, sem instalar dependências. Catálogo, fotos, favoritos, comparação, estatísticas e reservas de demonstração funcionam localmente. Mapas e links externos precisam de internet. Para reservas reais, confirme com cada espaço.
 
 ---
