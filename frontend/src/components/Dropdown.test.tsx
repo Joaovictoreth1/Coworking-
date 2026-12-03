@@ -19,3 +19,22 @@ test('returns keyboard focus to the trigger when Escape closes the disclosure', 
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('link', { name: 'Entrar' })).not.toBeInTheDocument()
 })
+
+test('closes on Escape without moving focus back from the next control', () => {
+    render(
+        <>
+            <Dropdown trigger="Conta">{() => <a href="#/login">Entrar</a>}</Dropdown>
+            <button type="button">Buscar</button>
+        </>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Conta' })
+    fireEvent.click(trigger)
+    const nextControl = screen.getByRole('button', { name: 'Buscar' })
+    nextControl.focus()
+
+    fireEvent.keyDown(nextControl, { key: 'Escape' })
+
+    expect(nextControl).toHaveFocus()
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: 'Entrar' })).not.toBeInTheDocument()
+})

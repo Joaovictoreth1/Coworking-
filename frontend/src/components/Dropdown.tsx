@@ -28,8 +28,9 @@ export default function Dropdown({
         }
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
+                const focusInside = ref.current?.contains(document.activeElement)
                 setOpen(false)
-                triggerRef.current?.focus()
+                if (focusInside) triggerRef.current?.focus()
             }
         }
         document.addEventListener('pointerdown', onPointer)
