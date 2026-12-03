@@ -22,13 +22,6 @@ interface SpaceFiltersProps {
 function PriceInput({ label, value, onChange, disabled = false }: PriceInputProps) {
     const id = useId()
 
-    // Extraído para melhorar a leitura do JSX
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        // Remove tudo que não for dígito, ponto ou vírgula
-        const sanitizedValue = e.target.value.replace(/[^\d.,]/g, '')
-        onChange(sanitizedValue)
-    }
-
     return (
         <div className="w-32">
             <label htmlFor={id} className="mb-1 block text-xs font-medium text-slate-600">
@@ -48,7 +41,7 @@ function PriceInput({ label, value, onChange, disabled = false }: PriceInputProp
                     value={value}
                     disabled={disabled}
                     placeholder="0,00"
-                    onChange={handleChange}
+                    onChange={(event) => onChange(event.target.value)}
                     className={`h-10 w-full pl-9 text-sm ${inputClass(disabled)}`}
                 />
             </div>
