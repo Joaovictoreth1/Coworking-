@@ -269,10 +269,14 @@ export function joinList(items: string[]): string {
 
 /** "1.234,50" | "35,5" | "35.5" -> número (ou null se vazio/inválido) */
 export function parseMoney(text: string): number | null {
-    let t = text.replace(/[^\d.,]/g, '')
-    if (!t) return null
-    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.')
-    const n = Number(t)
+    const amount = text.trim().replace(/^R\$\s*/, '')
+    const brazilianDecimal = /^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$/
+    const plainNumber = /^\d+(?:\.\d+)?$/
+    const normalized = brazilianDecimal.test(amount)
+        ? amount.replaceAll('.', '').replace(',', '.')
+        : plainNumber.test(amount) ? amount : null
+    if (normalized === null) return null
+    const n = Number(normalized)
     return Number.isFinite(n) ? n : null
 }
 
