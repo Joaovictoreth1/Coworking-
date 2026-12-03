@@ -114,24 +114,37 @@ e o usuário do serviço `db`. Depois de salvar, reinicie o backend com
 
 ### Opção 2: Execução Nativa Separada
 
+Use PHP 8.4 com PDO SQLite, Composer 2 e uma versão atualizada do Node.js 22.
+Execute o backend e o frontend em dois terminais, começando na raiz do repositório.
+
 #### 1. Backend (Laravel)
 ```bash
 cd backend
 composer install
-cp .env.example .env
-php artisan key:generate
+if [ ! -f .env ]; then
+  cp .env.example .env
+  php artisan key:generate
+fi
 php artisan migrate --force
-php artisan db:seed --force
-php artisan storage:link
-php artisan serve --port=8000
+[ -L public/storage ] || php artisan storage:link
+php artisan serve --host=127.0.0.1 --port=8000
 ```
+
+O SQLite usa `backend/database/database.sqlite` por padrão. Para carregar
+as contas e os espaços de demonstração, rode `php artisan db:seed` em
+`backend/`, somente com um banco local de desenvolvimento. Preserve a
+`APP_KEY` de um ambiente existente.
 
 #### 2. Frontend (React + Vite)
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
+
+Abra [http://localhost:5173](http://localhost:5173). Veja
+[frontend/README.md](frontend/README.md) para configurar outra URL de API ou
+executar o catálogo sem servidor Laravel.
 
 ---
 
