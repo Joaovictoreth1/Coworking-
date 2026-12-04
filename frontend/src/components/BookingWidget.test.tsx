@@ -90,6 +90,24 @@ test('defaults to the next open slot and does not request previews for closed da
     expect(fetch).toHaveBeenCalledOnce()
 })
 
+test('uses configured hours when the next opening starts after the default slot', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2029-06-10T15:00:00Z'))
+    const fetch = vi.fn(() => Promise.resolve(Response.json({ available: true, duration_hours: 2, total_price: 100 })))
+    vi.stubGlobal('fetch', fetch)
+    mount({ ...space, opening_hours: [{ day: 1, enabled: true, from: '16:00', to: '18:00' }] })
+
+    expect(screen.getByLabelText('Data')).toHaveValue('2029-06-11')
+    expect(screen.getByLabelText('Saída')).toHaveValue('18:00')
+    await screen.findByText('2 horas')
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+        expect.stringMatching(/\/bookings\/preview$/),
+        expect.objectContaining({
+            body: JSON.stringify({ start_time: '2029-06-11T16:00:00', end_time: '2029-06-11T18:00:00' }),
+        }),
+    )
+})
+
 test('does not submit a booking when the preview rejects the slot', async () => {
     const fetch = vi.fn().mockImplementation(() =>
         Promise.resolve(Response.json({ message: 'Horário já reservado.' }, { status: 422 })))
