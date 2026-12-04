@@ -118,10 +118,10 @@ export default function AdminDashboard() {
                         </h1>
                     </div>
                     <div className="flex items-center gap-3">
-                        <a href={href('admin_spaces')} className={secondaryButton}>
+                        <a href={href('spaces')} className={secondaryButton}>
                             Gerenciar Espaços
                         </a>
-                        <a href={href('admin_space_new')} className={primaryButton}>
+                        <a href={href('space-new')} className={primaryButton}>
                             + Novo Espaço
                         </a>
                     </div>

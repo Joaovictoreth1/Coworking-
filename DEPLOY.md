@@ -45,12 +45,27 @@ de liberar tráfego. Faça backup antes da mudança; para voltar, restaure a ima
 e só reverta o esquema se a versão anterior não for compatível.
 
 ## Backup (faça agendado, ex.: cron diário)
+
+Guarde juntos o banco e as fotos enviadas. Execute os comandos em Bash, a partir
+da raiz do repositório:
+
 ```bash
+set -o pipefail
+umask 077
+backup_date=$(date +%F)
+
 # Banco
 docker compose --env-file .env.production -f docker-compose.prod.yml exec -T db \
-  sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction "$MYSQL_DATABASE"' | gzip > backup-$(date +%F).sql.gz
-# Fotos enviadas: volume coworking-prod_app_storage
+  sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction "$MYSQL_DATABASE"' \
+  | gzip > "backup-${backup_date}.sql.gz" || exit 1
+
+# Fotos enviadas
+docker compose --env-file .env.production -f docker-compose.prod.yml exec -T app \
+  tar -czf - -C /app/storage/app/public . > "fotos-${backup_date}.tar.gz" || exit 1
 ```
+
+Só copie os arquivos para outro destino se os dois comandos concluírem com sucesso.
+Mantenha também uma cópia segura de `.env.production` para recuperar a `APP_KEY`.
 
 ## Observações
 - Logs vão para stderr: `docker compose ... logs -f app`.

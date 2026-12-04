@@ -1,5 +1,6 @@
-import { expect, test } from 'vitest'
-import { catalogHash, catalogOptions, discoverSpaces, emptyCatalogFilters, readCatalogLocation } from './catalogDiscovery'
+import { expect, test, vi } from 'vitest'
+import { catalogHash, catalogOptions, discoverSpaces, emptyCatalogFilters, loadCatalog, readCatalogLocation } from './catalogDiscovery'
+import { publicSpacesApi } from './spaces'
 import { getStaticSpace, listStaticSpaces } from './staticSpaces'
 
 test('restores filters, query, pagination and map view from the hash', () => {
@@ -26,4 +27,35 @@ test('sorts by name, city and completeness without changing baseline order', () 
     expect(discoverSpaces(spaces, '', { ...emptyCatalogFilters, sort: 'city' })).toEqual([a, b])
     expect(discoverSpaces(spaces, '', { ...emptyCatalogFilters, sort: 'complete' })).toEqual([a, b])
     expect(spaces).toEqual([b, a])
+})
+
+test('combines text and inverted price bounds while keeping unpriced venues last', () => {
+    const venue = getStaticSpace(2001)
+    const spaces = [
+        { ...venue, name: 'Café sem preço', is_free: false, hourly_price: null },
+        { ...venue, name: 'Café caro', is_free: false, hourly_price: 40 },
+        { ...venue, name: 'Café barato', is_free: false, hourly_price: 10 },
+        { ...venue, name: 'Biblioteca', is_free: true, hourly_price: null },
+    ]
+    const names = (results: typeof spaces) => results.map((space) => space.name)
+    expect(names(discoverSpaces(spaces, 'cafe', {
+        ...emptyCatalogFilters, priceType: 'hourly', minPrice: '50', maxPrice: '10', sort: 'price_asc',
+    }))).toEqual(['Café barato', 'Café caro'])
+    expect(names(discoverSpaces(spaces, 'cafe', {
+        ...emptyCatalogFilters, sort: 'price_desc',
+    }))).toEqual(['Café caro', 'Café barato', 'Café sem preço'])
+})
+
+test('collects catalog pages in order without returning duplicate venues', async () => {
+    const venue = getStaticSpace(1)
+    const list = vi.spyOn(publicSpacesApi, 'list').mockImplementation(async ({ page = 1 }) => ({
+        data: [{ ...venue, id: page === 2 ? 1 : page }],
+        meta: { current_page: page, last_page: 6, per_page: 1, total: 6 },
+    }))
+    try {
+        expect((await loadCatalog()).map(({ id }) => id)).toEqual([1, 3, 4, 5, 6])
+        expect(list.mock.calls.map(([filters]) => filters.page ?? 1)).toEqual([1, 2, 3, 4, 5, 6])
+    } finally {
+        list.mockRestore()
+    }
 })

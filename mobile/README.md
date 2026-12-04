@@ -1,17 +1,37 @@
-# coworking
+# Coworking Brasil — aplicativo Flutter
 
-A new Flutter project.
+O aplicativo usa a API Laravel para consultar espaços, gerenciar favoritos e
+fazer reservas. Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
+antes de executar o app.
 
-## Getting Started
+## Executar
 
-This project is a starting point for a Flutter application.
+Use o Flutter 3.50.1, a versão da CI. Na raiz do repositório:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+cd mobile
+flutter pub get
+flutter devices
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+No emulador Android, o app usa `http://10.0.2.2:8000/api` por padrão.
+`10.0.2.2` aponta para o computador que executa o emulador. Em um aparelho
+físico, use o IP do computador na mesma rede e confirme que a porta 8000
+está acessível (no modo nativo, inicie o Laravel com `--host=0.0.0.0`):
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter run --dart-define=API_URL=http://192.168.0.10:8000/api
+```
+
+Substitua o IP do exemplo pelo seu. Para usar uma API já publicada, passe a
+URL HTTPS correspondente e mantenha o sufixo `/api`.
+
+## Validar
+
+No diretório `mobile`:
+
+```bash
+flutter analyze
+flutter test
+```
