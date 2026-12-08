@@ -51,8 +51,9 @@ class BookingService
             ]);
         }
 
-        $openingHours = $space->opening_hours;
-        if (! is_array($openingHours) || empty($openingHours)) {
+        $rentalSchedule = $space->availability;
+        $schedule = $rentalSchedule ?: $space->opening_hours;
+        if (! is_array($schedule) || $schedule === []) {
             return;
         }
 
@@ -60,11 +61,17 @@ class BookingService
         $startDayOfWeek = $startTime->dayOfWeek;
         $dayConfig = null;
 
-        foreach ($openingHours as $item) {
+        foreach ($schedule as $item) {
             if (isset($item['day']) && (int) $item['day'] === $startDayOfWeek) {
                 $dayConfig = $item;
                 break;
             }
+        }
+
+        if ($rentalSchedule && ($dayConfig === null || empty($dayConfig['enabled']))) {
+            throw ValidationException::withMessages([
+                'start_time' => ['O espaço não está disponível para locação no dia selecionado.'],
+            ]);
         }
 
         if ($dayConfig !== null) {
@@ -85,9 +92,10 @@ class BookingService
                 $timeEndStr = $endTime->format('H:i');
 
                 if ($timeStartStr < $dayConfig['from'] || $timeEndStr > $dayConfig['to']) {
+                    $window = $rentalSchedule ? 'de locação' : 'de funcionamento';
                     throw ValidationException::withMessages([
                         'start_time' => [
-                            "O horário de funcionamento neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
+                            "O horário {$window} neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
                         ],
                     ]);
                 }
