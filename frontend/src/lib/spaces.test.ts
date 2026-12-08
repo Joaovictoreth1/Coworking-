@@ -1,5 +1,15 @@
 import { expect, test } from 'vitest'
-import { parseMoney } from './spaces'
+import { parseMoney, supportsBooking } from './spaces'
+
+test('requires a paid hourly or daily rate unless booking is free', () => {
+    const space = { booking_enabled: true, is_free: false, hourly_price: null, daily_price: null, monthly_price: 800 }
+    expect(supportsBooking(space)).toBe(false)
+    expect(supportsBooking({ ...space, hourly_price: 0 })).toBe(false)
+    expect(supportsBooking({ ...space, hourly_price: 30 })).toBe(true)
+    expect(supportsBooking({ ...space, daily_price: 100 })).toBe(true)
+    expect(supportsBooking({ ...space, is_free: true })).toBe(true)
+    expect(supportsBooking({ ...space, booking_enabled: false, is_free: true })).toBe(false)
+})
 
 test('accepts reais with Brazilian grouping or a plain decimal point', () => {
     expect(parseMoney('R$ 1.234,50')).toBe(1234.5)

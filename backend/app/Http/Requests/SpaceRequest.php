@@ -86,16 +86,17 @@ class SpaceRequest extends FormRequest
         return [
             function (Validator $validator) {
                 $data = $validator->getData();
-
-                $isFree = filter_var($data['is_free'] ?? false, FILTER_VALIDATE_BOOLEAN);
-
+                $space = $this->route('space');
+                $pricing = $data + ($space instanceof Space ? $space->only(['is_free', 'hourly_price', 'daily_price']) : []);
+                $isFree = filter_var($pricing['is_free'] ?? false, FILTER_VALIDATE_BOOLEAN);
                 $bookingEnabled = $this->bookingEnabled();
+                $hourly = $pricing['hourly_price'] ?? null;
+                $daily = $pricing['daily_price'] ?? null;
 
                 if ($bookingEnabled && ! $isFree
-                    && blank($data['hourly_price'] ?? null)
-                    && blank($data['daily_price'] ?? null)
-                    && blank($data['monthly_price'] ?? null)) {
-                    $validator->errors()->add('hourly_price', 'Informe ao menos um preço (hora, dia ou mês) ou marque o local como gratuito.');
+                    && (! is_numeric($hourly) || (float) $hourly <= 0)
+                    && (! is_numeric($daily) || (float) $daily <= 0)) {
+                    $validator->errors()->add('hourly_price', 'Informe um preço positivo por hora ou por dia para habilitar reservas, ou marque o local como gratuito.');
                 }
 
                 $this->checkSchedule($validator, 'opening_hours', $bookingEnabled);

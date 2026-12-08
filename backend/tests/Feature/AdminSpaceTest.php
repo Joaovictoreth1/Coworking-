@@ -90,6 +90,45 @@ class AdminSpaceTest extends TestCase
             ->assertJsonValidationErrors(['street', 'opening_hours', 'availability', 'hourly_price']);
     }
 
+    public function test_monthly_only_price_is_allowed_for_catalog_but_not_for_bookings(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->withToken($admin->createApiToken('admin-test'));
+        $schedule = array_map(fn ($day) => [
+            'day' => $day,
+            'enabled' => true,
+            'from' => '08:00',
+            'to' => '18:00',
+        ], range(0, 6));
+        $payload = [
+            'name' => 'Sala mensal',
+            'street' => 'Av. Paulista',
+            'city' => 'São Paulo',
+            'state' => 'SP',
+            'monthly_price' => 800,
+            'is_active' => true,
+            'opening_hours' => $schedule,
+            'availability' => $schedule,
+        ];
+
+        $this->postJson('/api/admin/spaces', $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('hourly_price');
+        $id = $this->postJson('/api/admin/spaces', $payload + ['booking_enabled' => false])
+            ->assertCreated()
+            ->json('data.id');
+
+        $url = "/api/admin/spaces/{$id}";
+        $enabled = $payload + ['booking_enabled' => true];
+        $this->putJson($url, $enabled)->assertUnprocessable()->assertJsonValidationErrors('hourly_price');
+        $this->putJson($url, $enabled + ['daily_price' => 100])->assertOk();
+        $this->putJson($url, $enabled)->assertOk();
+        $this->putJson($url, $enabled + ['daily_price' => null])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('hourly_price');
+        $this->putJson($url, $enabled + ['is_free' => true])->assertOk()->assertJsonPath('data.is_free', true);
+    }
+
     public function test_regular_user_cannot_create_space(): void
     {
         $user = User::factory()->create(['role' => User::ROLE_USER]);
