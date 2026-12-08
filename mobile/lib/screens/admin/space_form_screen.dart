@@ -66,6 +66,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
   bool _dailyOn = false;
   bool _monthlyOn = false;
   bool _isFree = false;
+  bool _bookingEnabled = true;
   bool _isActive = true;
   List<DaySchedule> _openingHours = defaultSchedule();
   List<DaySchedule> _availability = defaultSchedule();
@@ -131,7 +132,8 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     _c('daily_price').text = moneyToInput(s.dailyPrice);
     _c('monthly_price').text = moneyToInput(s.monthlyPrice);
     _isFree = s.isFree;
-    _openingHours = normalizeSchedule(s.openingHours);
+    _bookingEnabled = s.bookingEnabled;
+    _openingHours = normalizeSchedule(s.openingHours, enableDefaults: _bookingEnabled);
     _availability = normalizeSchedule(s.availability);
     _amenities = [...s.amenities];
     _isActive = s.isActive;
@@ -155,14 +157,14 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     if (t('zip_code').isNotEmpty && !RegExp(r'^\d{5}-?\d{3}$').hasMatch(t('zip_code'))) {
       errors['zip_code'] = 'CEP inválido. Use o formato 00000-000.';
     }
-    if (t('street').isEmpty) errors['street'] = 'Informe a rua.';
+    if (_bookingEnabled && t('street').isEmpty) errors['street'] = 'Informe a rua.';
     if (t('city').isEmpty) errors['city'] = 'Informe a cidade.';
     if (_uf.isEmpty) errors['state'] = 'Informe o estado.';
 
     if (!_isFree) {
-      if (!_hourlyOn && !_dailyOn && !_monthlyOn) {
+      if (_bookingEnabled && !_hourlyOn && !_dailyOn) {
         errors['pricing'] =
-            'Escolha ao menos uma forma de cobrança (hora, dia ou mês) ou marque o local como gratuito.';
+            'Informe um preço por hora ou por dia para habilitar reservas, ou marque o local como gratuito.';
       }
       for (final entry in {
         'hourly_price': _hourlyOn,
@@ -189,9 +191,11 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     }
 
     checkSchedule('opening_hours', _openingHours);
-    checkSchedule('availability', _availability);
-    if (!_availability.any((d) => d.enabled)) {
-      errors['availability'] = 'Marque ao menos um dia disponível para locação.';
+    if (_bookingEnabled) {
+      checkSchedule('availability', _availability);
+      if (!_availability.any((d) => d.enabled)) {
+        errors['availability'] = 'Marque ao menos um dia disponível para locação.';
+      }
     }
     return errors;
   }
@@ -201,7 +205,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
         'description': _orNull(_c('description').text),
         'capacity': _c('capacity').text.trim().isEmpty ? null : int.parse(_c('capacity').text.trim()),
         'zip_code': _orNull(_c('zip_code').text),
-        'street': _c('street').text.trim(),
+        'street': _orNull(_c('street').text),
         'number': _orNull(_c('number').text),
         'complement': _orNull(_c('complement').text),
         'neighborhood': _orNull(_c('neighborhood').text),
@@ -212,8 +216,10 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
         'daily_price': !_isFree && _dailyOn ? parseMoney(_c('daily_price').text) : null,
         'monthly_price': !_isFree && _monthlyOn ? parseMoney(_c('monthly_price').text) : null,
         'is_free': _isFree,
-        'opening_hours': _openingHours.map((d) => d.toJson()).toList(),
-        'availability': _availability.map((d) => d.toJson()).toList(),
+        'opening_hours': _bookingEnabled || _openingHours.any((d) => d.enabled)
+            ? _openingHours.map((d) => d.toJson()).toList()
+            : null,
+        if (_bookingEnabled) 'availability': _availability.map((d) => d.toJson()).toList(),
         'amenities': _amenities,
         'is_active': _isActive,
       };
@@ -485,7 +491,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final noPriceMode = !_isFree && !_hourlyOn && !_dailyOn && !_monthlyOn;
+    final noPriceMode = _bookingEnabled && !_isFree && !_hourlyOn && !_dailyOn;
     final pricingError = _errors['pricing'] ?? (noPriceMode ? _errors['hourly_price'] : null);
 
     return Scaffold(
@@ -587,8 +593,9 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
                         const SizedBox(height: 16),
                         _section(
                           'Preços e disponibilidade',
-                          description:
-                              'Escolha como o local pode ser alugado (ou se é gratuito) e em quais dias e horários ele fica disponível.',
+                          description: _bookingEnabled
+                              ? 'Escolha como o local pode ser alugado (ou se é gratuito) e em quais dias e horários ele fica disponível.'
+                              : 'Este local é somente catálogo. Informe preços de referência, se souber.',
                           [
                             Container(
                               margin: const EdgeInsets.only(bottom: 12),
@@ -636,32 +643,34 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
                                       style: TextStyle(color: theme.colorScheme.error)),
                                 ),
                             ],
-                            Text('Dias e horários disponíveis para locação',
-                                style: theme.textTheme.titleSmall),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Na locação por hora vale a faixa de horário de cada dia; nas locações por dia e mensal vale apenas o dia marcado.',
-                              style: TextStyle(
-                                  color: theme.colorScheme.onSurfaceVariant, fontSize: 12),
-                            ),
-                            const SizedBox(height: 8),
-                            KeyedSubtree(
-                              key: _k('availability'),
-                              child: WeeklySchedule(
-                                name: 'availability',
-                                offLabel: 'Indisponível',
-                                value: _availability,
-                                errors: _errors,
-                                onChanged: (v) => setState(() => _availability = v),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => setState(() => _availability =
-                                        _openingHours.map((d) => d.copyWith()).toList()),
-                                    child: const Text('Copiar do horário de funcionamento'),
-                                  ),
-                                ],
+                            if (_bookingEnabled) ...[
+                              Text('Dias e horários disponíveis para locação',
+                                  style: theme.textTheme.titleSmall),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Na locação por hora vale a faixa de horário de cada dia; na locação por dia valem os dias marcados.',
+                                style: TextStyle(
+                                    color: theme.colorScheme.onSurfaceVariant, fontSize: 12),
                               ),
-                            ),
+                              const SizedBox(height: 8),
+                              KeyedSubtree(
+                                key: _k('availability'),
+                                child: WeeklySchedule(
+                                  name: 'availability',
+                                  offLabel: 'Indisponível',
+                                  value: _availability,
+                                  errors: _errors,
+                                  onChanged: (v) => setState(() => _availability = v),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => setState(() => _availability =
+                                          _openingHours.map((d) => d.copyWith()).toList()),
+                                      child: const Text('Copiar do horário de funcionamento'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                         const SizedBox(height: 16),
