@@ -71,9 +71,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _load() async {
+    if (!mounted) return;
+    _debounce?.cancel();
     final id = ++_requestId;
     setState(() {
       _loading = true;
+      _loadingMore = false;
       _error = '';
     });
     try {
@@ -93,7 +96,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadMore() async {
     final meta = _meta;
-    if (_loading || _loadingMore || meta == null || !meta.hasMore) return;
+    if (_loading ||
+        _loadingMore ||
+        _debounce?.isActive == true ||
+        meta == null ||
+        !meta.hasMore) {
+      return;
+    }
     final id = _requestId;
     setState(() => _loadingMore = true);
     try {
@@ -107,9 +116,9 @@ class _HomeScreenState extends State<HomeScreen> {
         _meta = res.meta;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && id == _requestId) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && id == _requestId) setState(() => _loadingMore = false);
     }
   }
 
@@ -117,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _filters = next);
     _debounce?.cancel();
     if (debounce) {
+      _requestId++;
       _debounce = Timer(const Duration(milliseconds: 350), _load);
     } else {
       _load();
