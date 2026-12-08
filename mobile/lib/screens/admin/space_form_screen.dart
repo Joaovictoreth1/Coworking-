@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import '../../app_scope.dart';
 import '../../models/space.dart';
 import '../../services/auth_service.dart';
+import '../../services/spaces_service.dart';
 import '../../widgets/amenity_picker.dart';
 import '../../widgets/common.dart';
 import '../../widgets/photo_manager.dart';
@@ -291,8 +292,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
   }
 
   // Aplica as mudanças de fotos depois que o local foi salvo
-  Future<void> _syncPhotos(int spaceId, Space saved) async {
-    final spaces = AppScope.of(context).spaces;
+  Future<void> _syncPhotos(SpacesService spaces, int spaceId, Space saved) async {
     for (final photoId in _removedIds) {
       await spaces.deletePhoto(spaceId, photoId);
     }
@@ -346,7 +346,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     try {
       final payload = _payload();
       saved = _isEdit ? await spaces.update(widget.id!, payload) : await spaces.create(payload);
-      await _syncPhotos(saved.id, saved);
+      await _syncPhotos(spaces, saved.id, saved);
       if (!mounted) return;
       navigator.pop(_isEdit ? 'Local atualizado com sucesso.' : 'Local cadastrado com sucesso.');
     } on ApiException catch (e) {
