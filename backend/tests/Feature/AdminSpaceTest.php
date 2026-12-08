@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Booking;
+use App\Models\Reservation;
 use App\Models\Space;
 use App\Models\SpacePhoto;
 use App\Models\User;
@@ -359,6 +360,35 @@ class AdminSpaceTest extends TestCase
 
         $this->assertDatabaseMissing('spaces', ['id' => $space->id]);
         Storage::disk('public')->assertMissing($photo->path);
+    }
+
+    public function test_cannot_delete_space_with_confirmed_unfinished_reservations(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $space = Space::factory()->create(['user_id' => $admin->id]);
+        $reservation = Reservation::factory()->create([
+            'space_id' => $space->id,
+            'starts_at' => now()->utc()->subHour(),
+            'ends_at' => now()->utc()->addHour(),
+        ]);
+        Reservation::factory()->create([
+            'space_id' => $space->id,
+            'starts_at' => now()->utc()->subHours(3),
+            'ends_at' => now()->utc()->subHours(2),
+        ]);
+
+        $url = "/api/admin/spaces/{$space->id}";
+        $this->withToken($admin->createApiToken('admin-test'))
+            ->deleteJson($url)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('space');
+
+        $this->assertModelExists($space);
+        $this->assertModelExists($reservation);
+        $reservation->update(['status' => Reservation::STATUS_CANCELLED]);
+
+        $this->deleteJson($url)->assertOk();
+        $this->assertModelMissing($space);
     }
 
     public function test_photo_upload_reorder_validation_and_delete(): void
