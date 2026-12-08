@@ -7,7 +7,6 @@ namespace App\Services;
 use App\Models\Booking;
 use App\Models\Space;
 use App\Models\User;
-use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Validation\ValidationException;
@@ -262,15 +261,16 @@ class BookingService
         $activeSpaces = Space::where('is_active', true)->count();
         $totalSpaces = Space::count();
 
-        // Reservas ativas hoje
-        $today = Carbon::today();
-        $activeBookingsToday = Booking::where('status', Booking::STATUS_CONFIRMED)
-            ->whereDate('start_time', '<=', $today)
-            ->whereDate('end_time', '>=', $today)
-            ->count();
+        $today = CarbonImmutable::today(config('coworking.timezone'));
+        $occupiedSpacesToday = Booking::where('status', Booking::STATUS_CONFIRMED)
+            ->where('start_time', '<', $today->addDay()->utc())
+            ->where('end_time', '>', $today->utc())
+            ->whereHas('space', fn ($query) => $query->where('is_active', true))
+            ->distinct()
+            ->count('space_id');
 
         $occupancyRate = $activeSpaces > 0
-            ? round(($activeBookingsToday / $activeSpaces) * 100, 1)
+            ? round(($occupiedSpacesToday / $activeSpaces) * 100, 1)
             : 0.0;
 
         return [

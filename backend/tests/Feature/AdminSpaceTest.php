@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\Space;
 use App\Models\SpacePhoto;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -169,6 +170,43 @@ class AdminSpaceTest extends TestCase
                 'active_spaces',
                 'occupancy_rate',
             ]);
+    }
+
+    public function test_occupancy_counts_distinct_active_spaces_in_the_local_day(): void
+    {
+        config(['coworking.timezone' => 'America/Sao_Paulo']);
+        $this->travelTo(CarbonImmutable::parse('2026-11-10T01:00:00Z'));
+
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $spaces = Space::factory()->count(2)->create();
+        $inactive = Space::factory()->inactive()->create();
+        $this->withToken($admin->createApiToken('admin-test'));
+
+        Booking::factory()->for($spaces[0])->create([
+            'start_time' => '2026-11-09 19:00:00',
+            'end_time' => '2026-11-09 20:00:00',
+            'status' => Booking::STATUS_CONFIRMED,
+        ]);
+        $this->getJson('/api/admin/metrics')->assertOk()
+            ->assertJsonPath('occupancy_rate', 50);
+
+        foreach ([
+            [$spaces[0], '2026-11-09 20:00:00', '2026-11-09 21:00:00'],
+            [$spaces[1], '2026-11-09 02:00:00', '2026-11-09 03:00:00'],
+            [$spaces[1], '2026-11-10 03:00:00', '2026-11-10 04:00:00'],
+            [$inactive, '2026-11-09 19:00:00', '2026-11-09 20:00:00'],
+        ] as [$space, $start, $end]) {
+            Booking::factory()->for($space)->create([
+                'start_time' => $start,
+                'end_time' => $end,
+                'status' => Booking::STATUS_CONFIRMED,
+            ]);
+        }
+
+        $this->getJson('/api/admin/metrics')
+            ->assertOk()
+            ->assertJsonPath('active_spaces', 2)
+            ->assertJsonPath('occupancy_rate', 50);
     }
 
     public function test_global_booking_routes_require_administrator_role(): void
