@@ -548,6 +548,25 @@ class BookingTest extends TestCase
             ->assertJsonPath('data.start_time', $start->copy()->utc()->toIso8601String());
     }
 
+    public function test_offsetless_booking_with_fractional_seconds_uses_the_same_timezone_for_preview_and_creation(): void
+    {
+        config(['coworking.timezone' => 'America/Sao_Paulo']);
+        $user = User::factory()->create();
+        $space = Space::factory()->create(['hourly_price' => 100]);
+        $start = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY)->setTime(9, 0);
+        $payload = [
+            'start_time' => $start->format('Y-m-d\TH:i:s.v'),
+            'end_time' => $start->copy()->addHour()->format('Y-m-d\TH:i:s.v'),
+        ];
+        $url = "/api/spaces/{$space->id}/bookings";
+
+        $this->postJson("{$url}/preview", $payload)->assertOk()
+            ->assertJsonPath('available', true)
+            ->assertJsonPath('total_price', 100);
+        $this->withToken($user->createApiToken('test'))->postJson($url, $payload)->assertCreated()
+            ->assertJsonPath('data.start_time', $start->copy()->utc()->toIso8601String());
+    }
+
     public function test_space_and_booking_responses_expose_the_configured_schedule_timezone(): void
     {
         config(['coworking.timezone' => 'Europe/Paris']);
