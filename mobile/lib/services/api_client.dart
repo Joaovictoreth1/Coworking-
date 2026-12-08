@@ -27,7 +27,7 @@ class ApiClient {
 
   final String? Function() tokenGetter;
 
-  /// Chamado quando uma requisição feita COM token volta 401 (sessão expirada).
+  /// Chamado quando uma requisição com o token atual volta 401 (sessão expirada).
   final void Function()? onUnauthorized;
 
   Future<Map<String, dynamic>> send(
@@ -106,7 +106,9 @@ class ApiClient {
     } catch (_) {}
 
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      if (res.statusCode == 401 && token != null) onUnauthorized?.call();
+      if (res.statusCode == 401 && token != null && token == tokenGetter()) {
+        onUnauthorized?.call();
+      }
 
       final fieldErrors = <String, String>{};
       final errors = data['errors'];
