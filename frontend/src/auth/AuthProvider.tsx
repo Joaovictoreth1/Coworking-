@@ -46,9 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const logout = useCallback(async () => {
         const token = tokenStorage.get()
-        if (token) await authApi.logout(token).catch(() => {})
         tokenStorage.clear()
         setUser(null)
+        if (token) await authApi.logout(token).catch(() => {})
     }, [])
 
     const value = useMemo<AuthContextValue>(
