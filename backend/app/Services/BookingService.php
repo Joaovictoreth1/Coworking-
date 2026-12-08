@@ -12,6 +12,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Validation\ValidationException;
 
+/** @phpstan-import-type ScheduleDay from Space */
 class BookingService
 {
     public function __construct(private readonly SpaceSchedule $schedule) {}
@@ -51,9 +52,18 @@ class BookingService
             ]);
         }
 
-        $rentalSchedule = $space->availability;
-        $schedule = $rentalSchedule ?: $space->opening_hours;
-        if (! is_array($schedule) || $schedule === []) {
+        $this->validateSchedule($space->opening_hours, $startTime, $endTime, rental: false);
+        $this->validateSchedule($space->availability, $startTime, $endTime, rental: true);
+    }
+
+    /** @param list<ScheduleDay>|null $schedule */
+    private function validateSchedule(
+        ?array $schedule,
+        CarbonInterface $startTime,
+        CarbonInterface $endTime,
+        bool $rental,
+    ): void {
+        if (! $schedule) {
             return;
         }
 
@@ -68,38 +78,32 @@ class BookingService
             }
         }
 
-        if ($rentalSchedule && ($dayConfig === null || empty($dayConfig['enabled']))) {
+        if ($dayConfig === null && ! $rental) {
+            return;
+        }
+
+        if ($dayConfig === null || empty($dayConfig['enabled'])) {
             throw ValidationException::withMessages([
-                'start_time' => ['O espaço não está disponível para locação no dia selecionado.'],
+                'start_time' => [$rental
+                    ? 'O espaço não está disponível para locação no dia selecionado.'
+                    : 'O espaço não funciona no dia selecionado.'],
             ]);
         }
 
-        if ($dayConfig !== null) {
-            if (empty($dayConfig['enabled'])) {
-                throw ValidationException::withMessages([
-                    'start_time' => ['O espaço não funciona no dia selecionado.'],
-                ]);
-            }
+        if (! $startTime->isSameDay($endTime)) {
+            throw ValidationException::withMessages([
+                'end_time' => ['A reserva deve começar e terminar no mesmo dia dentro do horário de funcionamento.'],
+            ]);
+        }
 
-            if (! $startTime->isSameDay($endTime)) {
-                throw ValidationException::withMessages([
-                    'end_time' => ['A reserva deve começar e terminar no mesmo dia dentro do horário de funcionamento.'],
-                ]);
-            }
-
-            if (! empty($dayConfig['from']) && ! empty($dayConfig['to'])) {
-                $timeStartStr = $startTime->format('H:i');
-                $timeEndStr = $endTime->format('H:i');
-
-                if ($timeStartStr < $dayConfig['from'] || $timeEndStr > $dayConfig['to']) {
-                    $window = $rentalSchedule ? 'de locação' : 'de funcionamento';
-                    throw ValidationException::withMessages([
-                        'start_time' => [
-                            "O horário {$window} neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
-                        ],
-                    ]);
-                }
-            }
+        if (! empty($dayConfig['from']) && ! empty($dayConfig['to'])
+            && ($startTime->format('H:i') < $dayConfig['from'] || $endTime->format('H:i') > $dayConfig['to'])) {
+            $window = $rental ? 'de locação' : 'de funcionamento';
+            throw ValidationException::withMessages([
+                'start_time' => [
+                    "O horário {$window} neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
+                ],
+            ]);
         }
     }
 

@@ -238,6 +238,32 @@ class BookingTest extends TestCase
         $this->postJson($url, $payload)->assertCreated();
     }
 
+    public function test_rental_availability_cannot_extend_opening_hours(): void
+    {
+        $user = User::factory()->create();
+        $monday = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY);
+        $space = Space::factory()->create([
+            'availability' => [
+                ['day' => Carbon::MONDAY, 'enabled' => true, 'from' => '10:00', 'to' => '20:00'],
+            ],
+        ]);
+        $url = "/api/spaces/{$space->id}/bookings";
+        $this->withToken($user->createApiToken('test'));
+
+        $payload = [
+            'start_time' => $monday->copy()->setTime(17, 0)->toIso8601String(),
+            'end_time' => $monday->copy()->setTime(19, 0)->toIso8601String(),
+        ];
+        $this->postJson("{$url}/preview", $payload)->assertUnprocessable()
+            ->assertJsonPath('errors.start_time.0', 'O horário de funcionamento neste dia é das 08:00 às 18:00.');
+        $this->postJson($url, $payload)->assertUnprocessable()->assertJsonValidationErrors('start_time');
+        $this->assertDatabaseCount('bookings', 0);
+
+        $payload['end_time'] = $monday->copy()->setTime(18, 0)->toIso8601String();
+        $this->postJson("{$url}/preview", $payload)->assertOk();
+        $this->postJson($url, $payload)->assertCreated();
+    }
+
     public function test_user_can_list_their_own_bookings(): void
     {
         $user1 = User::factory()->create();
