@@ -199,7 +199,8 @@ cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 |---|---|
 | `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_KEY` | Em produção: `production`, `false`, URL HTTPS e chave persistente gerada pelo Artisan. |
 | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_ROOT_PASSWORD` | SQLite no desenvolvimento nativo; MySQL 8 no Compose de produção. O Compose fornece driver, host e porta; use senhas distintas para aplicação e root. |
-| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION`, `REDIS_CLIENT`, `REDIS_HOST`, `REDIS_PORT` | Cache/limitação em Redis no Compose; a API usa tokens para autenticação. |
+| `CACHE_STORE`, `REDIS_CLIENT`, `REDIS_HOST`, `REDIS_PORT` | Cache e limitação de requisições no banco no desenvolvimento; o Compose de produção usa Redis. |
+| `SESSION_DRIVER`, `QUEUE_CONNECTION` | O exemplo de desenvolvimento usa `database` para ambos. O exemplo de produção usa `file` para sessões e `sync` para filas, sem worker separado. A API autentica com tokens, não com a sessão do navegador. |
 | `COWORKING_TIMEZONE` | Fuso IANA dos horários de funcionamento; instantes são persistidos em UTC. |
 | `CORS_ALLOWED_ORIGINS` | Origens exatas separadas por vírgula, sem caminhos ou barra final; apenas HTTPS em produção, vazio para mesma origem. |
 | `TRUSTED_PROXIES`, `COWORKING_PROXY_SUBNET`, `COWORKING_PROXY_IP` | Confie somente no IP/CIDR do proxy real; ajuste os três juntos se a sub-rede padrão colidir com outra rede. |
