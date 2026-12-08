@@ -8,6 +8,7 @@ use App\Models\Space;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 
+/** @phpstan-import-type ScheduleDay from Space */
 class ReservationService
 {
     public function __construct(private readonly SpaceSchedule $schedule) {}
@@ -185,8 +186,8 @@ class ReservationService
     }
 
     /**
-     * Janela [início, fim] em minutos do dia, ou null se o local não abre. Usa "availability" (dias liberados
-     * para locação) e, na falta dela, "opening_hours". Sem nenhuma configuração, considera o dia todo livre.
+     * Janela [início, fim] em minutos do dia, ou null se o local não puder ser reservado.
+     * Sem nenhuma configuração, considera o dia todo livre.
      *
      * @return array{0: int, 1: int}|null
      */
@@ -196,13 +197,29 @@ class ReservationService
             return null;
         }
 
-        $config = $space->availability ?: $space->opening_hours;
+        $opening = $this->scheduleWindow($space->opening_hours, $dayOfWeek);
+        $availability = $this->scheduleWindow($space->availability, $dayOfWeek);
+        if ($opening === null || $availability === null) {
+            return null;
+        }
 
-        if (! $config) {
+        $from = max($opening[0], $availability[0]);
+        $to = min($opening[1], $availability[1]);
+
+        return $from < $to ? [$from, $to] : null;
+    }
+
+    /**
+     * @param  list<ScheduleDay>|null  $schedule
+     * @return array{0: int, 1: int}|null
+     */
+    private function scheduleWindow(?array $schedule, int $dayOfWeek): ?array
+    {
+        if (! $schedule) {
             return [0, 1440];
         }
 
-        foreach ($config as $row) {
+        foreach ($schedule as $row) {
             if ((int) ($row['day'] ?? -1) !== $dayOfWeek) {
                 continue;
             }
