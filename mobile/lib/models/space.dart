@@ -385,10 +385,15 @@ String joinList(List<String> items) {
 
 /// "1.234,50" | "35,5" | "35.5" -> número (ou null se vazio/inválido)
 double? parseMoney(String text) {
-  var t = text.replaceAll(RegExp(r'[^\d.,]'), '');
-  if (t.isEmpty) return null;
-  if (t.contains(',')) t = t.replaceAll('.', '').replaceAll(',', '.');
-  return double.tryParse(t);
+  final amount = text.trim().replaceFirst(RegExp(r'^R\$\s*'), '');
+  final brazilianDecimal = RegExp(r'^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$');
+  final plainNumber = RegExp(r'^\d+(?:\.\d+)?$');
+  final normalized = brazilianDecimal.hasMatch(amount)
+      ? amount.replaceAll('.', '').replaceFirst(',', '.')
+      : plainNumber.hasMatch(amount) ? amount : null;
+  if (normalized == null) return null;
+  final price = double.tryParse(normalized);
+  return price != null && price.isFinite ? price : null;
 }
 
 String moneyToInput(double? value) =>
