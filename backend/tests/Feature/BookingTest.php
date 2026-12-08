@@ -633,13 +633,13 @@ class BookingTest extends TestCase
         $date = now()->addWeek()->startOfDay();
         $match = Booking::factory()->create([
             'space_id' => Space::factory()->create(['name' => 'Sala 100%_ final'])->id,
-            'start_time' => $date->copy()->addHour(),
-            'end_time' => $date->copy()->addHours(2),
+            'start_time' => $date->copy()->addHours(12),
+            'end_time' => $date->copy()->addHours(13),
         ]);
         Booking::factory()->create([
             'space_id' => Space::factory()->create(['name' => 'Sala 100AB final'])->id,
-            'start_time' => $date->copy()->addHour(),
-            'end_time' => $date->copy()->addHours(2),
+            'start_time' => $date->copy()->addHours(12),
+            'end_time' => $date->copy()->addHours(13),
         ]);
         $this->withToken($admin->createApiToken('test'));
 
