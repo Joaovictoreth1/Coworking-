@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -55,29 +56,34 @@ class AuthService extends ChangeNotifier {
   /// disser que o token é inválido (401).
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
-    _token = _prefs!.getString(_tokenKey);
+    final token = _prefs!.getString(_tokenKey);
+    _token = token;
 
     final savedUser = _prefs!.getString(_userKey);
-    if (_token != null && savedUser != null) {
+    if (token != null && savedUser != null) {
       _user = AuthUser.fromJson(jsonDecode(savedUser) as Map<String, dynamic>);
       notifyListeners();
-      await _refreshUser();
+      unawaited(_refreshUser(token));
     } else {
       await _clearLocal();
     }
   }
 
-  Future<void> _refreshUser() async {
+  Future<void> _refreshUser(String token) async {
     try {
-      final data = await api.send('GET', '/auth/me');
-      _user = AuthUser.fromJson(data['user'] as Map<String, dynamic>);
-      await _prefs!.setString(_userKey, jsonEncode(_user!.toJson()));
-      notifyListeners();
-    } on ApiException catch (e) {
-      if (e.status == 401) {
-        await _clearLocal();
-        notifyListeners();
+      final data = await ApiClient(tokenGetter: () => token).send('GET', '/auth/me');
+      if (_token != token) return;
+      final user = data['user'];
+      if (user is! Map<String, dynamic> ||
+          user['id'] is! int || user['name'] is! String || user['email'] is! String) {
+        return;
       }
+      final refreshed = AuthUser.fromJson(user);
+      _user = refreshed;
+      await _prefs!.setString(_userKey, jsonEncode(refreshed.toJson()));
+      if (_token == token) notifyListeners();
+    } on ApiException catch (e) {
+      if (e.status == 401 && _token == token) _handleUnauthorized();
       // Qualquer outro erro (sem internet, servidor fora): mantém a sessão local.
     }
   }
