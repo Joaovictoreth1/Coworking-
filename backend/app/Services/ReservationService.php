@@ -132,7 +132,8 @@ class ReservationService
             throw new ReservationException('Escolha um horário no futuro.');
         }
 
-        if ($start->minute % $slot !== 0 || $start->second !== 0 || $minutes % $slot !== 0) {
+        if ($start->minute % $slot !== 0 || $minutes % $slot !== 0
+            || $start->second !== 0 || $start->micro !== 0 || $end->second !== 0 || $end->micro !== 0) {
             throw new ReservationException("Os horários devem ser em blocos de {$slot} minutos.");
         }
 

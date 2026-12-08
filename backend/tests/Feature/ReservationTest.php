@@ -164,6 +164,26 @@ class ReservationTest extends TestCase
         $this->book($user, ['rate' => 'weekly'])->assertStatus(422)->assertJsonValidationErrors(['rate', 'starts_at', 'ends_at']);
     }
 
+    public function test_hourly_reservation_requires_exact_slot_boundaries(): void
+    {
+        $user = User::factory()->create();
+        $payload = $this->hourly('10:00', '10:30');
+
+        $this->book($user, [...$payload, 'ends_at' => '2026-11-10T10:30:59-03:00'])
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Os horários devem ser em blocos de 30 minutos.');
+        $this->book($user, [
+            ...$payload,
+            'starts_at' => '2026-11-10T10:00:00.500-03:00',
+            'ends_at' => '2026-11-10T10:30:00.500-03:00',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Os horários devem ser em blocos de 30 minutos.');
+        $this->assertDatabaseCount('reservations', 0);
+
+        $this->book($user, $payload)->assertCreated()->assertJsonPath('data.total_price', '50.00');
+    }
+
     public function test_daily_reservation_charges_per_day_and_blocks_hours(): void
     {
         $user = User::factory()->create();
