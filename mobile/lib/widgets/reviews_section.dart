@@ -44,6 +44,8 @@ class _ReviewsSectionState extends State<ReviewsSection> {
   bool _saved = false;
   int? _userId;
   AuthService? _auth;
+  int _sessionVersion = 0;
+  int _listVersion = 0;
 
   @override
   void didChangeDependencies() {
@@ -52,8 +54,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
     if (_auth != auth) {
       _auth?.removeListener(_onAuthChanged);
       _auth = auth..addListener(_onAuthChanged);
-      _userId = auth.user?.id;
-      _load();
+      _reloadSession();
     }
   }
 
@@ -67,15 +68,36 @@ class _ReviewsSectionState extends State<ReviewsSection> {
   // Entrou/saiu da conta: recarrega (a avaliação "minha" muda).
   void _onAuthChanged() {
     if (_auth?.user?.id != _userId) {
-      _userId = _auth?.user?.id;
-      _load();
+      _reloadSession();
     }
   }
 
+  void _reloadSession() {
+    _sessionVersion++;
+    setState(() {
+      _userId = _auth?.user?.id;
+      _items = [];
+      _summary = null;
+      _mine = null;
+      _rating = 0;
+      _commentCtrl.clear();
+      _formError = '';
+      _saving = false;
+      _saved = false;
+    });
+    _load();
+  }
+
   Future<void> _load() async {
+    final version = ++_listVersion;
+    setState(() {
+      _loading = true;
+      _loadingMore = false;
+      _error = '';
+    });
     try {
       final res = await AppScope.of(context).spaces.listReviews(widget.spaceId);
-      if (!mounted) return;
+      if (!mounted || version != _listVersion) return;
       setState(() {
         _items = res.reviews;
         _page = 1;
@@ -88,18 +110,20 @@ class _ReviewsSectionState extends State<ReviewsSection> {
       });
       widget.onSummaryChanged?.call(res.summary);
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && version == _listVersion) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && version == _listVersion) setState(() => _loading = false);
     }
   }
 
   Future<void> _loadMore() async {
+    if (_loading || _loadingMore) return;
+    final version = _listVersion;
     setState(() => _loadingMore = true);
     try {
       final res =
           await AppScope.of(context).spaces.listReviews(widget.spaceId, page: _page + 1);
-      if (!mounted) return;
+      if (!mounted || version != _listVersion) return;
       setState(() {
         final known = _items.map((r) => r.id).toSet();
         _items = [..._items, ...res.reviews.where((r) => !known.contains(r.id))];
@@ -107,9 +131,9 @@ class _ReviewsSectionState extends State<ReviewsSection> {
         _lastPage = res.meta.lastPage;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && version == _listVersion) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && version == _listVersion) setState(() => _loadingMore = false);
     }
   }
 
@@ -118,6 +142,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
       setState(() => _formError = 'Escolha uma nota de 1 a 5 estrelas.');
       return;
     }
+    final session = _sessionVersion;
     setState(() {
       _saving = true;
       _formError = '';
@@ -130,19 +155,21 @@ class _ReviewsSectionState extends State<ReviewsSection> {
             rating: _rating,
             comment: comment.isEmpty ? null : comment,
           );
+      if (!mounted || session != _sessionVersion) return;
       await _load();
-      if (mounted) setState(() => _saved = true);
+      if (mounted && session == _sessionVersion) setState(() => _saved = true);
     } on ApiException catch (e) {
-      if (mounted) {
+      if (mounted && session == _sessionVersion) {
         setState(() => _formError =
             e.fieldErrors.isNotEmpty ? e.fieldErrors.values.first : e.message);
       }
     } finally {
-      if (mounted) setState(() => _saving = false);
+      if (mounted && session == _sessionVersion) setState(() => _saving = false);
     }
   }
 
   Future<void> _delete(Review review) async {
+    final session = _sessionVersion;
     final ok = await confirmDialog(
       context,
       title: 'Remover avaliação?',
@@ -151,13 +178,14 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           : 'A avaliação de ${review.author} será apagada e a média do local será recalculada.',
       confirmLabel: 'Remover',
     );
-    if (!ok || !mounted) return;
+    if (!ok || !mounted || session != _sessionVersion) return;
     try {
       await AppScope.of(context).spaces.deleteReview(widget.spaceId, review.id);
-      if (mounted) setState(() => _saved = false);
+      if (!mounted || session != _sessionVersion) return;
+      setState(() => _saved = false);
       await _load();
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && session == _sessionVersion) setState(() => _error = e.message);
     }
   }
 
@@ -226,7 +254,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           if (_page < _lastPage) ...[
             const SizedBox(height: 12),
             OutlinedButton(
-              onPressed: _loadingMore ? null : _loadMore,
+              onPressed: _loading || _loadingMore ? null : _loadMore,
               child: Text(_loadingMore ? 'Carregando...' : 'Ver mais avaliações'),
             ),
           ],
