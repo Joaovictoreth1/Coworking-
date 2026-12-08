@@ -108,13 +108,19 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    final revocation = _token == null ? null : _revokeToken();
+    final clearing = _clearLocal();
+    notifyListeners();
+    await clearing;
+    if (revocation != null) await revocation;
+  }
+
+  Future<void> _revokeToken() async {
     try {
       await api.send('POST', '/auth/logout');
     } on ApiException {
       // Sem internet ou token já inválido: encerra localmente do mesmo jeito.
     }
-    await _clearLocal();
-    notifyListeners();
   }
 
   Future<void> _saveSession(Map<String, dynamic> data) async {
@@ -138,7 +144,9 @@ class AuthService extends ChangeNotifier {
   Future<void> _clearLocal() async {
     _token = null;
     _user = null;
-    await _prefs?.remove(_tokenKey);
-    await _prefs?.remove(_userKey);
+    final prefs = _prefs;
+    if (prefs != null) {
+      await Future.wait([prefs.remove(_tokenKey), prefs.remove(_userKey)]);
+    }
   }
 }
