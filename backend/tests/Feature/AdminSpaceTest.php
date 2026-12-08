@@ -111,6 +111,20 @@ class AdminSpaceTest extends TestCase
         $this->assertDatabaseMissing('spaces', ['name' => 'Tentativa de Criar Sala']);
     }
 
+    public function test_search_by_literal_wildcard_preserves_space_ownership_filter(): void
+    {
+        $owner = User::factory()->create();
+        $matching = Space::factory()->for($owner)->create(['city' => 'Cidade_1']);
+        Space::factory()->for($owner)->create(['city' => 'CidadeX1']);
+        Space::factory()->create(['city' => 'Cidade_1']);
+
+        $this->withHeader('Authorization', 'Bearer '.$owner->createApiToken('owner-test'))
+            ->getJson('/api/admin/spaces?'.http_build_query(['q' => 'Cidade_1']))
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $matching->id);
+    }
+
     public function test_admin_can_access_metrics(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
