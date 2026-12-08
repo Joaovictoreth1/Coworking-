@@ -149,8 +149,11 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     String t(String n) => _c(n).text.trim();
 
     if (t('name').isEmpty) errors['name'] = 'Informe o nome do local.';
-    if (t('capacity').isNotEmpty && !RegExp(r'^[1-9]\d*$').hasMatch(t('capacity'))) {
+    final capacity = t('capacity');
+    if (capacity.isNotEmpty && !RegExp(r'^[1-9]\d*$').hasMatch(capacity)) {
       errors['capacity'] = 'Informe um número inteiro maior que zero.';
+    } else if (capacity.isNotEmpty && (int.tryParse(capacity) ?? 100001) > 100000) {
+      errors['capacity'] = 'Informe uma capacidade de até 100.000 pessoas.';
     }
     if (t('zip_code').isNotEmpty && !RegExp(r'^\d{5}-?\d{3}$').hasMatch(t('zip_code'))) {
       errors['zip_code'] = 'CEP inválido. Use o formato 00000-000.';
