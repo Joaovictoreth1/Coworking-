@@ -33,6 +33,7 @@ import {
     formatRating,
     priceList,
     publicSpacesApi,
+    supportsBooking,
     type DaySchedule,
     type ReviewSummary,
     type Space,
@@ -96,6 +97,7 @@ export default function SpaceDetail({ id }: { id: number }) {
     const relatedQuery = useQuery({ queryKey, queryFn: loadCatalog, staleTime: 60_000, enabled: !!space?.city })
     const related = space ? relatedQuery.data?.filter((other) => other.id !== id && normalizeSpaceText(other.city) === normalizeSpaceText(space.city)).slice(0, 3) ?? [] : []
     const status = space && openingStatus(space.opening_hours, space.timezone, now)
+    const canBook = !STATIC_MODE && space !== null && supportsBooking(space)
     const location = mapLocations(mapSpaces)[0]
     const destination = location ? `${location.latitude},${location.longitude}` : space?.street ? formatAddress(space) : null
 
@@ -471,7 +473,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                     )}
                                 </div>
                             </section>
-                            {!STATIC_MODE && space.booking_enabled !== false && (
+                            {canBook && (
                                 <section>
                                     <h2 className="font-display text-xl font-semibold text-slate-900">
                                         Disponível para locação
@@ -506,7 +508,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                         )}
                     </article>
 
-                    {STATIC_MODE || space.booking_enabled === false ? (
+                    {!canBook ? (
                         <aside className="self-start space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
                             <h2 className="font-display text-xl font-semibold text-slate-900">
                                 {STATIC_MODE

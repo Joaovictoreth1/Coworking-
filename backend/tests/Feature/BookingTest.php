@@ -39,6 +39,35 @@ class BookingTest extends TestCase
             ->assertJsonPath('total_price', 0);
     }
 
+    public function test_monthly_only_space_cannot_be_quoted_or_booked_as_free(): void
+    {
+        $user = User::factory()->create();
+        $space = Space::factory()->create([
+            'opening_hours' => null,
+            'availability' => null,
+            'hourly_price' => null,
+            'daily_price' => null,
+            'monthly_price' => 800,
+            'is_free' => false,
+        ]);
+        $start = now()->addDays(2);
+        $payload = [
+            'start_time' => $start->toIso8601String(),
+            'end_time' => $start->copy()->addHour()->toIso8601String(),
+        ];
+
+        $url = "/api/spaces/{$space->id}/bookings";
+        $this->postJson("{$url}/preview", $payload)
+            ->assertUnprocessable()
+            ->assertJsonPath('available', false)
+            ->assertJsonValidationErrors('space_id');
+        $this->withToken($user->createApiToken('test'))->postJson($url, $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('space_id');
+
+        $this->assertDatabaseMissing('bookings', ['space_id' => $space->id]);
+    }
+
     public function test_authenticated_user_can_create_booking_successfully(): void
     {
         $user = User::factory()->create();

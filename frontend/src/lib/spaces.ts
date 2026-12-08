@@ -252,6 +252,10 @@ export const formatDate = (iso: string) => dateFormat.format(new Date(iso))
 /** 4.5 -> "4,5" */
 export const formatRating = (value: number) => value.toFixed(1).replace('.', ',')
 
+export function supportsBooking(space: Pick<Space, 'booking_enabled' | 'is_free' | 'hourly_price' | 'daily_price'>) {
+    return space.booking_enabled !== false && (space.is_free || (space.hourly_price ?? 0) > 0 || (space.daily_price ?? 0) > 0)
+}
+
 /** Preços cobrados pelo local, na ordem hora, dia, mês (vazio se for gratuito). */
 export function priceList(space: Pick<Space, 'hourly_price' | 'daily_price' | 'monthly_price'>) {
     return [

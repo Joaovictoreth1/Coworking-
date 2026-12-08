@@ -152,8 +152,8 @@ function validate(f: FormState): Errors {
     if (!f.state) add('state', 'Informe o estado.')
 
     if (!f.is_free) {
-        if (f.booking_enabled && !f.hourly_enabled && !f.daily_enabled && !f.monthly_enabled) {
-            add('pricing', 'Escolha ao menos uma forma de cobrança (hora, dia ou mês) ou marque o local como gratuito.')
+        if (f.booking_enabled && !f.hourly_enabled && !f.daily_enabled) {
+            add('pricing', 'Informe um preço por hora ou por dia para habilitar reservas, ou marque o local como gratuito.')
         }
         for (const kind of ['hourly', 'daily', 'monthly'] as const) {
             if (!f[`${kind}_enabled`] || (!f.booking_enabled && !f[`${kind}_price`].trim())) continue
@@ -452,7 +452,7 @@ export default function SpaceForm({ id }: { id: number | null }) {
 
     const pricingError =
         errors.pricing?.[0] ??
-        (!form.is_free && !form.hourly_enabled && !form.daily_enabled && !form.monthly_enabled
+        (!form.is_free && !form.hourly_enabled && !form.daily_enabled
             ? errors.hourly_price?.[0]
             : undefined)
 

@@ -113,29 +113,33 @@ class BookingService
         }
 
         $totalHours = (int) ceil($diffMinutes / 60);
+        $hourlyPrice = (float) $space->hourly_price;
+        $dailyPrice = (float) $space->daily_price;
 
         // Se passar de 24h e tiver diária definida
-        if ($totalHours >= 24 && ! empty($space->daily_price)) {
+        if ($totalHours >= 24 && $dailyPrice > 0) {
             $days = (int) floor($totalHours / 24);
             $remainingHours = $totalHours % 24;
-            $hourlyRate = (float) ($space->hourly_price ?? ($space->daily_price / 8));
+            $hourlyRate = $hourlyPrice > 0 ? $hourlyPrice : $dailyPrice / 8;
 
-            $total = ($days * (float) $space->daily_price) + ($remainingHours * $hourlyRate);
+            $total = ($days * $dailyPrice) + ($remainingHours * $hourlyRate);
 
             return round($total, 2);
         }
 
-        if (! empty($space->hourly_price)) {
-            return round($totalHours * (float) $space->hourly_price, 2);
+        if ($hourlyPrice > 0) {
+            return round($totalHours * $hourlyPrice, 2);
         }
 
-        if (! empty($space->daily_price)) {
+        if ($dailyPrice > 0) {
             $days = (int) ceil($totalHours / 24);
 
-            return round($days * (float) $space->daily_price, 2);
+            return round($days * $dailyPrice, 2);
         }
 
-        return 0.00;
+        throw ValidationException::withMessages([
+            'space_id' => ['Este local não oferece tarifa por hora ou por dia para reservas pela plataforma.'],
+        ]);
     }
 
     public function quote(Space $space, CarbonImmutable $start, CarbonImmutable $end): float
