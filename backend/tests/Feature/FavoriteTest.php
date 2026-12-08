@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Space;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class FavoriteTest extends TestCase
@@ -49,6 +50,36 @@ class FavoriteTest extends TestCase
             'user_id' => $user->id,
             'space_id' => $space->id,
         ]);
+    }
+
+    public function test_concurrent_favorite_add_keeps_the_existing_row_and_timestamp(): void
+    {
+        $user = User::factory()->create();
+        $space = Space::factory()->create(['is_active' => true]);
+        $token = $user->createApiToken('test');
+        $timestamp = now()->subMinute()->toDateTimeString();
+        $row = [
+            'user_id' => $user->id,
+            'space_id' => $space->id,
+            'created_at' => $timestamp,
+            'updated_at' => $timestamp,
+        ];
+        $inserted = false;
+
+        DB::connection()->beforeExecuting(function (string $sql) use (&$inserted, $row): void {
+            if (! $inserted && preg_match('/^insert into .?favorites.? /i', $sql)) {
+                $inserted = true;
+                DB::table('favorites')->insert($row);
+            }
+        });
+
+        $this->withToken($token)->postJson("/api/spaces/{$space->id}/favorite")
+            ->assertOk()
+            ->assertJson(['favorited' => true]);
+
+        $this->assertTrue($inserted);
+        $this->assertDatabaseCount('favorites', 1);
+        $this->assertDatabaseHas('favorites', $row);
     }
 
     public function test_unauthenticated_user_cannot_favorite(): void
