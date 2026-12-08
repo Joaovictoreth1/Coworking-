@@ -302,6 +302,7 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
     if (added.isNotEmpty) {
       current = await spaces.uploadPhotos(spaceId, added.map((p) => p.path!).toList());
     }
+    if (!mounted) return;
 
     // Descobre os ids das fotos recém-enviadas (chegam no fim, na ordem de envio)
     final known = _photos.where((p) => p.id != null).map((p) => p.id).toSet();
