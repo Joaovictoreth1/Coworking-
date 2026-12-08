@@ -18,7 +18,7 @@ class PhotoItem {
 }
 
 const _acceptedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
-const _maxOriginalBytes = 25 * 1024 * 1024; // antes da compressão
+const _maxUploadBytes = 5 * 1024 * 1024;
 
 int _counter = 0;
 
@@ -27,6 +27,7 @@ class PhotoManager extends StatefulWidget {
   final ValueChanged<List<PhotoItem>> onChange;
   final ValueChanged<PhotoItem> onRemove;
   final String? error;
+  final ImagePicker? imagePicker;
 
   const PhotoManager({
     super.key,
@@ -34,6 +35,7 @@ class PhotoManager extends StatefulWidget {
     required this.onChange,
     required this.onRemove,
     this.error,
+    this.imagePicker,
   });
 
   @override
@@ -41,7 +43,7 @@ class PhotoManager extends StatefulWidget {
 }
 
 class _PhotoManagerState extends State<PhotoManager> {
-  final _picker = ImagePicker();
+  late final _picker = widget.imagePicker ?? ImagePicker();
   String _notice = '';
 
   Future<void> _pick() async {
@@ -65,8 +67,8 @@ class _PhotoManagerState extends State<PhotoManager> {
       final ext = file.name.split('.').last.toLowerCase();
       if (!_acceptedExtensions.contains(ext)) {
         problems.add('"${file.name}" não é JPG, PNG ou WebP.');
-      } else if (await file.length() > _maxOriginalBytes) {
-        problems.add('"${file.name}" é grande demais (máx. 25 MB).');
+      } else if (await file.length() > _maxUploadBytes) {
+        problems.add('"${file.name}" é grande demais (máx. 5 MB).');
       } else {
         valid.add(file);
       }
