@@ -44,6 +44,7 @@ class BookingTest extends TestCase
         $user = User::factory()->create();
         $space = Space::factory()->create([
             'opening_hours' => null,
+            'availability' => null,
             'hourly_price' => null,
             'daily_price' => null,
             'monthly_price' => 800,
