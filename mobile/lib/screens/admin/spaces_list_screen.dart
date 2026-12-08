@@ -55,6 +55,7 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
     final id = ++_requestId;
     setState(() {
       _loading = true;
+      _loadingMore = false;
       _error = '';
     });
     try {
@@ -88,9 +89,9 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
         _meta = res.meta;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && id == _requestId) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && id == _requestId) setState(() => _loadingMore = false);
     }
   }
 
