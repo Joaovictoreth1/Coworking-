@@ -9,7 +9,9 @@ import '../widgets/space_card.dart';
 import 'space_detail_screen.dart';
 
 class FavoritesScreen extends StatefulWidget {
-  const FavoritesScreen({super.key});
+  const FavoritesScreen({super.key, this.onExplore});
+
+  final VoidCallback? onExplore;
 
   @override
   State<FavoritesScreen> createState() => _FavoritesScreenState();
@@ -30,7 +32,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     _scroll.addListener(() {
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 400) _loadMore();
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _load();
+    });
   }
 
   @override
@@ -80,6 +84,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   // Ao desfavoritar, o card some na hora; se a API falhar, volta.
   void _applyFavorite(int id, bool favorite) {
+    if (!mounted) return;
     setState(() {
       _items = [for (final s in _items) s.id == id ? s.copyWith(isFavorite: favorite) : s];
     });
@@ -106,6 +111,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       listenable: auth,
       builder: (context, _) {
         if (!auth.isLoggedIn) {
+          if (widget.onExplore != null) return const Scaffold();
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) Navigator.of(context).maybePop();
           });
@@ -126,7 +132,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             title: 'Você ainda não salvou nenhum local',
                             message: 'Toque no coração de um espaço para guardá-lo aqui.',
                             action: FilledButton(
-                              onPressed: () => Navigator.of(context).maybePop(),
+                              onPressed: widget.onExplore ?? () => Navigator.of(context).maybePop(),
                               child: const Text('Explorar locais'),
                             ),
                           ),

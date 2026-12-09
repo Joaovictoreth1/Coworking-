@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_scope.dart';
-import 'screens/home_screen.dart';
+import 'screens/app_shell.dart';
 import 'services/auth_service.dart';
 import 'services/spaces_service.dart';
 
@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
           useMaterial3: true,
         ),
-        home: HomeScreen(auth: auth),
+        home: const AppShell(),
       ),
     );
   }
