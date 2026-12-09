@@ -68,11 +68,11 @@ class AdminBookingController extends Controller
         }
 
         if ($fromDate !== null) {
-            $query->where('start_time', '>=', $fromDate.' 00:00:00');
+            $query->where('start_time', '>=', CarbonImmutable::parse($fromDate, config('coworking.timezone'))->utc());
         }
 
         if ($toDate !== null) {
-            $query->where('end_time', '<', CarbonImmutable::parse($toDate)->addDay()->toDateTimeString());
+            $query->where('end_time', '<', CarbonImmutable::parse($toDate, config('coworking.timezone'))->addDay()->utc());
         }
 
         if (isset($filters['search'])) {
