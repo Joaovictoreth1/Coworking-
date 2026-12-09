@@ -82,9 +82,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _load() async {
+    if (!mounted) return;
+    _debounce?.cancel();
     final id = ++_requestId;
     setState(() {
       _loading = true;
+      _loadingMore = false;
       _error = '';
     });
     try {
@@ -104,7 +107,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadMore() async {
     final meta = _meta;
-    if (_loading || _loadingMore || meta == null || !meta.hasMore) return;
+    if (_loading ||
+        _loadingMore ||
+        _debounce?.isActive == true ||
+        meta == null ||
+        !meta.hasMore) {
+      return;
+    }
     final id = _requestId;
     setState(() => _loadingMore = true);
     try {
@@ -118,9 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
         _meta = res.meta;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && id == _requestId) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && id == _requestId) setState(() => _loadingMore = false);
     }
   }
 
@@ -128,6 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _filters = next);
     _debounce?.cancel();
     if (debounce) {
+      _requestId++;
       _debounce = Timer(const Duration(milliseconds: 350), _load);
     } else {
       _load();
@@ -251,16 +261,22 @@ class _HomeScreenState extends State<HomeScreen> {
     final filtersOn = _filters.hasPriceFilter || _filters.q.isNotEmpty;
 
     if (_error.isNotEmpty && _items.isEmpty) {
-      return ListView(children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(children: [
-            InfoBanner(_error),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: _load, child: const Text('Tentar de novo')),
-          ]),
+      return RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(children: [
+                InfoBanner(_error),
+                const SizedBox(height: 12),
+                OutlinedButton(onPressed: _load, child: const Text('Tentar de novo')),
+              ]),
+            ),
+          ],
         ),
-      ]);
+      );
     }
 
     if (_loading && _items.isEmpty) {
@@ -270,21 +286,27 @@ class _HomeScreenState extends State<HomeScreen> {
     return RefreshIndicator(
       onRefresh: _load,
       child: _items.isEmpty
-          ? ListView(children: [
-              EmptyState(
-                title: filtersOn ? 'Nenhum local encontrado' : 'Ainda não há locais disponíveis',
-                message: filtersOn
-                    ? 'Tente outro termo ou ajuste a faixa de preço.'
-                    : 'Volte em breve.',
-                action: _filters.hasPriceFilter
-                    ? OutlinedButton(
-                        onPressed: () => _setFilters(
-                            SpaceFilters(q: _filters.q, sort: _filters.sort)),
-                        child: const Text('Limpar filtros'),
-                      )
-                    : null,
-              ),
-            ])
+          ? ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                EmptyState(
+                  title: filtersOn ? 'Nenhum local encontrado' : 'Ainda não há locais disponíveis',
+                  message: filtersOn
+                      ? 'Tente outro termo ou ajuste a faixa de preço.'
+                      : 'Volte em breve.',
+                  action: _filters.hasPriceFilter
+                      ? OutlinedButton(
+                          onPressed: () => _setFilters(
+                              SpaceFilters(q: _filters.q, sort: _filters.sort)),
+                          child: const Text('Limpar filtros'),
+                        )
+                      : OutlinedButton(
+                          onPressed: _load,
+                          child: const Text('Atualizar vitrine'),
+                        ),
+                ),
+              ],
+            )
           : ListView.separated(
               controller: _scroll,
               physics: const AlwaysScrollableScrollPhysics(),

@@ -16,6 +16,8 @@ use Throwable;
 
 class SpacePhotoController extends Controller
 {
+    private const MAX_PHOTO_SIDE = 4096;
+
     /** Rota pública: o <img> do navegador não consegue mandar o Bearer token. */
     public function show(SpacePhoto $photo): Response
     {
@@ -34,13 +36,17 @@ class SpacePhotoController extends Controller
 
         $request->validate([
             'photos' => ['required', 'array', 'min:1', 'max:'.Space::MAX_PHOTOS],
-            'photos.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'photos.*' => [
+                'bail', 'file', 'max:5120', 'image', 'mimes:jpg,jpeg,png,webp',
+                'dimensions:max_width='.self::MAX_PHOTO_SIDE.',max_height='.self::MAX_PHOTO_SIDE,
+            ],
         ], [
             'photos.required' => 'Selecione ao menos uma foto.',
             'photos.max' => 'Envie no máximo '.Space::MAX_PHOTOS.' fotos por vez.',
             'photos.*.image' => 'Envie apenas imagens (JPG, PNG ou WebP).',
             'photos.*.mimes' => 'Envie apenas imagens JPG, PNG ou WebP.',
             'photos.*.max' => 'Cada foto deve ter no máximo 5 MB.',
+            'photos.*.dimensions' => 'Cada foto deve ter largura e altura de até '.self::MAX_PHOTO_SIDE.' pixels.',
             'photos.*.uploaded' => 'Não foi possível enviar uma das fotos (arquivo grande demais para o servidor).',
         ]);
 

@@ -78,14 +78,13 @@ class Space extends Model
             return $query;
         }
 
-        $like = '%'.addcslashes($term, '%_\\').'%';
+        $like = '%'.strtr($term, ['!' => '!!', '%' => '!%', '_' => '!_']).'%';
 
-        // Utilizando o `whereAny` introduzido no Laravel 11 para simplificar o OR
-        return $query->whereAny(
-            ['name', 'street', 'neighborhood', 'city'],
-            'like',
-            $like
-        );
+        return $query->where(function (Builder $query) use ($like): void {
+            foreach (['name', 'street', 'neighborhood', 'city'] as $column) {
+                $query->orWhereRaw("{$column} like ? escape '!'", [$like]);
+            }
+        });
     }
 
     /** Nota média, total de avaliações e (se houver usuário) se ele favoritou o local. */

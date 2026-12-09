@@ -25,3 +25,11 @@ test('paginates all distinct catalog locations and assigns a different credited 
     expect(getSpaceCover(getStaticSpace(11)).illustrative).toBe(false)
     expect(listStaticSpaces({ q: 'sao jose dos campos' }).data.every(space => space.city === 'São José dos Campos')).toBe(true)
 })
+
+test('uses the requested page size for static catalog pages', () => {
+    const first = listStaticSpaces({ perPage: 25 })
+    const second = listStaticSpaces({ page: 2, perPage: 25 })
+    expect(first.data).toHaveLength(25)
+    expect(second.meta).toMatchObject({ current_page: 2, per_page: 25, last_page: Math.ceil(first.meta.total / 25) })
+    expect(second.data.some(({ id }) => first.data.some((space) => space.id === id))).toBe(false)
+})

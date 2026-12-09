@@ -17,11 +17,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         authApi
             .me(token)
             .then(({ user }) => {
-                if (!cancelled) setUser(user)
+                if (!cancelled && tokenStorage.get() === token) setUser(user)
             })
             .catch((err) => {
                 // Só descarta o token se o servidor disse que ele é inválido
-                if (err instanceof ApiError && err.status === 401) tokenStorage.clear()
+                if (!cancelled && err instanceof ApiError && err.status === 401 && tokenStorage.get() === token) {
+                    tokenStorage.clear()
+                }
             })
             .finally(() => {
                 if (!cancelled) setLoading(false)
@@ -46,9 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const logout = useCallback(async () => {
         const token = tokenStorage.get()
-        if (token) await authApi.logout(token).catch(() => {})
         tokenStorage.clear()
         setUser(null)
+        if (token) await authApi.logout(token).catch(() => {})
     }, [])
 
     const value = useMemo<AuthContextValue>(

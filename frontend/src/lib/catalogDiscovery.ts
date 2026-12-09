@@ -100,11 +100,12 @@ export function catalogHash({ search, filters, page, view }: CatalogLocation) {
 }
 
 export async function loadCatalog() {
-    const first = await publicSpacesApi.list({})
+    const perPage = 100
+    const first = await publicSpacesApi.list({ perPage })
     const results = [...first.data]
     for (let page = 2; page <= first.meta.last_page; page += 4) {
         const count = Math.min(4, first.meta.last_page - page + 1)
-        const batch = await Promise.all(Array.from({ length: count }, (_, offset) => publicSpacesApi.list({ page: page + offset })))
+        const batch = await Promise.all(Array.from({ length: count }, (_, offset) => publicSpacesApi.list({ page: page + offset, perPage })))
         results.push(...batch.flatMap((response) => response.data))
     }
     return [...new Map(results.map((space) => [space.id, space])).values()]

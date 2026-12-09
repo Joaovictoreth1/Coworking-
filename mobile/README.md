@@ -1,7 +1,8 @@
 # Coworking Brasil — aplicativo Flutter
 
 O aplicativo usa a API Laravel para consultar espaços, gerenciar favoritos e
-fazer reservas. Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
+avaliações e administrar locais. Para criar e acompanhar reservas, use a
+interface web. Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
 antes de executar o app.
 
 ## Executar
@@ -26,6 +27,21 @@ flutter run --dart-define=API_URL=http://192.168.0.10:8000/api
 
 Substitua o IP do exemplo pelo seu. Para usar uma API já publicada, passe a
 URL HTTPS correspondente e mantenha o sufixo `/api`.
+
+## APK Android
+
+A CI disponibiliza o artefato `coworking-android-release`. Por padrão, o APK
+usa a API local do emulador. Para apontar os builds da CI para a API hospedada,
+configure a variável de repositório `MOBILE_API_URL` com a URL HTTPS da API.
+Para gerar o APK localmente:
+
+```bash
+flutter build apk --release --dart-define=API_URL=https://seu-dominio.example/api
+```
+
+O arquivo é gerado em `build/app/outputs/flutter-apk/app-release.apk` com
+assinatura de desenvolvimento, adequada para testes e não para a Play Store.
+No Android release, HTTP sem TLS é permitido somente para `10.0.2.2` (emulador).
 
 ## Validar
 

@@ -23,13 +23,15 @@ test.each([false, true])('catalog cards stay rendered with reduced motion = %s',
         reveal = callback
         return observer
     })
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
+    const fetch = vi.fn().mockResolvedValue(Response.json({
         data: [{ ...getStaticSpace(1), catalog_details: null, name: 'Coworking Centro', amenities: [] }],
         meta: { total: 1, current_page: 1, last_page: 1 },
-    })))
+    }))
+    vi.stubGlobal('fetch', fetch)
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const { unmount } = render(<AuthProvider><QueryClientProvider client={client}><Home /></QueryClientProvider></AuthProvider>)
     const card = await screen.findByRole('img', { name: /escritório aberto/ })
+    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/spaces?per_page=100'), expect.anything())
     const item = card.closest('li')!
 
     expect(card).toBeVisible()

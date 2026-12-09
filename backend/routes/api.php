@@ -25,7 +25,7 @@ Route::prefix('auth')->group(function () {
 });
 
 // ── 2. Vitrine Pública (Token opcional para carregar is_favorite) ─────────────
-Route::middleware(['auth.token:optional', 'throttle:120,1'])->group(function () {
+Route::middleware(['auth.token:optional', 'throttle:120,1,public:'])->group(function () {
     Route::get('spaces', [PublicSpaceController::class, 'index']);
     Route::get('spaces/{space}', [PublicSpaceController::class, 'show'])->whereNumber('space');
     Route::get('spaces/{space}/reviews', [SpaceReviewController::class, 'index'])->whereNumber('space');
