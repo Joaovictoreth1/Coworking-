@@ -1,4 +1,5 @@
 import 'package:coworking/main.dart';
+import 'package:coworking/screens/my_bookings_screen.dart';
 import 'package:coworking/services/api_client.dart';
 import 'package:coworking/services/auth_service.dart';
 import 'package:coworking/services/spaces_service.dart';
@@ -28,6 +29,21 @@ class _Auth extends AuthService {
     _signedIn = null;
     notifyListeners();
   }
+}
+
+class _BookingAuth extends _Auth {
+  _BookingAuth(this._api);
+
+  final _Api _api;
+
+  @override
+  ApiClient get api => _api;
+
+  @override
+  String? get token => isLoggedIn ? 'booking-token' : null;
+
+  @override
+  Future<void> login(String email, String password) async => signIn();
 }
 
 class _Api extends ApiClient {
@@ -86,6 +102,49 @@ void main() {
       0,
     );
   });
+
+  testWidgets(
+    'reservations prompts guests and loads bookings on the same tab after login',
+    (tester) async {
+      final api = _Api();
+      final auth = _BookingAuth(api);
+      addTearDown(auth.dispose);
+      await tester.pumpWidget(MyApp(auth: auth, spaces: SpacesService(api)));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Reservas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Acompanhe suas reservas'), findsOneWidget);
+      expect(find.byType(MyBookingsScreen), findsNothing);
+      expect(api.paths, isNot(contains('/bookings')));
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'E-mail'),
+        'ana@example.test',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Senha'),
+        'senha123',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MyBookingsScreen), findsOneWidget);
+      expect(find.text('Você ainda não tem reservas.'), findsOneWidget);
+      expect(api.paths.where((path) => path == '/bookings'), hasLength(1));
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        2,
+      );
+
+      await auth.logout();
+      await tester.pumpAndSettle();
+      expect(find.byType(MyBookingsScreen), findsNothing);
+      expect(find.text('Acompanhe suas reservas'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'profile shows signed-in account and returns to guest after logout',
