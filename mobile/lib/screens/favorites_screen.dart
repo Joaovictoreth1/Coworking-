@@ -23,6 +23,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   PageMeta? _meta;
   bool _loading = true;
   bool _loadingMore = false;
+  int _requestId = 0;
   String _error = '';
   String _favoriteError = '';
 
@@ -44,41 +45,44 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Future<void> _load() async {
+    final id = ++_requestId;
     setState(() {
       _loading = true;
+      _loadingMore = false;
       _error = '';
     });
     try {
       final res = await AppScope.of(context).spaces.listFavorites();
-      if (!mounted) return;
+      if (!mounted || id != _requestId) return;
       setState(() {
         _items = res.data;
         _meta = res.meta;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && id == _requestId) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && id == _requestId) setState(() => _loading = false);
     }
   }
 
   Future<void> _loadMore() async {
     final meta = _meta;
     if (_loading || _loadingMore || meta == null || !meta.hasMore) return;
+    final id = _requestId;
     setState(() => _loadingMore = true);
     try {
       final res =
           await AppScope.of(context).spaces.listFavorites(page: meta.currentPage + 1);
-      if (!mounted) return;
+      if (!mounted || id != _requestId) return;
       setState(() {
         final known = _items.map((s) => s.id).toSet();
         _items = [..._items, ...res.data.where((s) => !known.contains(s.id))];
         _meta = res.meta;
       });
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && id == _requestId) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && id == _requestId) setState(() => _loadingMore = false);
     }
   }
 

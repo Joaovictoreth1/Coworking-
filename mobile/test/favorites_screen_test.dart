@@ -31,7 +31,71 @@ class _Spaces extends SpacesService {
   }
 }
 
+class _PagedSpaces extends SpacesService {
+  _PagedSpaces(AuthService auth) : super(auth.api);
+
+  final oldPage = Completer<Paginated<Space>>();
+  final requests = <int>[];
+
+  static Paginated<Space> result(int page, int id, String name) => Paginated([
+    Space.fromJson({'id': id, 'name': name, 'is_favorite': true}),
+  ], PageMeta(currentPage: page, lastPage: 2, total: 2));
+
+  @override
+  Future<Paginated<Space>> listFavorites({int page = 1}) async {
+    requests.add(page);
+    return switch (requests.length) {
+      1 => result(1, 1, 'Favorito antigo'),
+      2 => oldPage.future,
+      3 => result(1, 2, 'Favorito atualizado'),
+      _ => result(2, 3, 'Segunda página atualizada'),
+    };
+  }
+}
+
 void main() {
+  for (final oldRequestFails in [false, true]) {
+    testWidgets(
+      'refresh ignores stale favorite pagination (error: $oldRequestFails)',
+      (tester) async {
+        final auth = _SignedInAuth();
+        final spaces = _PagedSpaces(auth);
+        addTearDown(auth.dispose);
+        await tester.pumpWidget(
+          AppScope(
+            auth: auth,
+            spaces: spaces,
+            child: const MaterialApp(home: FavoritesScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final list = find.byType(ListView);
+        final controller = tester.widget<ListView>(list).controller!;
+        controller.jumpTo(1);
+        await tester.pump();
+        expect(spaces.requests, [1, 2]);
+
+        await tester
+            .widget<RefreshIndicator>(find.byType(RefreshIndicator))
+            .onRefresh();
+        await tester.pumpAndSettle();
+        expect(find.text('Favorito atualizado'), findsOneWidget);
+
+        if (oldRequestFails) {
+          spaces.oldPage.completeError(const ApiException('Resposta antiga'));
+        } else {
+          spaces.oldPage.complete(_PagedSpaces.result(2, 4, 'Resposta antiga'));
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('Resposta antiga'), findsNothing);
+
+        controller.jumpTo(2);
+        await tester.pumpAndSettle();
+        expect(spaces.requests, [1, 2, 1, 2]);
+      },
+    );
+  }
+
   testWidgets(
     'does not roll back a failed favorite removal on a closed screen',
     (tester) async {
