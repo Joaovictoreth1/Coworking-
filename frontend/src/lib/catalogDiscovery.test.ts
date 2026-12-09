@@ -55,6 +55,7 @@ test('collects catalog pages in order without returning duplicate venues', async
     try {
         expect((await loadCatalog()).map(({ id }) => id)).toEqual([1, 3, 4, 5, 6])
         expect(list.mock.calls.map(([filters]) => filters.page ?? 1)).toEqual([1, 2, 3, 4, 5, 6])
+        expect(list.mock.calls.map(([filters]) => filters.perPage)).toEqual(Array(6).fill(100))
     } finally {
         list.mockRestore()
     }

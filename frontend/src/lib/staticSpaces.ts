@@ -8,8 +8,6 @@ type CatalogEntry = Pick<Space, 'id' | 'name' | 'description' | 'street' | 'numb
         opening_hours?: DaySchedule[] | null
     }
 
-const pageSize = 15
-
 const spaces: Space[] = (catalog satisfies CatalogEntry[]).map((entry: CatalogEntry) => {
     const { opening_hours, ...venue } = entry
     return {
@@ -47,6 +45,7 @@ export function listStaticSpaces(filters: SpaceFilters): Paginated<Space> {
     }
 
     const page = filters.page ?? 1
+    const pageSize = filters.perPage ?? 15
     return {
         data: results.slice((page - 1) * pageSize, page * pageSize),
         meta: { current_page: page, last_page: Math.max(1, Math.ceil(results.length / pageSize)), per_page: pageSize, total: results.length },
