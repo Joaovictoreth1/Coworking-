@@ -51,3 +51,25 @@ test('keeps keyboard navigation in the gallery and restores focus after Escape',
     expect(gallery).not.toBeInTheDocument()
     expect(trigger).toHaveFocus()
 })
+
+test('replaces a broken gallery picture but keeps the other real photos', async () => {
+    const space = {
+        ...getStaticSpace(1),
+        name: 'Coworking Centro',
+        photos: [{ id: 1, url: '/broken.jpg' }, { id: 2, url: '/available.jpg' }],
+    }
+    vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(Response.json(url.endsWith('/spaces/1')
+        ? { data: space }
+        : { data: [], meta: { current_page: 1, last_page: 1, total: 0 } }))))
+
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<AuthProvider><QueryClientProvider client={client}><SpaceDetail id={1} /></QueryClientProvider></AuthProvider>)
+    const photo = await screen.findByRole('img', { name: /foto 1/i })
+    fireEvent.error(photo)
+    expect(screen.getByRole('img', { name: /^Imagem ilustrativa:/ })).not.toHaveAttribute('src', '/broken.jpg')
+    expect(screen.getByText('Imagem ilustrativa')).toBeVisible()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima foto' }))
+    expect(screen.getByRole('img', { name: /foto 2/i })).toHaveAttribute('src', '/available.jpg')
+    expect(screen.queryByText('Imagem ilustrativa')).not.toBeInTheDocument()
+})

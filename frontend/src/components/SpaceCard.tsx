@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { href } from '../lib/route'
-import { getSpaceCover } from '../lib/spaceImages'
+import { getSpaceCover, getSpaceIllustration } from '../lib/spaceImages'
 import {
     amenityLabel,
     formatBRL,
@@ -29,7 +30,9 @@ export default function SpaceCard({
     const extra = space.amenities.length - shownAmenities.length
     const prices = priceList(space)
     const todayHours = getTodayHours(space.opening_hours)
-    const cover = getSpaceCover(space)
+    const [failedSrc, setFailedSrc] = useState<string>()
+    const primaryCover = getSpaceCover(space)
+    const cover = failedSrc === primaryCover.src ? getSpaceIllustration(space) : primaryCover
 
     return (
         <article className="relative flex w-full">
@@ -45,6 +48,7 @@ export default function SpaceCard({
                         height={cover.height}
                         loading="lazy"
                         decoding="async"
+                        onError={cover.src === primaryCover.src ? () => setFailedSrc(primaryCover.src) : undefined}
                         className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     />
                     {cover.illustrative && (

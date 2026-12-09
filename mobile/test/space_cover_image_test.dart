@@ -4,11 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 Space _space({
+  int id = 2,
   String name = 'Coworking Centro',
   List<String> amenities = const [],
   List<Map<String, dynamic>> photos = const [],
 }) => Space.fromJson({
-  'id': 2,
+  'id': id,
   'name': name,
   'amenities': amenities,
   'photos': photos,
@@ -32,6 +33,17 @@ Finder _asset(String file) => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets('varies bundled coworking covers by space', (tester) async {
+    await _show(tester, _space(id: 4));
+    await tester.pumpAndSettle();
+    expect(_asset('studio-desks'), findsOneWidget);
+
+    await _show(tester, _space(id: 7));
+    await tester.pumpAndSettle();
+    expect(_asset('glass-office'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('uses a labeled, bundled cover for a library without photos', (
     tester,
   ) async {

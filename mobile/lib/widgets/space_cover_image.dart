@@ -16,8 +16,16 @@ class SpaceCoverImage extends StatelessWidget {
     ).hasMatch(space.name)) {
       return 'reading-room';
     }
-    if (space.amenities.contains('meeting_rooms')) return 'meeting-room';
-    return space.id.isEven ? 'shared-desks' : 'open-office';
+    final isMeetingRoom =
+        space.amenities.contains('meeting_rooms') ||
+        RegExp(
+          r'sala de reuni[aã]o',
+          caseSensitive: false,
+        ).hasMatch(space.name);
+    final options = isMeetingRoom
+        ? const ['meeting-room', 'team-table']
+        : const ['studio-desks', 'open-office', 'shared-desks', 'glass-office'];
+    return options[space.id % options.length];
   }
 
   @override
