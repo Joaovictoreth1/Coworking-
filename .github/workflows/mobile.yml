@@ -22,3 +22,12 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      - name: Build Android release APK
+        env:
+          API_URL: ${{ vars.MOBILE_API_URL || 'http://10.0.2.2:8000/api' }}
+        run: flutter build apk --release --dart-define="API_URL=$API_URL"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coworking-android-release
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
