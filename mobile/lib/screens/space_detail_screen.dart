@@ -8,6 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/reviews_section.dart';
 import '../widgets/stars.dart';
+import 'book_space_screen.dart';
 
 class SpaceDetailScreen extends StatefulWidget {
   final int id;
@@ -229,6 +230,15 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
               // Preços
               const SizedBox(height: 20),
               _PricesCard(space: space),
+              if (space.supportsBooking) ...[
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => BookSpaceScreen(space: space),
+                  )),
+                  child: const Text('Reservar espaço'),
+                ),
+              ],
 
               if (space.description != null && space.description!.isNotEmpty) ...[
                 _SectionTitle('Sobre o local'),

@@ -24,6 +24,9 @@ class MyApp extends StatelessWidget {
       spaces: spaces,
       child: MaterialApp(
         title: 'Coworking',
+        locale: const Locale('pt', 'BR'),
+        supportedLocales: const [Locale('pt', 'BR')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
