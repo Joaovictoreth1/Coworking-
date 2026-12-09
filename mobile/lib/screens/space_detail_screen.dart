@@ -20,6 +20,7 @@ class SpaceDetailScreen extends StatefulWidget {
 }
 
 class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
+  static const _galleryInset = 16.0;
   final _reviewsKey = GlobalKey();
   Space? _space;
   bool _loading = true;
@@ -111,21 +112,28 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
                 ])
               : space == null
                   ? const SizedBox()
-                  : _buildContent(space),
+                  : LayoutBuilder(
+                      builder: (_, constraints) =>
+                          _buildContent(space, constraints.maxWidth),
+                    ),
     );
   }
 
-  Widget _buildContent(Space space) {
+  Widget _buildContent(Space space, double width) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final photos = space.photos;
+    final galleryCacheWidth =
+        ((width - 2 * _galleryInset) * MediaQuery.devicePixelRatioOf(context))
+            .ceil()
+            .clamp(1, 1440);
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
       children: [
         // Galeria
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsets.fromLTRB(_galleryInset, 8, _galleryInset, 0),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: AspectRatio(
@@ -143,6 +151,7 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
                       itemBuilder: (_, i) => SpaceCoverImage(
                         space,
                         photoUrl: photos[i].url,
+                        networkCacheWidth: galleryCacheWidth,
                         gradient: true,
                       ),
                     ),
@@ -211,6 +220,7 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
                         child: SpaceCoverImage(
                           space,
                           photoUrl: photos[i].url,
+                          networkCacheWidth: galleryCacheWidth,
                           showIllustrationLabel: false,
                         ),
                       ),

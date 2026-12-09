@@ -7,12 +7,14 @@ class SpaceCoverImage extends StatelessWidget {
     this.space, {
     super.key,
     this.photoUrl,
+    this.networkCacheWidth,
     this.gradient = false,
     this.showIllustrationLabel = true,
   });
 
   final Space space;
   final String? photoUrl;
+  final int? networkCacheWidth;
   final bool gradient;
   final bool showIllustrationLabel;
 
@@ -105,7 +107,7 @@ class SpaceCoverImage extends StatelessWidget {
           fit: BoxFit.cover,
           width: double.infinity,
           height: double.infinity,
-          cacheWidth: cacheWidth,
+          cacheWidth: networkCacheWidth ?? cacheWidth,
           frameBuilder: (context, image, frame, synchronous) =>
               _withOverlay(_frame(context, image, frame, synchronous)),
           errorBuilder: (_, _, _) => _fallback(cacheWidth),
