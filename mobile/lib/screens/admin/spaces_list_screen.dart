@@ -157,15 +157,16 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
           return const Scaffold();
         }
         final filtering = _query.isNotEmpty || _status.isNotEmpty;
+        final canCreate = auth.user!.isAdmin;
         return Scaffold(
           appBar: AppBar(
-            title: Text(auth.user!.isAdmin ? 'Gerenciar locais' : 'Meus locais'),
+            title: Text(canCreate ? 'Gerenciar locais' : 'Meus locais'),
           ),
-          floatingActionButton: FloatingActionButton.extended(
+          floatingActionButton: canCreate ? FloatingActionButton.extended(
             onPressed: () => _openForm(),
             icon: const Icon(Icons.add),
             label: const Text('Novo local'),
-          ),
+          ) : null,
           body: Column(
             children: [
               Padding(
@@ -208,7 +209,7 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
                     ),
                   ),
                 ),
-              Expanded(child: _buildBody(filtering)),
+              Expanded(child: _buildBody(filtering, canCreate: canCreate)),
             ],
           ),
         );
@@ -216,7 +217,7 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
     );
   }
 
-  Widget _buildBody(bool filtering) {
+  Widget _buildBody(bool filtering, {required bool canCreate}) {
     if (_error.isNotEmpty && _items.isEmpty) {
       return ListView(padding: const EdgeInsets.all(16), children: [
         InfoBanner(_error),
@@ -234,7 +235,9 @@ class _SpacesListScreenState extends State<SpacesListScreen> {
                 title: filtering ? 'Nenhum local encontrado' : 'Nenhum local cadastrado ainda',
                 message: filtering
                     ? 'Tente outro termo de busca ou mude o filtro de status.'
-                    : 'Cadastre o primeiro espaço para começar.',
+                    : canCreate
+                        ? 'Cadastre o primeiro espaço para começar.'
+                        : 'Sua conta ainda não é responsável por nenhum espaço.',
               ),
             ])
           : ListView.separated(
