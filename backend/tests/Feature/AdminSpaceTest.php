@@ -510,6 +510,43 @@ class AdminSpaceTest extends TestCase
         $this->assertSame(0, SpacePhoto::findOrFail($ids[0])->position);
     }
 
+    public function test_photo_upload_rejects_images_over_the_dimension_limit(): void
+    {
+        Storage::fake('public');
+
+        $owner = User::factory()->create();
+        $space = Space::factory()->create(['user_id' => $owner->id]);
+        $token = $owner->createApiToken('owner-test');
+        $url = "/api/admin/spaces/{$space->id}/photos";
+
+        $this->withToken($token)->post($url, [
+            'photos' => [
+                $this->pngPhoto(4097, 2),
+                $this->pngPhoto(2, 4097),
+            ],
+        ])->assertUnprocessable()->assertJsonValidationErrors(['photos.0', 'photos.1']);
+
+        $this->assertSame([], Storage::disk('public')->allFiles());
+        $this->assertDatabaseCount('space_photos', 0);
+
+        $this->withToken($token)->post($url, [
+            'photos' => [$this->pngPhoto(4096, 2)],
+        ])->assertCreated();
+    }
+
+    private function pngPhoto(int $width, int $height): UploadedFile
+    {
+        $chunk = static fn (string $type, string $data): string => pack('N', strlen($data))
+            .$type.$data.pack('N', crc32($type.$data));
+        $header = pack('NNC5', $width, $height, 8, 0, 0, 0, 0);
+        $pixels = gzcompress(str_repeat("\0", ($width + 1) * $height));
+        $this->assertIsString($pixels);
+
+        return UploadedFile::fake()->createWithContent('photo.png',
+            "\x89PNG\r\n\x1a\n".$chunk('IHDR', $header).$chunk('IDAT', $pixels).$chunk('IEND', ''),
+        );
+    }
+
     private function validSchedule(string $from = '08:00', string $to = '18:00'): array
     {
         return array_map(fn ($day) => [
