@@ -240,16 +240,22 @@ class _HomeScreenState extends State<HomeScreen> {
     final filtersOn = _filters.hasPriceFilter || _filters.q.isNotEmpty;
 
     if (_error.isNotEmpty && _items.isEmpty) {
-      return ListView(children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(children: [
-            InfoBanner(_error),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: _load, child: const Text('Tentar de novo')),
-          ]),
+      return RefreshIndicator(
+        onRefresh: _load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(children: [
+                InfoBanner(_error),
+                const SizedBox(height: 12),
+                OutlinedButton(onPressed: _load, child: const Text('Tentar de novo')),
+              ]),
+            ),
+          ],
         ),
-      ]);
+      );
     }
 
     if (_loading && _items.isEmpty) {
@@ -259,21 +265,27 @@ class _HomeScreenState extends State<HomeScreen> {
     return RefreshIndicator(
       onRefresh: _load,
       child: _items.isEmpty
-          ? ListView(children: [
-              EmptyState(
-                title: filtersOn ? 'Nenhum local encontrado' : 'Ainda não há locais disponíveis',
-                message: filtersOn
-                    ? 'Tente outro termo ou ajuste a faixa de preço.'
-                    : 'Volte em breve.',
-                action: _filters.hasPriceFilter
-                    ? OutlinedButton(
-                        onPressed: () => _setFilters(
-                            SpaceFilters(q: _filters.q, sort: _filters.sort)),
-                        child: const Text('Limpar filtros'),
-                      )
-                    : null,
-              ),
-            ])
+          ? ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                EmptyState(
+                  title: filtersOn ? 'Nenhum local encontrado' : 'Ainda não há locais disponíveis',
+                  message: filtersOn
+                      ? 'Tente outro termo ou ajuste a faixa de preço.'
+                      : 'Volte em breve.',
+                  action: _filters.hasPriceFilter
+                      ? OutlinedButton(
+                          onPressed: () => _setFilters(
+                              SpaceFilters(q: _filters.q, sort: _filters.sort)),
+                          child: const Text('Limpar filtros'),
+                        )
+                      : OutlinedButton(
+                          onPressed: _load,
+                          child: const Text('Atualizar vitrine'),
+                        ),
+                ),
+              ],
+            )
           : ListView.separated(
               controller: _scroll,
               physics: const AlwaysScrollableScrollPhysics(),
