@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
@@ -89,6 +89,9 @@ export default function SpaceDetail({ id }: { id: number }) {
     const [reloadKey, setReloadKey] = useState(0)
     const [active, setActive] = useState(0)
     const [lightboxOpen, setLightboxOpen] = useState(false)
+    const galleryRef = useRef<HTMLDivElement>(null)
+    const galleryTriggerRef = useRef<HTMLButtonElement>(null)
+    const galleryCloseRef = useRef<HTMLButtonElement>(null)
     const [now, setNow] = useState(() => new Date())
     const addToast = useToastStore((s) => s.addToast)
     const localFavorites = useLocalFavorites()
@@ -162,16 +165,37 @@ export default function SpaceDetail({ id }: { id: number }) {
         setActive((idx) => (idx + 1) % photoCount)
     }, [photoCount])
 
-    // Navegação por teclado dentro do lightbox
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (!lightboxOpen) return
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setLightboxOpen(false)
-            else if (e.key === 'ArrowLeft') prevPhoto()
-            else if (e.key === 'ArrowRight') nextPhoto()
+        const trigger = galleryTriggerRef.current
+        galleryCloseRef.current?.focus()
+        return () => {
+            if (trigger?.isConnected) trigger.focus()
         }
-        document.addEventListener('keydown', onKeyDown)
-        return () => document.removeEventListener('keydown', onKeyDown)
+    }, [lightboxOpen])
+
+    useEffect(() => {
+        const gallery = galleryRef.current
+        if (!lightboxOpen || !gallery) return
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setLightboxOpen(false)
+            else if (event.key === 'ArrowLeft') prevPhoto()
+            else if (event.key === 'ArrowRight') nextPhoto()
+            else if (event.key === 'Tab') {
+                const buttons = gallery.querySelectorAll('button')
+                const first = buttons[0]
+                const last = buttons[buttons.length - 1]
+                const focused = document.activeElement
+                if (gallery.contains(focused) && focused !== (event.shiftKey ? first : last)) return
+                const target = event.shiftKey ? last : first
+                target.focus()
+            } else return
+            event.preventDefault()
+        }
+
+        document.addEventListener('keydown', handleKeyDown)
+        return () => document.removeEventListener('keydown', handleKeyDown)
     }, [lightboxOpen, prevPhoto, nextPhoto])
 
     async function handleShare() {
@@ -316,6 +340,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                             <div className="group relative grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-500">
                                 {current ? (
                                     <button
+                                        ref={galleryTriggerRef}
                                         type="button"
                                         onClick={() => setLightboxOpen(true)}
                                         aria-label="Ampliar foto em tela cheia"
@@ -567,6 +592,7 @@ export default function SpaceDetail({ id }: { id: number }) {
             {/* Lightbox de fotos em tela cheia */}
             {lightboxOpen && current && space && (
                 <div
+                    ref={galleryRef}
                     role="dialog"
                     aria-modal="true"
                     aria-label={`Galeria de fotos de ${space.name}`}
@@ -576,6 +602,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                     }}
                 >
                     <button
+                        ref={galleryCloseRef}
                         type="button"
                         onClick={() => setLightboxOpen(false)}
                         aria-label="Fechar galeria"

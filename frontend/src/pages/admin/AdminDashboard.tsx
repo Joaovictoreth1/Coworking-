@@ -89,6 +89,7 @@ export default function AdminDashboard() {
 
     const bookings = bookingsData?.data ?? []
     const pagination = bookingsData?.meta
+    const pageUnavailable = !!pagination && pagination.current_page > pagination.last_page
 
     const totalB = metrics?.total_bookings ?? 0
     const confirmedPct = totalB > 0 ? Math.round(((metrics?.confirmed_bookings ?? 0) / totalB) * 100) : 0
@@ -407,7 +408,18 @@ export default function AdminDashboard() {
                                 ) : bookings.length === 0 ? (
                                     <tr>
                                         <td colSpan={7} className="py-12 text-center text-slate-500">
-                                            Nenhuma reserva encontrada para os filtros aplicados.
+                                            {pageUnavailable ? (
+                                                <>
+                                                    <p>Esta página não está mais disponível.</p>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setPage(pagination.last_page)}
+                                                        className={`${secondaryButton} mt-3`}
+                                                    >
+                                                        Voltar à última página
+                                                    </button>
+                                                </>
+                                            ) : 'Nenhuma reserva encontrada para os filtros aplicados.'}
                                         </td>
                                     </tr>
                                 ) : (
@@ -484,7 +496,7 @@ export default function AdminDashboard() {
                         </table>
                     </div>
 
-                    {pagination && pagination.last_page > 1 && (
+                    {pagination && pagination.last_page > 1 && !pageUnavailable && (
                         <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
                             <span>
                                 Página {pagination.current_page} de {pagination.last_page} ({pagination.total}{' '}

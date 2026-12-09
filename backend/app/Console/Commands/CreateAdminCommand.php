@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Rules\BcryptPassword;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -23,7 +24,7 @@ class CreateAdminCommand extends Command
 
         $validator = Validator::make(
             ['email' => $email, 'password' => $password],
-            ['email' => ['required', 'email'], 'password' => ['nullable', 'string', 'min:12']],
+            ['email' => ['required', 'email'], 'password' => ['nullable', 'string', 'min:12', new BcryptPassword]],
         );
 
         if ($validator->fails()) {

@@ -62,6 +62,7 @@ class Space {
   final double? dailyPrice;
   final double? monthlyPrice;
   final bool isFree;
+  final bool bookingEnabled;
   final double? ratingAvg;
   final int reviewsCount;
   final bool isFavorite;
@@ -71,7 +72,6 @@ class Space {
   final List<DaySchedule> availability;
   final List<String> amenities;
   final bool isActive;
-  final bool bookingEnabled;
   final String timezone;
   final List<SpacePhoto> photos;
   final String? coverUrl;
@@ -92,6 +92,7 @@ class Space {
     this.dailyPrice,
     this.monthlyPrice,
     required this.isFree,
+    this.bookingEnabled = true,
     this.ratingAvg,
     required this.reviewsCount,
     required this.isFavorite,
@@ -101,7 +102,6 @@ class Space {
     required this.availability,
     required this.amenities,
     required this.isActive,
-    this.bookingEnabled = false,
     this.timezone = 'America/Sao_Paulo',
     required this.photos,
     this.coverUrl,
@@ -129,6 +129,7 @@ class Space {
       dailyPrice: _toDouble(j['daily_price']),
       monthlyPrice: _toDouble(j['monthly_price']),
       isFree: j['is_free'] == true,
+      bookingEnabled: j['booking_enabled'] != false,
       ratingAvg: _toDouble(j['rating_avg']),
       reviewsCount: (j['reviews_count'] as num?)?.toInt() ?? 0,
       isFavorite: j['is_favorite'] == true,
@@ -138,7 +139,6 @@ class Space {
       availability: schedule(j['availability']),
       amenities: (j['amenities'] as List?)?.map((e) => e.toString()).toList() ?? [],
       isActive: j['is_active'] != false,
-      bookingEnabled: j['booking_enabled'] == true,
       timezone: (j['timezone'] as String?) ?? 'America/Sao_Paulo',
       photos: (j['photos'] as List?)
               ?.map((e) => SpacePhoto.fromJson(e as Map<String, dynamic>))
@@ -165,6 +165,7 @@ class Space {
         dailyPrice: dailyPrice,
         monthlyPrice: monthlyPrice,
         isFree: isFree,
+        bookingEnabled: bookingEnabled,
         ratingAvg: clearRating ? null : (ratingAvg ?? this.ratingAvg),
         reviewsCount: reviewsCount ?? this.reviewsCount,
         isFavorite: isFavorite ?? this.isFavorite,
@@ -174,7 +175,6 @@ class Space {
         availability: availability,
         amenities: amenities,
         isActive: isActive,
-        bookingEnabled: bookingEnabled,
         timezone: timezone,
         photos: photos,
         coverUrl: coverUrl,
@@ -312,11 +312,12 @@ List<DaySchedule> defaultSchedule() => [
     ];
 
 /// Garante os 7 dias na ordem de exibição, mesmo que a API devolva algo incompleto.
-List<DaySchedule> normalizeSchedule(List<DaySchedule> schedule) {
+List<DaySchedule> normalizeSchedule(List<DaySchedule> schedule, {bool enableDefaults = true}) {
   final fallback = defaultSchedule();
   return [
     for (var i = 0; i < weekdays.length; i++)
-      schedule.where((d) => d.day == weekdays[i].day).firstOrNull ?? fallback[i],
+      schedule.where((d) => d.day == weekdays[i].day).firstOrNull ??
+          (enableDefaults ? fallback[i] : fallback[i].copyWith(enabled: false)),
   ];
 }
 
@@ -396,10 +397,15 @@ String joinList(List<String> items) {
 
 /// "1.234,50" | "35,5" | "35.5" -> número (ou null se vazio/inválido)
 double? parseMoney(String text) {
-  var t = text.replaceAll(RegExp(r'[^\d.,]'), '');
-  if (t.isEmpty) return null;
-  if (t.contains(',')) t = t.replaceAll('.', '').replaceAll(',', '.');
-  return double.tryParse(t);
+  final amount = text.trim().replaceFirst(RegExp(r'^R\$\s*'), '');
+  final brazilianDecimal = RegExp(r'^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$');
+  final plainNumber = RegExp(r'^\d+(?:\.\d+)?$');
+  final normalized = brazilianDecimal.hasMatch(amount)
+      ? amount.replaceAll('.', '').replaceFirst(',', '.')
+      : plainNumber.hasMatch(amount) ? amount : null;
+  if (normalized == null) return null;
+  final price = double.tryParse(normalized);
+  return price != null && price.isFinite ? price : null;
 }
 
 String moneyToInput(double? value) =>

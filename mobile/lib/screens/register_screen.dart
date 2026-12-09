@@ -32,7 +32,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_submitting || !_formKey.currentState!.validate()) return;
     setState(() {
       _submitting = true;
       _message = null;
@@ -112,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
-                      validator: (v) => (v == null || v.length < 8)
+                      validator: (v) => (v == null || v.runes.length < 8)
                           ? 'A senha deve ter no mínimo 8 caracteres.'
                           : null,
                     ),

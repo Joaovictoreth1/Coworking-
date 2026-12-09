@@ -347,6 +347,7 @@ export async function compressImage(file: File, maxSide = 1600, quality = 0.85):
 
 export interface SpaceFilters {
     page?: number
+    perPage?: number
     q?: string
     priceType?: PriceType | ''
     minPrice?: string // texto digitado ("35,50")
@@ -357,6 +358,7 @@ export interface SpaceFilters {
 function filtersToQuery(f: SpaceFilters): string {
     const qs = new URLSearchParams()
     if (f.page && f.page > 1) qs.set('page', String(f.page))
+    if (f.perPage) qs.set('per_page', String(f.perPage))
     if (f.q) qs.set('q', f.q)
     if (f.priceType) qs.set('price_type', f.priceType)
     if (f.priceType !== 'free') {

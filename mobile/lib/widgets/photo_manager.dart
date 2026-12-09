@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -27,6 +28,7 @@ class PhotoManager extends StatefulWidget {
   final ValueChanged<List<PhotoItem>> onChange;
   final ValueChanged<PhotoItem> onRemove;
   final String? error;
+  final ImagePicker? imagePicker;
 
   const PhotoManager({
     super.key,
@@ -34,6 +36,7 @@ class PhotoManager extends StatefulWidget {
     required this.onChange,
     required this.onRemove,
     this.error,
+    this.imagePicker,
   });
 
   @override
@@ -41,7 +44,7 @@ class PhotoManager extends StatefulWidget {
 }
 
 class _PhotoManagerState extends State<PhotoManager> {
-  final _picker = ImagePicker();
+  late final _picker = widget.imagePicker ?? ImagePicker();
   String _notice = '';
 
   Future<void> _pick() async {
@@ -52,11 +55,19 @@ class _PhotoManagerState extends State<PhotoManager> {
     }
 
     // O próprio seletor já reduz a foto (lado maior ≤ 1600px) para o upload ficar leve.
-    final picked = await _picker.pickMultiImage(
-      maxWidth: 1600,
-      maxHeight: 1600,
-      imageQuality: 85,
-    );
+    final List<XFile> picked;
+    try {
+      picked = await _picker.pickMultiImage(
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 85,
+      );
+    } on PlatformException {
+      if (mounted) {
+        setState(() => _notice = 'Não foi possível selecionar fotos na galeria. Tente novamente.');
+      }
+      return;
+    }
     if (picked.isEmpty || !mounted) return;
 
     final problems = <String>[];

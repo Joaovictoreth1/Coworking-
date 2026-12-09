@@ -75,6 +75,19 @@ class ReviewTest extends TestCase
         $this->assertSame(1, SpaceReview::where('space_id', $space->id)->where('user_id', $user->id)->count());
     }
 
+    public function test_public_catalog_requests_do_not_use_the_review_rate_limit(): void
+    {
+        $space = Space::factory()->create();
+        $user = User::factory()->create();
+        $this->withToken($user->createApiToken('review-test'));
+
+        for ($i = 0; $i < 30; $i++) {
+            $this->getJson('/api/spaces')->assertOk();
+        }
+
+        $this->postJson("/api/spaces/{$space->id}/reviews", ['rating' => 4])->assertCreated();
+    }
+
     public function test_space_owner_cannot_review_own_space(): void
     {
         $owner = User::factory()->create();

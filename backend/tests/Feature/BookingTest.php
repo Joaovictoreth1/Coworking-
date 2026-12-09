@@ -22,6 +22,7 @@ class BookingTest extends TestCase
         $payload = ['start_time' => $start->toIso8601String(), 'end_time' => $end->toIso8601String()];
         $space = Space::factory()->create([
             'opening_hours' => null,
+            'availability' => null,
             'hourly_price' => null,
             'daily_price' => 80,
         ]);
@@ -77,6 +78,7 @@ class BookingTest extends TestCase
             'is_active' => true,
             'hourly_price' => 50.00,
             'opening_hours' => null, // Sem restrição de horário
+            'availability' => null,
         ]);
 
         $startTime = Carbon::now()->addDays(2)->setHour(10)->setMinute(0)->setSecond(0);
@@ -134,6 +136,7 @@ class BookingTest extends TestCase
             'is_active' => true,
             'hourly_price' => 40.00,
             'opening_hours' => null,
+            'availability' => null,
         ]);
 
         $existingStart = Carbon::now()->addDays(3)->setHour(14)->setMinute(0)->setSecond(0);
@@ -175,7 +178,7 @@ class BookingTest extends TestCase
         $user2 = User::factory()->create();
         $token2 = $user2->createApiToken('test2');
 
-        $space = Space::factory()->create(['is_active' => true, 'opening_hours' => null]);
+        $space = Space::factory()->create(['is_active' => true, 'opening_hours' => null, 'availability' => null]);
 
         $start = Carbon::now()->addDays(4)->setHour(10)->setMinute(0)->setSecond(0);
         $end = (clone $start)->addHours(2);
@@ -214,6 +217,7 @@ class BookingTest extends TestCase
                 'from' => '08:00',
                 'to' => '18:00',
             ], range(0, 6)),
+            'availability' => null,
         ]);
 
         // Próximo domingo
@@ -227,6 +231,66 @@ class BookingTest extends TestCase
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['start_time']);
+    }
+
+    public function test_booking_preview_and_creation_respect_the_rental_schedule(): void
+    {
+        $user = User::factory()->create();
+        $monday = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY);
+        $space = Space::factory()->create([
+            'availability' => array_map(fn ($day) => [
+                'day' => $day,
+                'enabled' => $day === Carbon::MONDAY,
+                'from' => '10:00',
+                'to' => '12:00',
+            ], range(0, 6)),
+        ]);
+        $url = "/api/spaces/{$space->id}/bookings";
+        $this->withToken($user->createApiToken('test'));
+
+        foreach ([$monday->copy()->setTime(9, 0), $monday->copy()->addDay()->setTime(10, 0)] as $start) {
+            $payload = [
+                'start_time' => $start->toIso8601String(),
+                'end_time' => $start->copy()->addHour()->toIso8601String(),
+            ];
+            $this->postJson("{$url}/preview", $payload)->assertUnprocessable()
+                ->assertJsonPath('available', false)->assertJsonValidationErrors('start_time');
+            $this->postJson($url, $payload)->assertUnprocessable()->assertJsonValidationErrors('start_time');
+        }
+        $this->assertDatabaseCount('bookings', 0);
+
+        $payload = [
+            'start_time' => $monday->copy()->setTime(10, 0)->toIso8601String(),
+            'end_time' => $monday->copy()->setTime(12, 0)->toIso8601String(),
+        ];
+        $this->postJson("{$url}/preview", $payload)->assertOk()->assertJsonPath('available', true);
+        $this->postJson($url, $payload)->assertCreated();
+    }
+
+    public function test_rental_availability_cannot_extend_opening_hours(): void
+    {
+        $user = User::factory()->create();
+        $monday = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY);
+        $space = Space::factory()->create([
+            'availability' => [
+                ['day' => Carbon::MONDAY, 'enabled' => true, 'from' => '10:00', 'to' => '20:00'],
+            ],
+        ]);
+        $url = "/api/spaces/{$space->id}/bookings";
+        $this->withToken($user->createApiToken('test'));
+
+        $payload = [
+            'start_time' => $monday->copy()->setTime(17, 0)->toIso8601String(),
+            'end_time' => $monday->copy()->setTime(19, 0)->toIso8601String(),
+        ];
+        $this->postJson("{$url}/preview", $payload)->assertUnprocessable()
+            ->assertJsonPath('errors.start_time.0', 'O horário de funcionamento neste dia é das 08:00 às 18:00.');
+        $this->postJson($url, $payload)->assertUnprocessable()->assertJsonValidationErrors('start_time');
+        $this->assertDatabaseCount('bookings', 0);
+
+        $payload['end_time'] = $monday->copy()->setTime(18, 0)->toIso8601String();
+        $this->postJson("{$url}/preview", $payload)->assertOk();
+        $this->postJson($url, $payload)->assertCreated();
     }
 
     public function test_user_can_list_their_own_bookings(): void
@@ -484,6 +548,7 @@ class BookingTest extends TestCase
             'is_active' => true,
             'hourly_price' => 60.00,
             'opening_hours' => null,
+            'availability' => null,
         ]);
 
         $start = Carbon::now()->addDays(5)->setHour(9)->setMinute(0)->setSecond(0);
@@ -536,7 +601,7 @@ class BookingTest extends TestCase
     public function test_offsetless_booking_uses_the_space_schedule_timezone(): void
     {
         $user = User::factory()->create();
-        $space = Space::factory()->create(['opening_hours' => null]);
+        $space = Space::factory()->create(['opening_hours' => null, 'availability' => null]);
         $start = Carbon::now('America/Sao_Paulo')->addDays(5)->setTime(9, 0);
 
         $this->withToken($user->createApiToken('test'))
@@ -548,11 +613,30 @@ class BookingTest extends TestCase
             ->assertJsonPath('data.start_time', $start->copy()->utc()->toIso8601String());
     }
 
+    public function test_offsetless_booking_with_fractional_seconds_uses_the_same_timezone_for_preview_and_creation(): void
+    {
+        config(['coworking.timezone' => 'America/Sao_Paulo']);
+        $user = User::factory()->create();
+        $space = Space::factory()->create(['hourly_price' => 100]);
+        $start = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY)->setTime(9, 0);
+        $payload = [
+            'start_time' => $start->format('Y-m-d\TH:i:s.v'),
+            'end_time' => $start->copy()->addHour()->format('Y-m-d\TH:i:s.v'),
+        ];
+        $url = "/api/spaces/{$space->id}/bookings";
+
+        $this->postJson("{$url}/preview", $payload)->assertOk()
+            ->assertJsonPath('available', true)
+            ->assertJsonPath('total_price', 100);
+        $this->withToken($user->createApiToken('test'))->postJson($url, $payload)->assertCreated()
+            ->assertJsonPath('data.start_time', $start->copy()->utc()->toIso8601String());
+    }
+
     public function test_space_and_booking_responses_expose_the_configured_schedule_timezone(): void
     {
         config(['coworking.timezone' => 'Europe/Paris']);
         $user = User::factory()->create();
-        $space = Space::factory()->create(['opening_hours' => null]);
+        $space = Space::factory()->create(['opening_hours' => null, 'availability' => null]);
         $start = Carbon::now('Europe/Paris')->addDays(5)->setTime(9, 0);
         $end = $start->copy()->addHours(4);
         $payload = [
@@ -578,6 +662,7 @@ class BookingTest extends TestCase
         $user = User::factory()->create();
         $space = Space::factory()->create([
             'opening_hours' => [['day' => 1, 'enabled' => true, 'from' => '00:00', 'to' => '23:59']],
+            'availability' => null,
         ]);
         $start = Carbon::now('America/Sao_Paulo')->next(Carbon::MONDAY)->setTime(20, 0);
         $payload = [
@@ -633,13 +718,13 @@ class BookingTest extends TestCase
         $date = now()->addWeek()->startOfDay();
         $match = Booking::factory()->create([
             'space_id' => Space::factory()->create(['name' => 'Sala 100%_ final'])->id,
-            'start_time' => $date->copy()->addHour(),
-            'end_time' => $date->copy()->addHours(2),
+            'start_time' => $date->copy()->addHours(12),
+            'end_time' => $date->copy()->addHours(13),
         ]);
         Booking::factory()->create([
             'space_id' => Space::factory()->create(['name' => 'Sala 100AB final'])->id,
-            'start_time' => $date->copy()->addHour(),
-            'end_time' => $date->copy()->addHours(2),
+            'start_time' => $date->copy()->addHours(12),
+            'end_time' => $date->copy()->addHours(13),
         ]);
         $this->withToken($admin->createApiToken('test'));
 

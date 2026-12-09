@@ -7,6 +7,7 @@ use App\Models\Space;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class FavoriteController extends Controller
 {
@@ -31,8 +32,13 @@ class FavoriteController extends Controller
     {
         abort_unless($space->is_active, 404);
 
-        // Favoritar duas vezes não duplica (índice único + syncWithoutDetaching)
-        $this->authenticatedUser($request)->favoriteSpaces()->syncWithoutDetaching([$space->id]);
+        $timestamp = now();
+        DB::table('favorites')->upsert([
+            'user_id' => $this->authenticatedUser($request)->id,
+            'space_id' => $space->id,
+            'created_at' => $timestamp,
+            'updated_at' => $timestamp,
+        ], ['user_id', 'space_id'], ['space_id']);
 
         return response()->json(['favorited' => true]);
     }
