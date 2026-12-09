@@ -26,6 +26,19 @@ test('varies high-resolution illustrations across coworkings and meeting rooms',
     expect(getSpaceCover(meeting).src).not.toBe(getSpaceCover({ ...meeting, id: 2 }).src)
 })
 
+test.each([
+    ['Hot Desk', 'shared-desks'],
+    ['Escritório privativo', 'glass-office'],
+    ['Auditório', 'auditorium'],
+    ['Sala de workshop', 'team-table'],
+    ['Estúdio de podcast', 'recording-studio'],
+])('selects a responsive illustration for %s', (name, file) => {
+    const cover = getSpaceCover({ ...space, name })
+    expect(cover.src).toContain(`${file}.webp`)
+    expect(cover.srcSet).toContain(`${file}-600.webp 600w`)
+    expect(cover.srcSet).toContain(`${cover.src} ${cover.width}w`)
+})
+
 test('keeps actual photos ahead of illustrations, including a cover-only response', () => {
     const real = { ...space, cover_url: '/photos/7' }
     expect(getSpaceGallery(real)).toEqual([expect.objectContaining({ src: '/photos/7', illustrative: false })])

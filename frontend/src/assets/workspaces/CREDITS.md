@@ -12,6 +12,10 @@ As imagens desta primeira tabela seguem a [Licença Unsplash](https://unsplash.c
 | `studio-desks.webp` | Alesia Kazantceva | [Unsplash](https://unsplash.com/photos/VWcPlbHglYc) |
 | `glass-office.webp` | Nastuh Abootalebi | [Unsplash](https://unsplash.com/photos/yWwob8kwOCk) |
 | `team-table.webp` | Benjamin Child | [Unsplash](https://unsplash.com/photos/GWe0dlVD9e0) |
+| `auditorium.webp` | National Asian Culture Center | [Unsplash](https://unsplash.com/photos/COWf-5ZtZ6w) |
+| `recording-studio.webp` | Soundsitive Studio | [Unsplash](https://unsplash.com/photos/hfBjWs80WoA) |
+
+Os arquivos com sufixo `-600.webp` são versões menores das mesmas imagens, com os mesmos créditos.
 
 ## Imagens do catálogo
 
