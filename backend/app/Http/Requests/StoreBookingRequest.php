@@ -13,13 +13,16 @@ class StoreBookingRequest extends FormRequest
     {
         foreach (['start_time', 'end_time'] as $field) {
             $value = $this->input($field);
-            if (! is_string($value) || ! preg_match('/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?$/D', $value)) {
+            if (! is_string($value)) {
                 continue;
             }
 
             $parsed = date_parse($value);
-            if ($parsed['error_count'] === 0 && $parsed['warning_count'] === 0) {
-                $this->merge([$field => CarbonImmutable::parse($value, config('coworking.timezone'))->toIso8601String()]);
+            if (! $parsed['is_localtime']
+                && $parsed['error_count'] === 0
+                && $parsed['warning_count'] === 0
+                && checkdate((int) $parsed['month'], (int) $parsed['day'], (int) $parsed['year'])) {
+                $this->merge([$field => CarbonImmutable::parse($value, config('coworking.timezone'))->format('Y-m-d\TH:i:s.uP')]);
             }
         }
     }
