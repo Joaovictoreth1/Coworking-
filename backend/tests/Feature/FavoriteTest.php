@@ -90,4 +90,29 @@ class FavoriteTest extends TestCase
 
         $response->assertStatus(401);
     }
+
+    public function test_favorite_pages_keep_newest_insertions_first_when_timestamps_tie(): void
+    {
+        $user = User::factory()->create();
+        $token = $user->createApiToken('test');
+        $spaces = Space::factory()->count(16)->create(['is_active' => true]);
+        $timestamp = now()->startOfSecond();
+
+        foreach ($spaces->reverse() as $space) {
+            $user->favoriteSpaces()->attach($space->id, [
+                'created_at' => $timestamp,
+                'updated_at' => $timestamp,
+            ]);
+        }
+
+        $firstPage = $this->withToken($token)->getJson('/api/favorites');
+        $secondPage = $this->withToken($token)->getJson('/api/favorites?page=2');
+
+        $firstPage->assertOk()->assertJsonPath('meta.total', 16);
+        $secondPage->assertOk()->assertJsonPath('meta.current_page', 2);
+        $this->assertSame($spaces->pluck('id')->all(), [
+            ...array_column($firstPage->json('data'), 'id'),
+            ...array_column($secondPage->json('data'), 'id'),
+        ]);
+    }
 }

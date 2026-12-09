@@ -22,6 +22,7 @@ class FavoriteController extends Controller
             ->withStats($user)
             ->where('spaces.is_active', true)
             ->orderByDesc('favorites.created_at')
+            ->orderByDesc('favorites.id')
             ->paginate(15)
             ->withQueryString();
 
