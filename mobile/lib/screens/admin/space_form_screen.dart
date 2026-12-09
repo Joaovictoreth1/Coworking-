@@ -337,6 +337,8 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
   /* ------------------------------ Salvar ------------------------------ */
 
   Future<void> _submit() async {
+    if (_submitting) return;
+
     FocusScope.of(context).unfocus();
     setState(() {
       _message = '';
