@@ -48,6 +48,19 @@ class ProductionSafetyTest extends TestCase
         $this->assertTrue(User::where('email', 'dono@empresa.com')->firstOrFail()->isAdmin());
     }
 
+    public function test_create_admin_rejects_password_that_bcrypt_would_truncate(): void
+    {
+        config(['hashing.driver' => 'bcrypt', 'hashing.bcrypt.limit' => null]);
+        $user = User::factory()->create(['email' => 'ana@empresa.com']);
+
+        $this->artisan('coworking:create-admin', [
+            'email' => $user->email,
+            '--password' => str_repeat('é', 37),
+        ])->expectsOutputToContain('A senha deve ter no máximo 72 bytes.')->assertFailed();
+
+        $this->assertFalse($user->fresh()->isAdmin());
+    }
+
     public function test_create_admin_promotes_existing_user_and_rejects_weak_password(): void
     {
         $user = User::factory()->create(['email' => 'ana@empresa.com']);

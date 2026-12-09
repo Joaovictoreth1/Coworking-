@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\Space;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
@@ -66,6 +67,44 @@ class AuthTest extends TestCase
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['password']);
+    }
+
+    /** @return array<string, array{string, int|null, string}> */
+    public static function invalidBcryptPasswords(): array
+    {
+        return [
+            'exceeds bcrypt byte limit' => [str_repeat('é', 37), null, 'A senha deve ter no máximo 72 bytes.'],
+            'exceeds configured limit' => [str_repeat('é', 36), 64, 'A senha deve ter no máximo 64 bytes.'],
+            'contains null byte' => ["senha\0invalida", null, 'A senha não pode conter um caractere nulo.'],
+        ];
+    }
+
+    #[DataProvider('invalidBcryptPasswords')]
+    public function test_registration_rejects_passwords_bcrypt_cannot_store(string $password, ?int $configuredLimit, string $message): void
+    {
+        config(['hashing.driver' => 'bcrypt', 'hashing.bcrypt.limit' => $configuredLimit]);
+
+        $this->postJson('/api/auth/register', [
+            'name' => 'Teste',
+            'email' => 'teste@teste.com',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ])->assertUnprocessable()->assertJsonPath('errors.password.0', $message);
+
+        $this->assertDatabaseMissing('users', ['email' => 'teste@teste.com']);
+    }
+
+    public function test_registration_accepts_bcrypt_password_at_byte_limit(): void
+    {
+        config(['hashing.driver' => 'bcrypt', 'hashing.bcrypt.limit' => null]);
+        $password = str_repeat('é', 36);
+
+        $this->postJson('/api/auth/register', [
+            'name' => 'Teste',
+            'email' => 'teste@teste.com',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ])->assertCreated();
     }
 
     public function test_user_can_login_with_correct_credentials(): void
