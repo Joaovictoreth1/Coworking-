@@ -93,7 +93,7 @@ class SpaceCard extends StatelessWidget {
                   if (space.isFree)
                     Text('Entrada gratuita',
                         style: TextStyle(
-                            fontWeight: FontWeight.w600, color: Colors.green.shade800))
+                            fontWeight: FontWeight.w600, color: theme.colorScheme.tertiary))
                   else
                     Wrap(
                       spacing: 12,
