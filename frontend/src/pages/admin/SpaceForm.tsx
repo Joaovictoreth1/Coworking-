@@ -143,8 +143,11 @@ function validate(f: FormState): Errors {
     const add = (key: string, message: string) => (errors[key] = [message])
 
     if (!f.name.trim()) add('name', 'Informe o nome do local.')
-    if (f.capacity.trim() && !/^[1-9]\d*$/.test(f.capacity.trim()))
+    const capacity = f.capacity.trim()
+    if (capacity && !/^[1-9]\d*$/.test(capacity))
         add('capacity', 'Informe um número inteiro maior que zero.')
+    else if (Number(capacity) > 100_000)
+        add('capacity', 'Informe uma capacidade de até 100.000 pessoas.')
     if (f.zip_code.trim() && !/^\d{5}-?\d{3}$/.test(f.zip_code.trim()))
         add('zip_code', 'CEP inválido. Use o formato 00000-000.')
     if (f.booking_enabled && !f.street.trim()) add('street', 'Informe a rua.')
