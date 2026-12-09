@@ -70,6 +70,7 @@ export default function Reviews({
     const { user } = useAuth()
     const queryClient = useQueryClient()
     const onSummary = useRef(onSummaryChange)
+    const listVersion = useRef(0)
     useEffect(() => {
         onSummary.current = onSummaryChange
     }, [onSummaryChange])
@@ -93,9 +94,12 @@ export default function Reviews({
 
     // Carrega a primeira página (e de novo quando o usuário entra/sai da conta)
     const load = useCallback(() => {
+        const version = ++listVersion.current
+
         return reviewsApi
             .list(spaceId, 1)
             .then((res) => {
+                if (version !== listVersion.current) return
                 setItems(res.data)
                 setPage(1)
                 setLastPage(res.meta.last_page)
@@ -106,27 +110,47 @@ export default function Reviews({
                 setError('')
                 onSummary.current?.(res.summary)
             })
-            .catch((err) =>
-                setError(err instanceof ApiError ? err.message : 'Não foi possível carregar as avaliações.'),
-            )
-            .finally(() => setLoading(false))
+            .catch((err) => {
+                if (version !== listVersion.current) return
+                setError(err instanceof ApiError ? err.message : 'Não foi possível carregar as avaliações.')
+            })
+            .finally(() => {
+                if (version !== listVersion.current) return
+                setLoading(false)
+                setLoadingMore(false)
+            })
     }, [spaceId])
+
+    const invalidateList = useCallback(() => {
+        listVersion.current++
+    }, [])
 
     useEffect(() => {
         load()
-    }, [load, user?.id])
+        return invalidateList
+    }, [load, invalidateList, user?.id])
+
+    function refresh() {
+        setLoading(true)
+        return load()
+    }
 
     async function loadMore() {
+        const version = listVersion.current
         setLoadingMore(true)
+        setError('')
         try {
             const res = await reviewsApi.list(spaceId, page + 1)
+            if (version !== listVersion.current) return
             setItems((list) => [...list, ...res.data.filter((r) => !list.some((l) => l.id === r.id))])
             setPage(res.meta.current_page)
             setLastPage(res.meta.last_page)
         } catch (err) {
-            setError(err instanceof ApiError ? err.message : 'Não foi possível carregar mais avaliações.')
+            if (version === listVersion.current) {
+                setError(err instanceof ApiError ? err.message : 'Não foi possível carregar mais avaliações.')
+            }
         } finally {
-            setLoadingMore(false)
+            if (version === listVersion.current) setLoadingMore(false)
         }
     }
 
@@ -143,7 +167,7 @@ export default function Reviews({
         try {
             await reviewsApi.save(spaceId, { rating, comment: comment.trim() || null })
             queryClient.invalidateQueries({ queryKey: ['spaces'] })
-            await load()
+            await refresh()
             setSaved(true)
         } catch (err) {
             setFormError(
@@ -164,7 +188,7 @@ export default function Reviews({
             setToDelete(null)
             setSaved(false)
             queryClient.invalidateQueries({ queryKey: ['spaces'] })
-            await load()
+            await refresh()
         } catch (err) {
             setToDelete(null)
             setError(err instanceof ApiError ? err.message : 'Não foi possível remover a avaliação.')
@@ -190,9 +214,8 @@ export default function Reviews({
                         <button
                             type="button"
                             onClick={() => {
-                                setLoading(true)
                                 setError('')
-                                void load()
+                                void refresh()
                             }}
                             className={secondaryButton}
                         >
@@ -327,7 +350,7 @@ export default function Reviews({
                             <button
                                 type="button"
                                 onClick={loadMore}
-                                disabled={loadingMore}
+                                disabled={loading || loadingMore}
                                 className={secondaryButton}
                             >
                                 {loadingMore ? 'Carregando...' : 'Ver mais avaliações'}

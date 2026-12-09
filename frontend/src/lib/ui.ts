@@ -7,7 +7,7 @@ export const inputClass = (hasError = false, extra = '') =>
     } ${extra}`
 
 export const primaryButton =
-    'inline-flex h-11 items-center justify-center gap-2 rounded-md bg-indigo-600 px-5 font-medium text-white transition hover:bg-indigo-500 disabled:opacity-60 cursor-pointer'
+    'press-feedback inline-flex h-11 items-center justify-center gap-2 rounded-md bg-indigo-600 px-5 font-medium text-white transition hover:bg-indigo-500 disabled:opacity-60 cursor-pointer'
 
 export const secondaryButton =
-    'inline-flex h-11 items-center justify-center gap-2 rounded-md border border-slate-200 px-5 font-medium text-slate-800 transition hover:bg-slate-100 disabled:opacity-60 cursor-pointer'
+    'press-feedback inline-flex h-11 items-center justify-center gap-2 rounded-md border border-slate-200 px-5 font-medium text-slate-800 transition hover:bg-slate-100 disabled:opacity-60 cursor-pointer'

@@ -1,5 +1,6 @@
 import { href } from '../lib/route'
 import { APP_NAME, NAV_DROPDOWN, NAV_LINKS, type NavLink } from '../lib/site'
+import { STATIC_MODE } from '../lib/staticMode'
 import Container from './Container'
 import Logo from './Logo'
 
@@ -36,8 +37,9 @@ export default function ComponentFooter() {
                             </span>
                         </a>
                         <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">
-                            Encontre e reserve coworkings, salas de reunião e estações de trabalho em
-                            todo o Brasil — com confirmação imediata e voucher digital.
+                            {STATIC_MODE
+                                ? 'Explore coworkings, salas de reunião e estações de trabalho em São Paulo. Consulte o site oficial de cada local para confirmar horários e valores.'
+                                : 'Encontre e reserve coworkings, salas de reunião e estações de trabalho em todo o Brasil — com confirmação imediata e voucher digital.'}
                         </p>
                     </div>
                     <FooterColumn title="Navegação" links={NAV_LINKS} />
@@ -45,12 +47,16 @@ export default function ComponentFooter() {
                 </div>
                 <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
                     <p>© {new Date().getFullYear()} {APP_NAME}. Todos os direitos reservados.</p>
-                    <p>
-                        Parte do catálogo: dados ©{' '}
-                        <a href="https://www.openstreetmap.org/copyright" className="underline">
-                            colaboradores do OpenStreetMap (ODbL)
-                        </a>.
-                    </p>
+                    {STATIC_MODE ? (
+                        <p>Coworkings, salas privativas e espaços gratuitos em um só lugar.</p>
+                    ) : (
+                        <p>
+                            Parte do catálogo: dados ©{' '}
+                            <a href="https://www.openstreetmap.org/copyright" className="underline">
+                                colaboradores do OpenStreetMap (ODbL)
+                            </a>.
+                        </p>
+                    )}
                 </div>
             </Container>
         </footer>

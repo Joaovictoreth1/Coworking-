@@ -62,6 +62,7 @@ class Space {
   final double? dailyPrice;
   final double? monthlyPrice;
   final bool isFree;
+  final bool bookingEnabled;
   final double? ratingAvg;
   final int reviewsCount;
   final bool isFavorite;
@@ -90,6 +91,7 @@ class Space {
     this.dailyPrice,
     this.monthlyPrice,
     required this.isFree,
+    this.bookingEnabled = true,
     this.ratingAvg,
     required this.reviewsCount,
     required this.isFavorite,
@@ -125,6 +127,7 @@ class Space {
       dailyPrice: _toDouble(j['daily_price']),
       monthlyPrice: _toDouble(j['monthly_price']),
       isFree: j['is_free'] == true,
+      bookingEnabled: j['booking_enabled'] != false,
       ratingAvg: _toDouble(j['rating_avg']),
       reviewsCount: (j['reviews_count'] as num?)?.toInt() ?? 0,
       isFavorite: j['is_favorite'] == true,
@@ -159,6 +162,7 @@ class Space {
         dailyPrice: dailyPrice,
         monthlyPrice: monthlyPrice,
         isFree: isFree,
+        bookingEnabled: bookingEnabled,
         ratingAvg: clearRating ? null : (ratingAvg ?? this.ratingAvg),
         reviewsCount: reviewsCount ?? this.reviewsCount,
         isFavorite: isFavorite ?? this.isFavorite,
@@ -301,11 +305,12 @@ List<DaySchedule> defaultSchedule() => [
     ];
 
 /// Garante os 7 dias na ordem de exibição, mesmo que a API devolva algo incompleto.
-List<DaySchedule> normalizeSchedule(List<DaySchedule> schedule) {
+List<DaySchedule> normalizeSchedule(List<DaySchedule> schedule, {bool enableDefaults = true}) {
   final fallback = defaultSchedule();
   return [
     for (var i = 0; i < weekdays.length; i++)
-      schedule.where((d) => d.day == weekdays[i].day).firstOrNull ?? fallback[i],
+      schedule.where((d) => d.day == weekdays[i].day).firstOrNull ??
+          (enableDefaults ? fallback[i] : fallback[i].copyWith(enabled: false)),
   ];
 }
 
@@ -385,10 +390,15 @@ String joinList(List<String> items) {
 
 /// "1.234,50" | "35,5" | "35.5" -> número (ou null se vazio/inválido)
 double? parseMoney(String text) {
-  var t = text.replaceAll(RegExp(r'[^\d.,]'), '');
-  if (t.isEmpty) return null;
-  if (t.contains(',')) t = t.replaceAll('.', '').replaceAll(',', '.');
-  return double.tryParse(t);
+  final amount = text.trim().replaceFirst(RegExp(r'^R\$\s*'), '');
+  final brazilianDecimal = RegExp(r'^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$');
+  final plainNumber = RegExp(r'^\d+(?:\.\d+)?$');
+  final normalized = brazilianDecimal.hasMatch(amount)
+      ? amount.replaceAll('.', '').replaceFirst(',', '.')
+      : plainNumber.hasMatch(amount) ? amount : null;
+  if (normalized == null) return null;
+  final price = double.tryParse(normalized);
+  return price != null && price.isFinite ? price : null;
 }
 
 String moneyToInput(double? value) =>

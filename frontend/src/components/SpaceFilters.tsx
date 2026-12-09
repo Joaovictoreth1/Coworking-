@@ -1,11 +1,6 @@
 import { useId } from 'react'
-import {
-    PRICE_TYPES,
-    SORT_OPTIONS,
-    hasPriceFilter,
-    type FilterState,
-    type SortKey,
-} from '../lib/spaces'
+import { catalogSorts, emptyCatalogFilters, type CatalogFilters, type catalogOptions } from '../lib/catalogDiscovery'
+import { PRICE_TYPES } from '../lib/spaces'
 import { inputClass } from '../lib/ui'
 
 // --- Tipos e Interfaces ---
@@ -17,21 +12,15 @@ interface PriceInputProps {
 }
 
 interface SpaceFiltersProps {
-    value: FilterState
-    onChange: (next: FilterState) => void
+    value: CatalogFilters
+    options: ReturnType<typeof catalogOptions>
+    onChange: (next: CatalogFilters) => void
     onClear: () => void
 }
 
 // --- Componentes Menores ---
 function PriceInput({ label, value, onChange, disabled = false }: PriceInputProps) {
     const id = useId()
-
-    // Extraído para melhorar a leitura do JSX
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        // Remove tudo que não for dígito, ponto ou vírgula
-        const sanitizedValue = e.target.value.replace(/[^\d.,]/g, '')
-        onChange(sanitizedValue)
-    }
 
     return (
         <div className="w-32">
@@ -52,7 +41,7 @@ function PriceInput({ label, value, onChange, disabled = false }: PriceInputProp
                     value={value}
                     disabled={disabled}
                     placeholder="0,00"
-                    onChange={handleChange}
+                    onChange={(event) => onChange(event.target.value)}
                     className={`h-10 w-full pl-9 text-sm ${inputClass(disabled)}`}
                 />
             </div>
@@ -61,13 +50,13 @@ function PriceInput({ label, value, onChange, disabled = false }: PriceInputProp
 }
 
 // --- Componente Principal ---
-export default function SpaceFilters({ value, onChange, onClear }: SpaceFiltersProps) {
+export default function SpaceFilters({ value, options, onChange, onClear }: SpaceFiltersProps) {
     const sortId = useId()
     
     const isFree = value.priceType === 'free'
     const unit = PRICE_TYPES.find((t) => t.value === value.priceType)?.unit ?? ''
     
-    const setFilter = <K extends keyof FilterState>(key: K, newValue: FilterState[K]) => {
+    const setFilter = <K extends keyof CatalogFilters>(key: K, newValue: CatalogFilters[K]) => {
         onChange({ ...value, [key]: newValue })
     }
 
@@ -78,6 +67,29 @@ export default function SpaceFilters({ value, onChange, onClear }: SpaceFiltersP
         >
             {/* Título invisível para leitores de tela melhorar a semântica da <section> */}
             <h2 id="filters-heading" className="sr-only">Filtros de busca</h2>
+            <div className="mb-4 grid gap-3 border-b border-slate-100 pb-4 sm:grid-cols-3">
+                {([['city', 'Cidade'], ['brand', 'Rede / marca'], ['type', 'Tipo de espaço']] as const).map(([key, label]) => (
+                    <label key={key} className="min-w-0 text-xs font-medium text-slate-700">
+                        {label}
+                        <select value={value[key]} onChange={(event) => setFilter(key, event.target.value)}
+                            className={`mt-1 h-10 w-full px-3 text-sm ${inputClass(false)}`}>
+                            <option value="">Todos</option>
+                            {value[key] && !options[key].includes(value[key]) && <option>{value[key]}</option>}
+                            {options[key].map((option) => <option key={option}>{option}</option>)}
+                        </select>
+                    </label>
+                ))}
+                <div className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-3">
+                    <label className="flex items-center gap-2 text-sm text-slate-700">
+                        <input type="checkbox" checked={value.hours} onChange={(event) => setFilter('hours', event.target.checked)} />
+                        Com horário informado
+                    </label>
+                    <label className="flex items-center gap-2 text-sm text-slate-700">
+                        <input type="checkbox" checked={value.favorites} onChange={(event) => setFilter('favorites', event.target.checked)} />
+                        Favoritos
+                    </label>
+                </div>
+            </div>
 
             <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 
@@ -138,10 +150,10 @@ export default function SpaceFilters({ value, onChange, onClear }: SpaceFiltersP
                         <select
                             id={sortId}
                             value={value.sort}
-                            onChange={(e) => setFilter('sort', e.target.value as SortKey)}
+                            onChange={(e) => setFilter('sort', e.target.value as CatalogFilters['sort'])}
                             className={`h-10 w-full px-3 text-sm ${inputClass(false)}`}
                         >
-                            {SORT_OPTIONS.map((option) => (
+                            {catalogSorts.map((option) => (
                                 <option key={option.value} value={option.value}>
                                     {option.label}
                                 </option>
@@ -149,7 +161,7 @@ export default function SpaceFilters({ value, onChange, onClear }: SpaceFiltersP
                         </select>
                     </div>
 
-                    {hasPriceFilter(value) && (
+                    {(Object.keys(value) as (keyof CatalogFilters)[]).some((key) => value[key] !== emptyCatalogFilters[key]) && (
                         <button
                             type="button"
                             onClick={onClear}

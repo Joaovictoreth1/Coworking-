@@ -8,50 +8,30 @@ use App\Models\Booking;
 use App\Models\Space;
 use App\Models\User;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+/** @phpstan-import-type ScheduleDay from Space */
 class BookingService
 {
+    public function __construct(private readonly SpaceSchedule $schedule) {}
+
     /**
      * Valida se não há sobreposição de horário (Double-Booking).
      *
      * @throws ValidationException
      */
-    public function validateNoOverlap(
+    private function validateNoOverlap(
         Space $space,
         CarbonInterface $startTime,
         CarbonInterface $endTime,
         ?int $excludeBookingId = null
     ): void {
-        $startUtc = $startTime->copy()->utc();
-        $endUtc = $endTime->copy()->utc();
-
-        $overlapExists = Booking::query()
-            ->where('space_id', $space->id)
-            ->overlapping($startUtc, $endUtc, $excludeBookingId)
-            ->exists();
-
-        if ($overlapExists) {
+        if ($this->schedule->hasConflict($space, $startTime, $endTime, $excludeBookingId)) {
             throw ValidationException::withMessages([
                 'booking_conflict' => ['Este espaço já possui uma reserva no horário selecionado. Escolha outro intervalo.'],
                 'start_time' => ['Horário conflitante com outra reserva ativa.'],
-            ]);
-        }
-    }
-
-    /**
-     * Valida se o horário de início não está no passado.
-     *
-     * @throws ValidationException
-     */
-    public function validateNotInPast(CarbonInterface $startTime): void
-    {
-        if ($startTime->copy()->utc()->lt(now()->utc())) {
-            throw ValidationException::withMessages([
-                'start_time' => ['O horário de início não pode ser no passado.'],
             ]);
         }
     }
@@ -61,7 +41,7 @@ class BookingService
      *
      * @throws ValidationException
      */
-    public function validateWorkingHours(
+    private function validateWorkingHours(
         Space $space,
         CarbonInterface $startTime,
         CarbonInterface $endTime
@@ -72,8 +52,18 @@ class BookingService
             ]);
         }
 
-        $openingHours = $space->opening_hours;
-        if (! is_array($openingHours) || empty($openingHours)) {
+        $this->validateSchedule($space->opening_hours, $startTime, $endTime, rental: false);
+        $this->validateSchedule($space->availability, $startTime, $endTime, rental: true);
+    }
+
+    /** @param list<ScheduleDay>|null $schedule */
+    private function validateSchedule(
+        ?array $schedule,
+        CarbonInterface $startTime,
+        CarbonInterface $endTime,
+        bool $rental,
+    ): void {
+        if (! $schedule) {
             return;
         }
 
@@ -81,45 +71,46 @@ class BookingService
         $startDayOfWeek = $startTime->dayOfWeek;
         $dayConfig = null;
 
-        foreach ($openingHours as $item) {
+        foreach ($schedule as $item) {
             if (isset($item['day']) && (int) $item['day'] === $startDayOfWeek) {
                 $dayConfig = $item;
                 break;
             }
         }
 
-        if ($dayConfig !== null) {
-            if (empty($dayConfig['enabled'])) {
-                throw ValidationException::withMessages([
-                    'start_time' => ['O espaço não funciona no dia selecionado.'],
-                ]);
-            }
+        if ($dayConfig === null && ! $rental) {
+            return;
+        }
 
-            if (! $startTime->isSameDay($endTime)) {
-                throw ValidationException::withMessages([
-                    'end_time' => ['A reserva deve começar e terminar no mesmo dia dentro do horário de funcionamento.'],
-                ]);
-            }
+        if ($dayConfig === null || empty($dayConfig['enabled'])) {
+            throw ValidationException::withMessages([
+                'start_time' => [$rental
+                    ? 'O espaço não está disponível para locação no dia selecionado.'
+                    : 'O espaço não funciona no dia selecionado.'],
+            ]);
+        }
 
-            if (! empty($dayConfig['from']) && ! empty($dayConfig['to'])) {
-                $timeStartStr = $startTime->format('H:i');
-                $timeEndStr = $endTime->format('H:i');
+        if (! $startTime->isSameDay($endTime)) {
+            throw ValidationException::withMessages([
+                'end_time' => ['A reserva deve começar e terminar no mesmo dia dentro do horário de funcionamento.'],
+            ]);
+        }
 
-                if ($timeStartStr < $dayConfig['from'] || $timeEndStr > $dayConfig['to']) {
-                    throw ValidationException::withMessages([
-                        'start_time' => [
-                            "O horário de funcionamento neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
-                        ],
-                    ]);
-                }
-            }
+        if (! empty($dayConfig['from']) && ! empty($dayConfig['to'])
+            && ($startTime->format('H:i') < $dayConfig['from'] || $endTime->format('H:i') > $dayConfig['to'])) {
+            $window = $rental ? 'de locação' : 'de funcionamento';
+            throw ValidationException::withMessages([
+                'start_time' => [
+                    "O horário {$window} neste dia é das {$dayConfig['from']} às {$dayConfig['to']}.",
+                ],
+            ]);
         }
     }
 
     /**
      * Calcula automaticamente o valor total com base na duração e nas tarifas do espaço.
      */
-    public function calculateTotalPrice(
+    private function calculateTotalPrice(
         Space $space,
         CarbonInterface $startTime,
         CarbonInterface $endTime
@@ -134,75 +125,79 @@ class BookingService
         }
 
         $totalHours = (int) ceil($diffMinutes / 60);
+        $hourlyPrice = (float) $space->hourly_price;
+        $dailyPrice = (float) $space->daily_price;
 
         // Se passar de 24h e tiver diária definida
-        if ($totalHours >= 24 && ! empty($space->daily_price)) {
+        if ($totalHours >= 24 && $dailyPrice > 0) {
             $days = (int) floor($totalHours / 24);
             $remainingHours = $totalHours % 24;
-            $hourlyRate = (float) ($space->hourly_price ?? ($space->daily_price / 8));
+            $hourlyRate = $hourlyPrice > 0 ? $hourlyPrice : $dailyPrice / 8;
 
-            $total = ($days * (float) $space->daily_price) + ($remainingHours * $hourlyRate);
+            $total = ($days * $dailyPrice) + ($remainingHours * $hourlyRate);
 
             return round($total, 2);
         }
 
-        if (! empty($space->hourly_price)) {
-            return round($totalHours * (float) $space->hourly_price, 2);
+        if ($hourlyPrice > 0) {
+            return round($totalHours * $hourlyPrice, 2);
         }
 
-        if (! empty($space->daily_price)) {
+        if ($dailyPrice > 0) {
             $days = (int) ceil($totalHours / 24);
 
-            return round($days * (float) $space->daily_price, 2);
+            return round($days * $dailyPrice, 2);
         }
 
-        return 0.00;
+        throw ValidationException::withMessages([
+            'space_id' => ['Este local não oferece tarifa por hora ou por dia para reservas pela plataforma.'],
+        ]);
+    }
+
+    public function quote(Space $space, CarbonImmutable $start, CarbonImmutable $end): float
+    {
+        $this->validateBookableSpace($space);
+
+        if ($start->isPast()) {
+            throw ValidationException::withMessages([
+                'start_time' => ['O horário de início não pode ser no passado.'],
+            ]);
+        }
+
+        $timezone = config('coworking.timezone');
+        $this->validateWorkingHours($space, $start->setTimezone($timezone), $end->setTimezone($timezone));
+        $this->validateNoOverlap($space, $start, $end);
+
+        return $this->calculateTotalPrice($space, $start, $end);
     }
 
     /**
      * Cria uma nova reserva garantindo concorrência segura (transação + bloqueio).
      *
+     * @param  array{start_time: string, end_time: string, notes?: string|null}  $data
+     *
      * @throws ValidationException
      */
     public function createBooking(User $user, Space $space, array $data): Booking
     {
-        $startTime = Carbon::parse($data['start_time']);
-        $endTime = Carbon::parse($data['end_time']);
-        $startUtc = $startTime->copy()->utc();
-        $endUtc = $endTime->copy()->utc();
+        $timezone = config('coworking.timezone');
+        $startTime = CarbonImmutable::parse($data['start_time'], $timezone);
+        $endTime = CarbonImmutable::parse($data['end_time'], $timezone);
 
-        return DB::transaction(function () use ($user, $space, $startTime, $endTime, $startUtc, $endUtc, $data) {
-            $space = Space::query()->whereKey($space->id)->lockForUpdate()->firstOrFail();
-            $this->validateBookableSpace($space);
-            $this->validateNotInPast($startTime);
-            $this->validateWorkingHours($space, $startTime, $endTime);
-
-            // Previne Race Condition com Lock Pessimista
-            DB::table('bookings')
-                ->where('space_id', $space->id)
-                ->where('status', '!=', Booking::STATUS_CANCELLED)
-                ->lockForUpdate()
-                ->get();
-
-            // Valida Double-Booking
-            $this->validateNoOverlap($space, $startUtc, $endUtc);
-
-            // Calcula preço
-            $totalPrice = $this->calculateTotalPrice($space, $startUtc, $endUtc);
-
+        return $this->schedule->withinLock($space->id, function (Space $space) use ($user, $startTime, $endTime, $data) {
             return Booking::create([
                 'user_id' => $user->id,
                 'space_id' => $space->id,
-                'start_time' => $startUtc,
-                'end_time' => $endUtc,
-                'total_price' => $totalPrice,
-                'status' => $data['status'] ?? Booking::STATUS_CONFIRMED,
+                'start_time' => $startTime->utc(),
+                'end_time' => $endTime->utc(),
+                'total_price' => $this->quote($space, $startTime, $endTime),
+                'status' => Booking::STATUS_CONFIRMED,
                 'notes' => $data['notes'] ?? null,
             ]);
         });
     }
 
-    public function validateBookableSpace(Space $space): void
+    private function validateBookableSpace(Space $space): void
     {
         if (! $space->is_active) {
             throw ValidationException::withMessages([
@@ -224,29 +219,47 @@ class BookingService
      */
     public function cancelBooking(Booking $booking, User $user, ?string $reason = null): Booking
     {
-        if (! $user->isAdmin() && $booking->user_id !== $user->id) {
-            abort(403, 'Você não tem permissão para cancelar esta reserva.');
-        }
+        return $this->schedule->withinLock($booking->space_id, function () use ($booking, $user, $reason) {
+            $locked = Booking::query()->findOrFail($booking->id);
+            if (! $locked->canBeCancelledBy($user)) {
+                throw ValidationException::withMessages([
+                    'booking' => ['Esta reserva não pode mais ser cancelada.'],
+                ]);
+            }
 
-        if ($booking->status === Booking::STATUS_CANCELLED || $booking->status === Booking::STATUS_COMPLETED) {
-            throw ValidationException::withMessages([
-                'booking' => ['Esta reserva não pode mais ser cancelada.'],
+            $locked->update([
+                'status' => Booking::STATUS_CANCELLED,
+                'notes' => $reason
+                    ? ($locked->notes ? "{$locked->notes} | Cancelamento: {$reason}" : "Cancelamento: {$reason}")
+                    : $locked->notes,
             ]);
-        }
 
-        $booking->update([
-            'status' => Booking::STATUS_CANCELLED,
-            'notes' => $reason
-                ? ($booking->notes ? "{$booking->notes} | Cancelamento: {$reason}" : "Cancelamento: {$reason}")
-                : $booking->notes,
-        ]);
+            return $locked;
+        });
+    }
 
-        return $booking;
+    public function updateStatus(Booking $booking, string $status, ?string $notes): Booking
+    {
+        return $this->schedule->withinLock($booking->space_id, function (Space $space) use ($booking, $status, $notes) {
+            $locked = Booking::query()->findOrFail($booking->id);
+
+            if ($locked->status === Booking::STATUS_CANCELLED && $status !== Booking::STATUS_CANCELLED) {
+                $this->validateNoOverlap($space, $locked->start_time, $locked->end_time, $locked->id);
+            }
+
+            $locked->update([
+                'status' => $status,
+                'notes' => $notes ?? $locked->notes,
+            ]);
+
+            return $locked;
+        });
     }
 
     /**
      * Retorna métricas consolidadas para o Dashboard do Administrador.
      */
+    /** @return array<string, mixed> */
     public function getAdminMetrics(): array
     {
         $totalBookings = Booking::count();

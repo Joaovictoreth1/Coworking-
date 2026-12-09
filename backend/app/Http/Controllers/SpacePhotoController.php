@@ -10,11 +10,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 class SpacePhotoController extends Controller
 {
+    private const MAX_PHOTO_SIDE = 4096;
+
     /** Rota pública: o <img> do navegador não consegue mandar o Bearer token. */
     public function show(SpacePhoto $photo): Response
     {
@@ -29,17 +32,21 @@ class SpacePhotoController extends Controller
 
     public function store(Request $request, Space $space): JsonResponse
     {
-        abort_unless($space->manageableBy($request->user()), 404);
+        abort_unless($space->manageableBy($this->authenticatedUser($request)), 404);
 
         $request->validate([
             'photos' => ['required', 'array', 'min:1', 'max:'.Space::MAX_PHOTOS],
-            'photos.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'photos.*' => [
+                'bail', 'file', 'max:5120', 'image', 'mimes:jpg,jpeg,png,webp',
+                'dimensions:max_width='.self::MAX_PHOTO_SIDE.',max_height='.self::MAX_PHOTO_SIDE,
+            ],
         ], [
             'photos.required' => 'Selecione ao menos uma foto.',
             'photos.max' => 'Envie no máximo '.Space::MAX_PHOTOS.' fotos por vez.',
             'photos.*.image' => 'Envie apenas imagens (JPG, PNG ou WebP).',
             'photos.*.mimes' => 'Envie apenas imagens JPG, PNG ou WebP.',
             'photos.*.max' => 'Cada foto deve ter no máximo 5 MB.',
+            'photos.*.dimensions' => 'Cada foto deve ter largura e altura de até '.self::MAX_PHOTO_SIDE.' pixels.',
             'photos.*.uploaded' => 'Não foi possível enviar uma das fotos (arquivo grande demais para o servidor).',
         ]);
 
@@ -61,6 +68,10 @@ class SpacePhotoController extends Controller
 
                 foreach ($files as $file) {
                     $path = $file->store("spaces/{$lockedSpace->id}", 'public');
+                    if ($path === false) {
+                        throw new RuntimeException('Não foi possível armazenar a foto.');
+                    }
+
                     $storedPaths[] = $path;
 
                     $lockedSpace->photos()->create([
@@ -86,7 +97,7 @@ class SpacePhotoController extends Controller
     /** Recebe os ids das fotos na ordem desejada; a primeira vira a capa. */
     public function reorder(Request $request, Space $space): SpaceResource
     {
-        abort_unless($space->manageableBy($request->user()), 404);
+        abort_unless($space->manageableBy($this->authenticatedUser($request)), 404);
 
         $data = $request->validate([
             'ids' => ['required', 'array', 'min:1', 'max:'.Space::MAX_PHOTOS],
@@ -125,7 +136,7 @@ class SpacePhotoController extends Controller
 
     public function destroy(Request $request, Space $space, SpacePhoto $photo): SpaceResource
     {
-        abort_unless($space->manageableBy($request->user()), 404);
+        abort_unless($space->manageableBy($this->authenticatedUser($request)), 404);
         abort_unless($photo->space_id === $space->id, 404);
 
         $path = $photo->path;

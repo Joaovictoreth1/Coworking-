@@ -1,8 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useAuth } from './auth/context'
+import ComponentBody from './components/ComponentBody'
 import { ToastContainer } from './components/Toast'
-import { navigate, useRoute, useRouteId, type Route } from './lib/route'
+import { href, navigate, useRoute, useRouteId, type Route } from './lib/route'
+import { STATIC_MODE, STATIC_NOTICE } from './lib/staticMode'
+import { primaryButton } from './lib/ui'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -49,8 +52,6 @@ function FullScreenLoader({ label }: { label: string }) {
 
 function AppContent() {
     const { user, loading } = useAuth()
-    const queryClient = useQueryClient()
-    const prevUserIdRef = useRef<number | null | undefined>(undefined)
     const route = useRoute()
     const routeId = useRouteId()
 
@@ -62,18 +63,8 @@ function AppContent() {
         document.title = ROUTE_TITLES[route] ?? ROUTE_TITLES.home
     }, [route])
 
-    // Limpa o cache do React Query ao sair ou trocar de conta para evitar vazamento entre sessões
     useEffect(() => {
-        if (loading) return
-        const currentUserId = user?.id ?? null
-        if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== currentUserId) {
-            queryClient.clear()
-        }
-        prevUserIdRef.current = currentUserId
-    }, [user, loading, queryClient])
-
-    useEffect(() => {
-        if (loading) return
+        if (loading || STATIC_MODE) return
         // Logou/cadastrou? Sai das telas de autenticação e cai na home ou painel.
         if (user && isAuthRoute) navigate('home')
         // Rotas protegidas exigem login
@@ -81,6 +72,18 @@ function AppContent() {
         // Rotas exclusivas de admin bloqueiam usuários comuns
         if (user && !user.is_admin && route === 'admin-dashboard') navigate('home')
     }, [user, loading, isAuthRoute, isPrivateRoute, route])
+
+    if (STATIC_MODE && (isAuthRoute || isPrivateRoute)) {
+        return (
+            <ComponentBody>
+                <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+                    <h1 className="font-display text-2xl font-bold text-slate-900">Catálogo de coworkings</h1>
+                    <p>{STATIC_NOTICE}</p>
+                    <a href={href('home')} className={primaryButton}>Ver espaços</a>
+                </section>
+            </ComponentBody>
+        )
+    }
 
     if (loading) {
         return <FullScreenLoader label="Carregando aplicação..." />
@@ -106,6 +109,12 @@ function AppContent() {
 }
 
 export default function App() {
+    const { user } = useAuth()
+
+    return <SessionApp key={user?.id ?? 'guest'} />
+}
+
+function SessionApp() {
     const [queryClient] = useState(
         () =>
             new QueryClient({

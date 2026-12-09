@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../favorites.dart';
@@ -121,16 +121,19 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               : RefreshIndicator(
                   onRefresh: _load,
                   child: shown.isEmpty && _error.isEmpty
-                      ? ListView(children: [
-                          EmptyState(
-                            title: 'Você ainda não salvou nenhum local',
-                            message: 'Toque no coração de um espaço para guardá-lo aqui.',
-                            action: FilledButton(
-                              onPressed: () => Navigator.of(context).maybePop(),
-                              child: const Text('Explorar locais'),
+                      ? ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: [
+                            EmptyState(
+                              title: 'Você ainda não salvou nenhum local',
+                              message: 'Toque no coração de um espaço para guardá-lo aqui.',
+                              action: FilledButton(
+                                onPressed: () => Navigator.of(context).maybePop(),
+                                child: const Text('Explorar locais'),
+                              ),
                             ),
-                          ),
-                        ])
+                          ],
+                        )
                       : ListView.separated(
                           controller: _scroll,
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -152,6 +155,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                     ),
                                     const SizedBox(height: 8),
                                   ],
+                                  if (_error.isNotEmpty && !_loading)
+                                    OutlinedButton(
+                                      onPressed: _load,
+                                      child: const Text('Tentar de novo'),
+                                    ),
                                   Text(
                                     '$total ${total == 1 ? 'local salvo' : 'locais salvos'}',
                                     style: TextStyle(

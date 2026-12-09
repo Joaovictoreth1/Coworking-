@@ -1,4 +1,5 @@
 import { request, tokenStorage } from './api'
+import { STATIC_MODE } from './staticMode'
 
 /* ------------------------------ Tipos ------------------------------ */
 
@@ -12,6 +13,23 @@ export interface DaySchedule {
 export interface SpacePhoto {
     id: number
     url: string
+}
+
+export interface CatalogPhoto {
+    file: string
+    alt: string
+    author: string
+    source: string
+    license: string
+    license_url: string
+    illustrative: boolean
+}
+
+export interface CatalogDetails {
+    photo: CatalogPhoto
+    instagram?: string
+    types?: string[]
+    sources: { url: string; checked_on: string; fields: string }[]
 }
 
 export interface Space {
@@ -33,12 +51,16 @@ export interface Space {
     booking_enabled: boolean
     source_url: string | null
     osm_ref?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    catalog_details?: CatalogDetails | null
     rating_avg: number | null
     reviews_count: number
     is_favorite: boolean
     owner_id: number
     opening_hours: DaySchedule[]
     availability: DaySchedule[]
+    timezone: string
     amenities: string[]
     is_active: boolean
     owner?: { id: number; name: string } // só na listagem
@@ -60,9 +82,13 @@ export type SpacePayload = Omit<
     | 'rating_avg'
     | 'reviews_count'
     | 'is_favorite'
+    | 'timezone'
     | 'opening_hours'
     | 'availability'
     | 'osm_ref'
+    | 'latitude'
+    | 'longitude'
+    | 'catalog_details'
 > & { opening_hours: DaySchedule[] | null; availability?: DaySchedule[] }
 
 export interface Paginated<T> {
@@ -121,19 +147,20 @@ export const hasPriceFilter = (f: FilterState) =>
 export interface Booking {
     id: number
     space_id: number
-    space_name?: string
+    space_name: string | null
     user_id: number
-    user_name?: string
-    user_email?: string
+    user_name: string | null
+    user_email: string | null
     start_time: string
     end_time: string
+    timezone: string
     duration_hours: number
     total_price: number
     status: 'pending' | 'confirmed' | 'cancelled' | 'completed'
-    voucher_code?: string
+    voucher_code: string
     notes: string | null
     can_cancel: boolean
-    created_at: string
+    created_at: string | null
     space?: {
         id: number
         name: string
@@ -143,6 +170,7 @@ export interface Booking {
         daily_price: number | null
         is_free: boolean
     }
+    user?: { id: number; name: string; email: string }
 }
 
 export interface AdminMetrics {
@@ -224,6 +252,10 @@ export const formatDate = (iso: string) => dateFormat.format(new Date(iso))
 /** 4.5 -> "4,5" */
 export const formatRating = (value: number) => value.toFixed(1).replace('.', ',')
 
+export function supportsBooking(space: Pick<Space, 'booking_enabled' | 'is_free' | 'hourly_price' | 'daily_price'>) {
+    return space.booking_enabled !== false && (space.is_free || (space.hourly_price ?? 0) > 0 || (space.daily_price ?? 0) > 0)
+}
+
 /** Preços cobrados pelo local, na ordem hora, dia, mês (vazio se for gratuito). */
 export function priceList(space: Pick<Space, 'hourly_price' | 'daily_price' | 'monthly_price'>) {
     return [
@@ -241,10 +273,14 @@ export function joinList(items: string[]): string {
 
 /** "1.234,50" | "35,5" | "35.5" -> número (ou null se vazio/inválido) */
 export function parseMoney(text: string): number | null {
-    let t = text.replace(/[^\d.,]/g, '')
-    if (!t) return null
-    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.')
-    const n = Number(t)
+    const amount = text.trim().replace(/^R\$\s*/, '')
+    const brazilianDecimal = /^(?:\d+|\d{1,3}(?:\.\d{3})+),\d+$/
+    const plainNumber = /^\d+(?:\.\d+)?$/
+    const normalized = brazilianDecimal.test(amount)
+        ? amount.replaceAll('.', '').replace(',', '.')
+        : plainNumber.test(amount) ? amount : null
+    if (normalized === null) return null
+    const n = Number(normalized)
     return Number.isFinite(n) ? n : null
 }
 
@@ -311,6 +347,7 @@ export async function compressImage(file: File, maxSide = 1600, quality = 0.85):
 
 export interface SpaceFilters {
     page?: number
+    perPage?: number
     q?: string
     priceType?: PriceType | ''
     minPrice?: string // texto digitado ("35,50")
@@ -321,6 +358,7 @@ export interface SpaceFilters {
 function filtersToQuery(f: SpaceFilters): string {
     const qs = new URLSearchParams()
     if (f.page && f.page > 1) qs.set('page', String(f.page))
+    if (f.perPage) qs.set('per_page', String(f.perPage))
     if (f.q) qs.set('q', f.q)
     if (f.priceType) qs.set('price_type', f.priceType)
     if (f.priceType !== 'free') {
@@ -337,10 +375,14 @@ function filtersToQuery(f: SpaceFilters): string {
 // Vitrine pública (só locais ativos). O token é opcional: com ele a API informa quais são favoritos.
 export const publicSpacesApi = {
     list: (filters: SpaceFilters) =>
-        request<Paginated<Space>>(`/spaces${filtersToQuery(filters)}`, { token: tokenStorage.get() }),
+        STATIC_MODE
+            ? import('./staticSpaces').then(({ listStaticSpaces }) => listStaticSpaces(filters))
+            : request<Paginated<Space>>(`/spaces${filtersToQuery(filters)}`, { token: tokenStorage.get() }),
 
     get: (id: number) =>
-        request<{ data: Space }>(`/spaces/${id}`, { token: tokenStorage.get() }).then((r) => r.data),
+        STATIC_MODE
+            ? import('./staticSpaces').then(({ getStaticSpace }) => getStaticSpace(id))
+            : request<{ data: Space }>(`/spaces/${id}`, { token: tokenStorage.get() }).then((r) => r.data),
 }
 
 export const favoritesApi = {

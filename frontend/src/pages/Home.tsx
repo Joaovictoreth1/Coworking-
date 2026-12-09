@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import ComponentBody from '../components/ComponentBody'
@@ -5,9 +6,12 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from '../com
 import { SpaceCardSkeleton } from '../components/Skeleton'
 import SpaceCard from '../components/SpaceCard'
 import SpaceFilters from '../components/SpaceFilters'
+import SpaceMap from '../components/SpaceMap'
 import { useSpaceSearch } from '../hooks/useSpaceSearch'
 import { href } from '../lib/route'
+import { catalogHeroImage } from '../lib/spaceImages'
 import { type FilterState } from '../lib/spaces'
+import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
 import { primaryButton, secondaryButton } from '../lib/ui'
 
 const SKELETON_KEYS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7']
@@ -27,6 +31,7 @@ export default function Home() {
         search,
         setSearch,
         filters,
+        options,
         setFilters,
         clearFilters,
         clearAll,
@@ -39,12 +44,44 @@ export default function Home() {
         errorMessage,
         filtersOn,
         favorites,
+        matches,
+        view,
+        setView,
     } = useSpaceSearch()
+    const catalogList = useRef<HTMLUListElement>(null)
+
+    useEffect(() => {
+        const list = catalogList.current
+        if (!list || !('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            return
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue
+                entry.target.setAttribute('data-revealed', '')
+                observer.unobserve(entry.target)
+            }
+        }, { threshold: 0.15 })
+
+        list.querySelectorAll('.catalog-card:not([data-revealed])').forEach((card) => observer.observe(card))
+        return () => observer.disconnect()
+    }, [items, errorMessage, isLoading, view])
 
     return (
         <ComponentBody>
             {/* Hero com busca integrada e atalhos rápidos */}
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
+            <section className="catalog-hero-enter relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
+                <img
+                    src={catalogHeroImage.src}
+                    alt={catalogHeroImage.alt}
+                    width={catalogHeroImage.width}
+                    height={catalogHeroImage.height}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/80 to-indigo-950/45" />
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
@@ -53,11 +90,14 @@ export default function Home() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-500/15 blur-3xl"
                 />
+                <span className="absolute right-4 bottom-3 rounded-md bg-slate-950/80 px-2 py-1 text-[11px] text-white">
+                    Imagem ilustrativa
+                </span>
 
                 <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-2xl">
                         <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-200">
-                            Coworking Brasil · Reserva imediata
+                            {STATIC_MODE ? 'Coworking Brasil · Catálogo de São Paulo' : 'Coworking Brasil · Reserva imediata'}
                         </span>
                         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
                             Encontre o espaço ideal para produzir melhor
@@ -70,7 +110,11 @@ export default function Home() {
                     </div>
 
                     <div className="flex flex-wrap gap-3">
-                        {user ? (
+                        {STATIC_MODE ? (
+                            <p className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white">
+                                {STATIC_NOTICE}
+                            </p>
+                        ) : user ? (
                             <>
                                 <a
                                     href={href('my-bookings')}
@@ -142,7 +186,7 @@ export default function Home() {
                                             sort: preset.sort ?? (filters.sort === 'rating' ? 'recent' : filters.sort),
                                         })
                                     }
-                                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                                    className={`press-feedback rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                                         active
                                             ? 'bg-white text-slate-900 shadow-sm'
                                             : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -154,7 +198,7 @@ export default function Home() {
                         })}
                     </div>
 
-                    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
+                    {!STATIC_MODE && <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
                         <li className="inline-flex items-center gap-1.5">
                             <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
                             Confirmação imediata
@@ -167,18 +211,31 @@ export default function Home() {
                             <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
                             Sem taxas ocultas
                         </li>
-                    </ul>
+                    </ul>}
                 </div>
             </section>
 
             <div className="mt-5">
-                <SpaceFilters value={filters} onChange={setFilters} onClear={clearFilters} />
+                <SpaceFilters value={filters} options={options} onChange={setFilters} onClear={clearFilters} />
             </div>
 
             <section aria-labelledby="spaces-results-heading" className="mt-6">
                 <h2 id="spaces-results-heading" className="sr-only">
                     Resultados da busca
                 </h2>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <p aria-live="polite" className="text-sm font-medium text-slate-700">
+                        {meta && `${meta.total} ${meta.total === 1 ? 'local' : 'locais'} ${filtersOn ? 'na busca' : 'no catálogo'}`}
+                    </p>
+                    <div role="group" aria-label="Visualização dos resultados" className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+                        {([['list', 'Lista'], ['map', 'Mapa']] as const).map(([key, label]) => (
+                            <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}
+                                className={`rounded-lg px-4 py-2 text-sm font-semibold ${view === key ? 'bg-indigo-700 text-white' : 'text-slate-700 hover:bg-slate-100'}`}>
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
                 {favorites.error && (
                     <div className="mb-4">
                         <Alert type="error" onClose={favorites.clearError}>
@@ -218,7 +275,7 @@ export default function Home() {
                         </p>
                         <p className="mt-2 text-slate-600">
                             {filtersOn
-                                ? 'Tente outro termo ou ajuste a faixa de preço.'
+                                ? 'Tente outro termo ou ajuste os filtros.'
                                 : 'Volte em breve.'}
                         </p>
                         {filtersOn && (
@@ -233,13 +290,8 @@ export default function Home() {
                     </div>
                 ) : (
                     <>
-                        {meta && (
+                        {filtersOn && (
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                                <p aria-live="polite" className="text-sm font-medium text-slate-600">
-                                    {meta.total} {meta.total === 1 ? 'local' : 'locais'}
-                                    {filtersOn ? ' encontrados' : ' disponíveis'}
-                                </p>
-                                {filtersOn && (
                                     <button
                                         type="button"
                                         onClick={clearAll}
@@ -247,10 +299,10 @@ export default function Home() {
                                     >
                                         Limpar busca e filtros
                                     </button>
-                                )}
                             </div>
                         )}
-                        <ul
+                        {view === 'map' ? <SpaceMap spaces={matches} /> : <ul
+                            ref={catalogList}
                             aria-label="Lista de espaços"
                             className={`grid gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 ${
                                 isFetching ? 'opacity-60' : ''
@@ -258,16 +310,16 @@ export default function Home() {
                             aria-busy={isFetching}
                         >
                             {items.map((space) => (
-                                <li key={space.id} className="flex">
+                                <li key={space.id} className="catalog-card flex">
                                     <SpaceCard space={space} onToggleFavorite={favorites.toggle} />
                                 </li>
                             ))}
-                        </ul>
+                        </ul>}
                     </>
                 )}
             </section>
 
-            {meta && meta.last_page > 1 && !errorMessage && (
+            {view === 'list' && meta && meta.last_page > 1 && !errorMessage && (
                 <nav
                     aria-label="Paginação"
                     className="mt-8 flex items-center justify-between gap-3 text-sm text-slate-600"

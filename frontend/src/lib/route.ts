@@ -61,15 +61,13 @@ export function useRouteId(): number | null {
 }
 
 export function href(
-    route: Route | 'space' | 'admin_spaces' | 'admin_space_new',
+    route: Route | 'space',
     param?: number | { id: number },
 ): string {
     const id = typeof param === 'number' ? param : param?.id
 
     if (route === 'space-edit') return `#/admin/locais/${id}/editar`
     if (route === 'space-detail' || route === 'space') return `#/locais/${id}`
-    if (route === 'admin_spaces') return PATHS.spaces
-    if (route === 'admin_space_new') return PATHS['space-new']
     return PATHS[route as StaticRoute] ?? '#/'
 }
 

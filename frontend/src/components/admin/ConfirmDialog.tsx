@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { secondaryButton } from '../../lib/ui'
 
 // --- Tipos e Interfaces ---
@@ -30,12 +30,39 @@ export default function ConfirmDialog({
 }: ConfirmDialogProps) {
     const titleId = useId()
     const descId = useId()
+    const dialogRef = useRef<HTMLDivElement>(null)
+    const cancelRef = useRef<HTMLButtonElement>(null)
+    const confirmRef = useRef<HTMLButtonElement>(null)
+
+    useLayoutEffect(() => {
+        const previousFocus = document.activeElement
+        return () => {
+            if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+                previousFocus.focus()
+            }
+        }
+    }, [])
+
+    useLayoutEffect(() => {
+        const target = busy ? dialogRef.current : cancelRef.current
+        target?.focus()
+    }, [busy])
 
     // Efeito unificado: Lida com a tecla "Escape" e bloqueia o scroll do body
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape' && !busy) {
                 onCancel()
+            }
+            if (e.key !== 'Tab') return
+
+            const first = e.shiftKey ? confirmRef.current : cancelRef.current
+            const last = e.shiftKey ? cancelRef.current : confirmRef.current
+            const focused = document.activeElement
+            if (busy || focused === last || focused === dialogRef.current || !dialogRef.current?.contains(focused)) {
+                e.preventDefault()
+                if (busy) dialogRef.current?.focus()
+                else first?.focus()
             }
         }
 
@@ -68,6 +95,8 @@ export default function ConfirmDialog({
             }}
         >
             <div
+                ref={dialogRef}
+                tabIndex={-1}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
@@ -93,7 +122,7 @@ export default function ConfirmDialog({
                 <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                     <button
                         type="button"
-                        autoFocus
+                        ref={cancelRef}
                         disabled={busy}
                         onClick={onCancel}
                         className={`sm:w-auto w-full ${secondaryButton}`}
@@ -101,6 +130,7 @@ export default function ConfirmDialog({
                         {cancelLabel}
                     </button>
                     <button
+                        ref={confirmRef}
                         type="button"
                         disabled={busy}
                         onClick={onConfirm}

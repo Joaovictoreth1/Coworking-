@@ -3,25 +3,23 @@
 namespace App\Http\Requests;
 
 use App\Models\Space;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class SpaceRequest extends FormRequest
 {
     public function authorize(): bool
     {
         $user = $this->user();
-        if (! $user) {
-            return false;
-        }
+        $space = $this->route('space');
 
-        // Criação de espaços é restrita a administradores; na edição, o controller valida
-        // se o usuário é admin ou dono do espaço (retornando 404 para terceiros).
-        if ($this->route('space') !== null) {
+        if ($user !== null && $space instanceof Space) {
+            abort_unless($space->manageableBy($user), 404);
+
             return true;
         }
 
-        return $user->isAdmin();
+        return $user?->isAdmin() ?? false;
     }
 
     protected function prepareForValidation(): void
@@ -36,6 +34,7 @@ class SpaceRequest extends FormRequest
         }
     }
 
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         return [
@@ -68,6 +67,7 @@ class SpaceRequest extends FormRequest
         ];
     }
 
+    /** @return array<string, list<string>> */
     private function scheduleRules(string $field): array
     {
         // Horários (from/to) só são exigidos nos dias marcados: isso é conferido em after().
@@ -80,21 +80,23 @@ class SpaceRequest extends FormRequest
         ];
     }
 
+    /** @return list<\Closure(Validator): void> */
     public function after(): array
     {
         return [
             function (Validator $validator) {
                 $data = $validator->getData();
-
-                $isFree = filter_var($data['is_free'] ?? false, FILTER_VALIDATE_BOOLEAN);
-
+                $space = $this->route('space');
+                $pricing = $data + ($space instanceof Space ? $space->only(['is_free', 'hourly_price', 'daily_price']) : []);
+                $isFree = filter_var($pricing['is_free'] ?? false, FILTER_VALIDATE_BOOLEAN);
                 $bookingEnabled = $this->bookingEnabled();
+                $hourly = $pricing['hourly_price'] ?? null;
+                $daily = $pricing['daily_price'] ?? null;
 
                 if ($bookingEnabled && ! $isFree
-                    && blank($data['hourly_price'] ?? null)
-                    && blank($data['daily_price'] ?? null)
-                    && blank($data['monthly_price'] ?? null)) {
-                    $validator->errors()->add('hourly_price', 'Informe ao menos um preço (hora, dia ou mês) ou marque o local como gratuito.');
+                    && (! is_numeric($hourly) || (float) $hourly <= 0)
+                    && (! is_numeric($daily) || (float) $daily <= 0)) {
+                    $validator->errors()->add('hourly_price', 'Informe um preço positivo por hora ou por dia para habilitar reservas, ou marque o local como gratuito.');
                 }
 
                 $this->checkSchedule($validator, 'opening_hours', $bookingEnabled);
@@ -186,6 +188,7 @@ class SpaceRequest extends FormRequest
                     "availability.$i.from",
                     'O local está fechado neste dia no horário de funcionamento.'
                 );
+
                 continue;
             }
 

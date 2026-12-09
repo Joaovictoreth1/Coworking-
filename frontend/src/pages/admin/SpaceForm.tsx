@@ -143,8 +143,11 @@ function validate(f: FormState): Errors {
     const add = (key: string, message: string) => (errors[key] = [message])
 
     if (!f.name.trim()) add('name', 'Informe o nome do local.')
-    if (f.capacity.trim() && !/^[1-9]\d*$/.test(f.capacity.trim()))
+    const capacity = f.capacity.trim()
+    if (capacity && !/^[1-9]\d*$/.test(capacity))
         add('capacity', 'Informe um número inteiro maior que zero.')
+    else if (Number(capacity) > 100_000)
+        add('capacity', 'Informe uma capacidade de até 100.000 pessoas.')
     if (f.zip_code.trim() && !/^\d{5}-?\d{3}$/.test(f.zip_code.trim()))
         add('zip_code', 'CEP inválido. Use o formato 00000-000.')
     if (f.booking_enabled && !f.street.trim()) add('street', 'Informe a rua.')
@@ -152,8 +155,8 @@ function validate(f: FormState): Errors {
     if (!f.state) add('state', 'Informe o estado.')
 
     if (!f.is_free) {
-        if (f.booking_enabled && !f.hourly_enabled && !f.daily_enabled && !f.monthly_enabled) {
-            add('pricing', 'Escolha ao menos uma forma de cobrança (hora, dia ou mês) ou marque o local como gratuito.')
+        if (f.booking_enabled && !f.hourly_enabled && !f.daily_enabled) {
+            add('pricing', 'Informe um preço por hora ou por dia para habilitar reservas, ou marque o local como gratuito.')
         }
         for (const kind of ['hourly', 'daily', 'monthly'] as const) {
             if (!f[`${kind}_enabled`] || (!f.booking_enabled && !f[`${kind}_price`].trim())) continue
@@ -318,7 +321,7 @@ export default function SpaceForm({ id }: { id: number | null }) {
             () =>
                 document
                     .querySelector('[data-error="true"]')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+                    ?.scrollIntoView({ block: 'center' }),
             50,
         )
     }
@@ -452,7 +455,7 @@ export default function SpaceForm({ id }: { id: number | null }) {
 
     const pricingError =
         errors.pricing?.[0] ??
-        (!form.is_free && !form.hourly_enabled && !form.daily_enabled && !form.monthly_enabled
+        (!form.is_free && !form.hourly_enabled && !form.daily_enabled
             ? errors.hourly_price?.[0]
             : undefined)
 

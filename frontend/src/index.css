@@ -41,3 +41,61 @@
         linear-gradient(to bottom, rgb(79 70 229 / 0.08) 1px, transparent 1px);
     background-size: 32px 32px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-enter {
+        animation: page-fade-in 220ms ease-out;
+    }
+
+    .catalog-hero-enter {
+        animation: catalog-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .catalog-card[data-revealed] {
+        animation: catalog-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .catalog-card:nth-child(4n + 2) { animation-delay: 40ms; }
+    .catalog-card:nth-child(4n + 3) { animation-delay: 80ms; }
+    .catalog-card:nth-child(4n + 4) { animation-delay: 120ms; }
+
+    .skeleton-shimmer {
+        background-image: linear-gradient(100deg, transparent 38%, rgb(255 255 255 / 0.65) 50%, transparent 62%);
+        background-size: 220% 100%;
+        animation: skeleton-shimmer 1450ms linear infinite;
+    }
+
+    .press-feedback:active:not(:disabled) {
+        scale: 0.97;
+    }
+
+    .press-feedback {
+        transition-property: color, background-color, scale;
+    }
+
+    :where(html) {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@keyframes page-fade-in {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+}
+
+@keyframes catalog-enter {
+    from { opacity: 0.65; translate: 0 12px; }
+    to { opacity: 1; translate: none; }
+}
+
+@keyframes skeleton-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}

@@ -6,10 +6,10 @@ use App\Http\Requests\SpaceRequest;
 use App\Http\Resources\SpaceResource;
 use App\Models\Booking;
 use App\Models\Space;
+use App\Services\SpaceSchedule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -19,12 +19,13 @@ class SpaceController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $validated = $request->validate([
+            'page' => ['sometimes', 'integer', 'between:1,100000'],
             'q' => ['nullable', 'string', 'max:150'],
             'status' => ['nullable', 'string', Rule::in(['active', 'inactive'])],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $user = $request->user();
+        $user = $this->authenticatedUser($request);
         $query = Space::query()->with(['photos', 'user'])->withStats($user)->latest('id');
 
         if (! $user->isAdmin()) {
@@ -46,13 +47,13 @@ class SpaceController extends Controller
 
     public function store(SpaceRequest $request): JsonResponse
     {
-        if (! $request->user()->isAdmin()) {
+        if (! $this->authenticatedUser($request)->isAdmin()) {
             abort(403, 'Acesso restrito a administradores.');
         }
 
         $space = Space::create([
             ...$request->validated(),
-            'user_id' => $request->user()->id,
+            'user_id' => $this->authenticatedUser($request)->id,
         ]);
 
         return (new SpaceResource($space->load('photos')))
@@ -75,10 +76,9 @@ class SpaceController extends Controller
         return new SpaceResource($space->load('photos'));
     }
 
-    public function destroy(Request $request, Space $space): JsonResponse
+    public function destroy(Request $request, Space $space, SpaceSchedule $schedule): JsonResponse
     {
-        $photoPaths = DB::transaction(function () use ($request, $space) {
-            $space = Space::query()->lockForUpdate()->findOrFail($space->id);
+        $photoPaths = $schedule->withinLock($space->id, function (Space $space) use ($request) {
             $this->authorizeSpace($request, $space);
             $now = now()->utc();
 
@@ -86,7 +86,6 @@ class SpaceController extends Controller
                 ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED])
                 ->where('end_time', '>', $now)
                 ->exists();
-
             $hasActiveReservations = $space->reservations()
                 ->confirmed()
                 ->where('ends_at', '>', $now)
@@ -103,7 +102,7 @@ class SpaceController extends Controller
             $space->delete();
 
             return $photoPaths;
-        }, 3);
+        });
 
         foreach ($photoPaths as $path) {
             Storage::disk('public')->delete($path);
@@ -115,6 +114,6 @@ class SpaceController extends Controller
     private function authorizeSpace(Request $request, Space $space): void
     {
         // 404 (e não 403) para não revelar que o local existe
-        abort_unless($space->manageableBy($request->user()), 404);
+        abort_unless($space->manageableBy($this->authenticatedUser($request)), 404);
     }
 }
