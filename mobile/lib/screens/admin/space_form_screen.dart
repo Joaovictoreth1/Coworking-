@@ -485,7 +485,6 @@ class _SpaceFormScreenState extends State<SpaceFormScreen> {
               prefix: 'R\$ ',
               hint: '0,00',
               keyboard: const TextInputType.numberWithOptions(decimal: true),
-              formatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.,]'))],
             ),
           ),
       ]),
