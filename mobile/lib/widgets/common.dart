@@ -62,7 +62,8 @@ Future<bool> confirmDialog(
 class NetImage extends StatelessWidget {
   final String? url;
   final BoxFit fit;
-  const NetImage(this.url, {super.key, this.fit = BoxFit.cover});
+  final Widget? fallback;
+  const NetImage(this.url, {super.key, this.fit = BoxFit.cover, this.fallback});
 
   @override
   Widget build(BuildContext context) {
@@ -72,14 +73,14 @@ class NetImage extends StatelessWidget {
         child: Icon(Icons.image_outlined, size: 32, color: Theme.of(context).colorScheme.outline),
       ),
     );
-    if (url == null || url!.isEmpty) return placeholder;
+    if (url == null || url!.isEmpty) return fallback ?? placeholder;
     return Image.network(
       url!,
       fit: fit,
       width: double.infinity,
       height: double.infinity,
       loadingBuilder: (_, child, progress) => progress == null ? child : placeholder,
-      errorBuilder: (_, _, _) => placeholder,
+      errorBuilder: (_, _, _) => fallback ?? placeholder,
     );
   }
 }

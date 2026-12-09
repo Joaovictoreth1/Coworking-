@@ -11,6 +11,11 @@ cancelar reservas quando a opção estiver disponível.
 Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
 antes de executar o app.
 
+Quando um local não tem foto ou ela não carrega, a vitrine e os detalhes usam
+uma imagem ilustrativa identificada como tal. Os
+[créditos das imagens](../frontend/src/assets/workspaces/CREDITS.md) listam
+os autores e a licença dos arquivos incluídos no app.
+
 ## Executar
 
 Use o Flutter 3.50.1, a versão da CI. Na raiz do repositório:
