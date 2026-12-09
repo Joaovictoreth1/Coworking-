@@ -23,7 +23,7 @@ export default function SpaceCard({
     onToggleFavorite,
 }: {
     space: Space
-    onToggleFavorite?: (space: Space) => void
+    onToggleFavorite?: (space: Space) => void | Promise<void>
 }) {
     const shownAmenities = space.amenities.slice(0, 3)
     const extra = space.amenities.length - shownAmenities.length
