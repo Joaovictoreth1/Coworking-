@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import AdminDashboard from './AdminDashboard'
@@ -50,4 +50,40 @@ test('distinguishes failed admin queries from empty results', async () => {
     expect(await screen.findByText('Não foi possível carregar as reservas.')).toBeVisible()
     expect(screen.queryByText(/Nenhuma reserva encontrada/)).not.toBeInTheDocument()
     expect(screen.queryByText('Distribuição Geral de Reservas')).not.toBeInTheDocument()
+})
+
+test('returns to an available page after approving the last booking on a filtered page', async () => {
+    const booking = {
+        id: 21, space_name: 'Estúdio', status: 'pending', timezone: 'America/Sao_Paulo',
+        start_time: '2029-06-10T12:00:00+00:00', end_time: '2029-06-10T16:00:00+00:00',
+        duration_hours: 4, total_price: 200, space_id: 1,
+    }
+    let approved = false
+    vi.stubGlobal('fetch', vi.fn().mockImplementation((url: string, init: RequestInit) => {
+        if (init.method === 'PATCH') {
+            approved = true
+            return Promise.resolve(Response.json({ booking: { ...booking, status: 'confirmed' } }))
+        }
+        if (url.endsWith('/admin/metrics')) {
+            return Promise.resolve(Response.json({ total_bookings: 21 }))
+        }
+        const params = new URL(url, 'http://localhost').searchParams
+        const page = Number(params.get('page'))
+        const lastPage = approved && params.get('status') === 'pending' ? 1 : 2
+        return Promise.resolve(Response.json({
+            data: page === 1 ? [{ ...booking, id: 20 }] : page <= lastPage ? [booking] : [],
+            meta: { current_page: page, last_page: lastPage, total: lastPage === 1 ? 20 : 21 },
+        }))
+    }))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<QueryClientProvider client={client}><AdminDashboard /></QueryClientProvider>)
+
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'pending' } })
+    fireEvent.click(await screen.findByRole('button', { name: 'Próxima' }))
+    const lastRow = await screen.findByRole('row', { name: /#21/ })
+    fireEvent.click(within(lastRow).getByRole('button', { name: 'Aprovar' }))
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar à última página' }))
+    expect(await screen.findByRole('row', { name: /#20/ })).toBeVisible()
+    expect(screen.getByRole('combobox')).toHaveValue('pending')
 })
