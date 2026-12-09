@@ -73,7 +73,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Não tem conta? Cadastre-se'), findsOneWidget);
     auth.signIn();
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Meus favoritos'), findsOneWidget);
     expect(api.paths, contains('/favorites'));
