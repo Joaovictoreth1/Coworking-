@@ -32,7 +32,7 @@ class SpaceCoverImage extends StatelessWidget {
       return 'auditorium';
     }
     if (RegExp(
-      r'est[uú]dio|podcast|cabine',
+      r'podcast|grava[cç][aã]o|[aá]udio',
       caseSensitive: false,
     ).hasMatch(space.name)) {
       return 'recording-studio';

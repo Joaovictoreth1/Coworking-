@@ -65,7 +65,7 @@ export function getSpaceIllustration(space: SpaceWithImages): SpaceImage {
     const category = [space.name, ...(space.catalog_details?.types ?? [])].join(' ')
     if (/biblioteca|sala de (leitura|estudos)/i.test(category)) return readingSpace
     if (/audit[oó]rio|eventos/i.test(category)) return eventSpace
-    if (/est[uú]dio|podcast|cabine/i.test(category)) return recordingSpace
+    if (/podcast|grava[cç][aã]o|[aá]udio/i.test(category)) return recordingSpace
     let options = sharedSpaces
     if (/privativ[oa]|private office/i.test(category)) options = privateSpaces
     else if (/hot desk|mesa compartilhada|esta[cç][aã]o de trabalho/i.test(category)) options = deskSpaces

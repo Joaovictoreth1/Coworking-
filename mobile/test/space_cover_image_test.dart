@@ -63,6 +63,10 @@ void main() {
     ('Auditório', 'auditorium'),
     ('Sala de workshop', 'team-table'),
     ('Estúdio de podcast', 'recording-studio'),
+    ('Estúdio de gravação', 'recording-studio'),
+    ('Cabine de áudio', 'recording-studio'),
+    ('Estúdio de fotografia', 'open-office'),
+    ('Cabine de call', 'open-office'),
   ]) {
     testWidgets('matches the illustration to $name', (tester) async {
       await _show(tester, _space(id: 1, name: name));

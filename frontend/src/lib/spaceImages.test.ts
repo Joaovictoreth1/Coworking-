@@ -32,6 +32,10 @@ test.each([
     ['Auditório', 'auditorium'],
     ['Sala de workshop', 'team-table'],
     ['Estúdio de podcast', 'recording-studio'],
+    ['Estúdio de gravação', 'recording-studio'],
+    ['Cabine de áudio', 'recording-studio'],
+    ['Estúdio de fotografia', 'open-office'],
+    ['Cabine de call', 'open-office'],
 ])('selects a responsive illustration for %s', (name, file) => {
     const cover = getSpaceCover({ ...space, name })
     expect(cover.src).toContain(`${file}.webp`)

@@ -6,7 +6,6 @@ import 'package:coworking/screens/space_detail_screen.dart';
 import 'package:coworking/services/api_client.dart';
 import 'package:coworking/services/auth_service.dart';
 import 'package:coworking/services/spaces_service.dart';
-import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
