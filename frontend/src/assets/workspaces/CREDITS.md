@@ -9,6 +9,9 @@ As imagens desta primeira tabela seguem a [Licença Unsplash](https://unsplash.c
 | `open-office.webp` | Adolfo Félix | [Unsplash](https://unsplash.com/photos/PG8NyM_Mcts) |
 | `meeting-room.webp` | Dane Deaner | [Unsplash](https://unsplash.com/photos/_-KLkj7on_c) |
 | `reading-room.webp` | Jim Petkiewicz | [Unsplash](https://unsplash.com/photos/6iZC50eJ7MI) |
+| `studio-desks.webp` | Alesia Kazantceva | [Unsplash](https://unsplash.com/photos/VWcPlbHglYc) |
+| `glass-office.webp` | Nastuh Abootalebi | [Unsplash](https://unsplash.com/photos/yWwob8kwOCk) |
+| `team-table.webp` | Benjamin Child | [Unsplash](https://unsplash.com/photos/GWe0dlVD9e0) |
 
 ## Imagens do catálogo
 

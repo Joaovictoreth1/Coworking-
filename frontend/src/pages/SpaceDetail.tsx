@@ -23,7 +23,7 @@ import { toggleLocalFavorite, useLocalFavorites } from '../lib/localFavorites'
 import { mapLocations } from '../lib/mapLocations'
 import { openingStatus } from '../lib/openingStatus'
 import { href } from '../lib/route'
-import { getSpaceGallery } from '../lib/spaceImages'
+import { getSpaceGallery, getSpaceIllustration } from '../lib/spaceImages'
 import { normalizeSpaceText } from '../lib/spaceSearch'
 import {
     WEEKDAYS,
@@ -88,6 +88,7 @@ export default function SpaceDetail({ id }: { id: number }) {
     const [error, setError] = useState('')
     const [reloadKey, setReloadKey] = useState(0)
     const [active, setActive] = useState(0)
+    const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set())
     const [lightboxOpen, setLightboxOpen] = useState(false)
     const galleryRef = useRef<HTMLDivElement>(null)
     const galleryTriggerRef = useRef<HTMLButtonElement>(null)
@@ -152,8 +153,17 @@ export default function SpaceDetail({ id }: { id: number }) {
     }, [])
 
     const photos = space ? getSpaceGallery(space) : []
-    const current = photos[active] ?? photos[0]
+    const illustration = space ? getSpaceIllustration(space) : undefined
+    const currentPhoto = photos[active] ?? photos[0]
+    const current = illustration && currentPhoto && failedPhotos.has(currentPhoto.src)
+        ? illustration : currentPhoto
     const photoCount = photos.length
+
+    function onPhotoError(src: string) {
+        if (src !== illustration?.src) {
+            setFailedPhotos((previous) => previous.has(src) ? previous : new Set(previous).add(src))
+        }
+    }
 
     const prevPhoto = useCallback(() => {
         if (photoCount < 2) return
@@ -352,13 +362,14 @@ export default function SpaceDetail({ id }: { id: number }) {
                                             width={current.width}
                                             height={current.height}
                                             decoding="async"
+                                            onError={() => onPhotoError(current.src)}
                                             className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.01]"
                                         />
                                     </button>
                                 ) : null}
 
                                 {current?.illustrative && (
-                                    <span className="pointer-events-none absolute right-3 bottom-3 rounded-md bg-slate-950/85 px-2.5 py-1 text-xs font-medium text-white">
+                                    <span className={`pointer-events-none absolute bottom-3 rounded-md bg-slate-950/85 px-2.5 py-1 text-xs font-medium text-white ${photoCount > 1 ? 'left-3' : 'right-3'}`}>
                                         Imagem ilustrativa
                                     </span>
                                 )}
@@ -404,20 +415,21 @@ export default function SpaceDetail({ id }: { id: number }) {
                                                 type="button"
                                                 onClick={() => setActive(index)}
                                                 aria-label={`Ver foto ${index + 1}`}
-                                                aria-current={photo.src === current?.src}
+                                                aria-current={photo.src === currentPhoto?.src}
                                                 className={`block h-16 w-24 overflow-hidden rounded-lg border-2 transition cursor-pointer ${
-                                                    photo.src === current?.src
+                                                    photo.src === currentPhoto?.src
                                                         ? 'border-indigo-500 ring-2 ring-indigo-500/20'
                                                         : 'border-transparent opacity-70 hover:opacity-100'
                                                 }`}
                                             >
                                                 <img
-                                                    src={photo.src}
+                                                    src={failedPhotos.has(photo.src) ? illustration?.src ?? photo.src : photo.src}
                                                     alt=""
                                                     width={96}
                                                     height={64}
                                                     loading="lazy"
                                                     decoding="async"
+                                                    onError={() => onPhotoError(photo.src)}
                                                     className="h-full w-full object-cover"
                                                 />
                                             </button>
@@ -637,6 +649,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                             alt={current.alt}
                             width={current.width}
                             height={current.height}
+                            onError={() => onPhotoError(current.src)}
                             className="max-h-[80vh] w-auto rounded-xl object-contain shadow-2xl"
                         />
                         <figcaption className="text-xs font-medium text-slate-300">

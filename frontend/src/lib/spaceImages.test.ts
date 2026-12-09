@@ -16,6 +16,16 @@ test('picks illustrations that match known meeting and reading spaces', () => {
     expect(getSpaceCover({ ...space, name: 'Biblioteca Municipal' }).alt).toContain('sala de leitura')
 })
 
+test('varies high-resolution illustrations across coworkings and meeting rooms', () => {
+    const covers = [4, 5, 6, 7].map(id => getSpaceCover({ ...space, id }))
+    expect(new Set(covers.map(({ src }) => src)).size).toBe(4)
+    expect(covers[0]).toMatchObject({ width: 1440, height: 900 })
+    expect(covers[3]).toMatchObject({ width: 1440, height: 900 })
+    const meeting = { ...space, name: 'Sala de Reunião' }
+    expect(getSpaceCover(meeting).alt).toContain('sala de reunião')
+    expect(getSpaceCover(meeting).src).not.toBe(getSpaceCover({ ...meeting, id: 2 }).src)
+})
+
 test('keeps actual photos ahead of illustrations, including a cover-only response', () => {
     const real = { ...space, cover_url: '/photos/7' }
     expect(getSpaceGallery(real)).toEqual([expect.objectContaining({ src: '/photos/7', illustrative: false })])

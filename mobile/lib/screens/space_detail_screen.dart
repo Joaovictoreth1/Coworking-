@@ -5,6 +5,7 @@ import '../favorites.dart';
 import '../models/space.dart';
 import '../services/auth_service.dart';
 import '../widgets/common.dart';
+import '../widgets/space_cover_image.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/reviews_section.dart';
 import '../widgets/stars.dart';
@@ -126,12 +127,13 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
         AspectRatio(
           aspectRatio: 16 / 10,
           child: photos.isEmpty
-              ? const NetImage(null)
+              ? SpaceCoverImage(space)
               : PageView.builder(
                   controller: _pageCtrl,
                   itemCount: photos.length,
                   onPageChanged: (i) => setState(() => _photoIndex = i),
-                  itemBuilder: (_, i) => NetImage(photos[i].url),
+                  itemBuilder: (_, i) =>
+                      SpaceCoverImage(space, photoUrl: photos[i].url),
                 ),
         ),
         if (photos.length > 1)
