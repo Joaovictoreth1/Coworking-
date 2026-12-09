@@ -68,13 +68,14 @@ export function StarInput({
                         onClick={() => onChange(n)}
                         onMouseEnter={() => setHover(n)}
                         onKeyDown={(e) => {
-                            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-                                e.preventDefault()
-                                onChange(Math.min(5, (value || 0) + 1))
-                            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-                                e.preventDefault()
-                                onChange(Math.max(1, (value || 2) - 1))
-                            }
+                            const direction = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1
+                                : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+                            if (!direction) return
+                            e.preventDefault()
+                            const group = e.currentTarget.parentElement
+                            const next = (n - 1 + direction + LABELS.length) % LABELS.length
+                            onChange(next + 1)
+                            group?.querySelectorAll('button')[next]?.focus()
                         }}
                         className={`p-0.5 transition disabled:opacity-50 ${
                             n <= shown ? 'text-amber-500' : 'text-slate-300 hover:text-amber-300'
