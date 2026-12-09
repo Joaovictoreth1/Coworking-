@@ -127,6 +127,20 @@ class AuthTest extends TestCase
             ]);
     }
 
+    public function test_public_catalog_requests_do_not_use_the_login_rate_limit(): void
+    {
+        $user = User::factory()->create(['password' => '12345678']);
+
+        for ($i = 0; $i < 10; $i++) {
+            $this->getJson('/api/spaces')->assertOk();
+        }
+
+        $this->postJson('/api/auth/login', [
+            'email' => $user->email,
+            'password' => '12345678',
+        ])->assertOk()->assertJsonStructure(['token']);
+    }
+
     public function test_login_fails_with_invalid_credentials(): void
     {
         User::factory()->create([
