@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
@@ -79,6 +80,9 @@ class ApiClient {
   }
 
   Uri _uri(String path, Map<String, String>? query) {
+    if (kReleaseMode && !isAllowedReleaseApiUrl(Uri.tryParse(apiUrl))) {
+      throw const ApiException('A URL da API deve usar HTTPS fora do emulador.');
+    }
     final uri = Uri.parse('$apiUrl$path');
     return (query == null || query.isEmpty) ? uri : uri.replace(queryParameters: query);
   }
