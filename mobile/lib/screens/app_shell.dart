@@ -7,10 +7,12 @@ import 'admin/spaces_list_screen.dart';
 import 'favorites_screen.dart';
 import 'home_screen.dart';
 import 'login_screen.dart';
+import 'my_bookings_screen.dart';
 
 enum _Tab {
   catalog('Vitrine', Icons.storefront_outlined, Icons.storefront),
   favorites('Favoritos', Icons.favorite_border, Icons.favorite),
+  bookings('Reservas', Icons.event_note_outlined, Icons.event_note),
   profile('Perfil', Icons.person_outline, Icons.person);
 
   const _Tab(this.label, this.icon, this.selectedIcon);
@@ -56,6 +58,24 @@ class _AppShellState extends State<AppShell> {
                   EmptyState(
                     title: 'Seus espaços favoritos',
                     message: 'Entre na sua conta para acessar os espaços que você salvou.',
+                    action: FilledButton(
+                      onPressed: () => _signIn(auth),
+                      child: const Text('Entrar'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+    _Tab.bookings =>
+      auth.isLoggedIn
+          ? MyBookingsScreen(key: ValueKey(auth.token))
+          : Scaffold(
+              appBar: AppBar(title: const Text('Minhas reservas')),
+              body: ListView(
+                children: [
+                  EmptyState(
+                    title: 'Acompanhe suas reservas',
+                    message: 'Entre na sua conta para ver suas reservas.',
                     action: FilledButton(
                       onPressed: () => _signIn(auth),
                       child: const Text('Entrar'),
