@@ -21,10 +21,16 @@ export default function Favorites() {
 
     useEffect(() => {
         let cancelled = false
+        let redirecting = false
         favoritesApi
             .list(page)
             .then((res) => {
                 if (cancelled) return
+                if (page > res.meta.last_page) {
+                    redirecting = true
+                    setPage(res.meta.last_page)
+                    return
+                }
                 setItems(res.data)
                 setMeta(res.meta)
                 setError('')
@@ -34,7 +40,7 @@ export default function Favorites() {
                 setError(err instanceof ApiError ? err.message : 'Não foi possível carregar os favoritos.')
             })
             .finally(() => {
-                if (!cancelled) setLoading(false)
+                if (!cancelled && !redirecting) setLoading(false)
             })
         return () => {
             cancelled = true
@@ -45,7 +51,11 @@ export default function Favorites() {
     const applyFavorite = useCallback((id: number, favorite: boolean) => {
         setItems((list) => list.map((s) => (s.id === id ? { ...s, is_favorite: favorite } : s)))
     }, [])
-    const favorites = useFavoriteToggle(applyFavorite)
+    const reloadAfterRemoval = useCallback(() => {
+        setLoading(true)
+        setReloadKey((key) => key + 1)
+    }, [])
+    const favorites = useFavoriteToggle(applyFavorite, reloadAfterRemoval)
 
     const activeFavorites = useMemo(() => items.filter((s) => s.is_favorite), [items])
     const shown = useMemo(() => {
@@ -190,7 +200,7 @@ export default function Favorites() {
                     <div className="flex gap-2">
                         <button
                             type="button"
-                            disabled={meta.current_page <= 1}
+                            disabled={loading || meta.current_page <= 1}
                             onClick={() => goToPage(meta.current_page - 1)}
                             className={`${secondaryButton} !h-10 !px-3 text-sm`}
                         >
@@ -199,7 +209,7 @@ export default function Favorites() {
                         </button>
                         <button
                             type="button"
-                            disabled={meta.current_page >= meta.last_page}
+                            disabled={loading || meta.current_page >= meta.last_page}
                             onClick={() => goToPage(meta.current_page + 1)}
                             className={`${secondaryButton} !h-10 !px-3 text-sm`}
                         >

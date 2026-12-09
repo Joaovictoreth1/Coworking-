@@ -9,7 +9,10 @@ import { navigate } from './route'
  * `apply` troca o estado na tela (deve ser estável: use useCallback); se a API falhar, desfaz.
  * Visitantes são levados ao login.
  */
-export function useFavoriteToggle(apply: (id: number, favorite: boolean) => void) {
+export function useFavoriteToggle(
+    apply: (id: number, favorite: boolean) => void,
+    onSuccess?: () => void,
+) {
     const { user } = useAuth()
     const [error, setError] = useState('')
 
@@ -31,9 +34,11 @@ export function useFavoriteToggle(apply: (id: number, favorite: boolean) => void
                 setError(
                     err instanceof ApiError ? err.message : 'Não foi possível atualizar os favoritos.',
                 )
+                return
             }
+            onSuccess?.()
         },
-        [user, apply],
+        [user, apply, onSuccess],
     )
 
     return { toggle, error, clearError: () => setError('') }
