@@ -373,7 +373,7 @@ class _PricesCard extends StatelessWidget {
             if (space.isFree) ...[
               Text('Gratuito',
                   style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w600, color: Colors.green.shade800)),
+                      fontWeight: FontWeight.w600, color: theme.colorScheme.tertiary)),
               const SizedBox(height: 8),
               Text(
                 'Entrada livre, sem cobrança. Confira os horários de funcionamento e as regras de uso do local.',
