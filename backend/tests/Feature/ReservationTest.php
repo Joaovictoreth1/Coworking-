@@ -195,6 +195,26 @@ class ReservationTest extends TestCase
         $this->book(User::factory()->create(), $this->hourly('10:00', '11:00', '2026-11-11'))->assertStatus(409);
     }
 
+    public function test_availability_cannot_extend_reservations_past_opening_hours(): void
+    {
+        $this->space->update(['availability' => [
+            ['day' => Carbon::TUESDAY, 'enabled' => true, 'from' => '10:00', 'to' => '20:00'],
+            ['day' => Carbon::SATURDAY, 'enabled' => true, 'from' => '10:00', 'to' => '20:00'],
+        ]]);
+        $url = "/api/spaces/{$this->space->id}/availability";
+        $this->getJson("{$url}?date=2026-11-10")->assertOk()
+            ->assertJsonPath('window', ['from' => '10:00', 'to' => '18:00']);
+        $this->getJson("{$url}?date=2026-11-14")->assertOk()
+            ->assertJsonPath('open', false);
+
+        $user = User::factory()->create();
+        $this->book($user, $this->hourly('17:00', '19:00'))->assertUnprocessable();
+        $this->book($user, ['rate' => 'daily', 'starts_at' => '2026-11-14', 'ends_at' => '2026-11-14'])
+            ->assertUnprocessable();
+        $this->assertDatabaseCount('reservations', 0);
+        $this->book($user, $this->hourly('17:00', '18:00'))->assertCreated();
+    }
+
     public function test_daily_range_over_closed_day_is_rejected(): void
     {
         // 2026-11-13 (sexta) a 2026-11-15 (domingo) inclui dias fechados
