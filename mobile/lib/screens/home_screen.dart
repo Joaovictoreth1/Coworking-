@@ -18,7 +18,8 @@ import 'space_detail_screen.dart';
 /// Vitrine pública: busca, filtros de preço, ordenação e lista de locais.
 class HomeScreen extends StatefulWidget {
   final AuthService auth;
-  const HomeScreen({super.key, required this.auth});
+  final bool active;
+  const HomeScreen({super.key, required this.auth, this.active = true});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -48,6 +49,16 @@ class _HomeScreenState extends State<HomeScreen> {
     _auth.addListener(_onAuthChanged);
     _scroll.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !oldWidget.active) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.active) _load();
+      });
+    }
   }
 
   @override
