@@ -15,6 +15,7 @@ class MyBookingsScreen extends StatefulWidget {
 }
 
 class _MyBookingsScreenState extends State<MyBookingsScreen> {
+  final _searchController = TextEditingController();
   List<Booking> _items = [];
   PageMeta? _meta;
   String? _loadedFor;
@@ -32,6 +33,12 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     });
   }
 
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   Future<void> _load({int page = 1, bool afterCancellation = false}) async {
     if (_busy && !afterCancellation) return;
     final scope = AppScope.of(context);
@@ -43,6 +50,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
         _items = [];
         _meta = null;
         _status = null;
+        _searchController.clear();
         _search = '';
         _revision++;
       }
@@ -166,7 +174,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               padding: const EdgeInsets.all(16),
               children: [
                 TextField(
-                  key: ValueKey(_revision),
+                  controller: _searchController,
                   decoration: const InputDecoration(
                     labelText: 'Buscar reservas carregadas',
                     hintText: 'Espaço, cidade ou voucher',

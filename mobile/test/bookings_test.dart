@@ -2,6 +2,7 @@ import 'package:coworking/app_scope.dart';
 import 'package:coworking/models/booking.dart';
 import 'package:coworking/models/space.dart';
 import 'package:coworking/screens/book_space_screen.dart';
+import 'package:coworking/screens/my_bookings_screen.dart';
 import 'package:coworking/services/api_client.dart';
 import 'package:coworking/services/auth_service.dart';
 import 'package:coworking/services/spaces_service.dart';
@@ -25,6 +26,7 @@ class _BookingApi extends ApiClient {
   _BookingApi() : super(tokenGetter: () => 'session');
 
   bool available = false;
+  List<Map<String, dynamic>> items = [_response];
   final calls = <String>[];
   Map<String, dynamic>? previewBody;
 
@@ -54,8 +56,8 @@ class _BookingApi extends ApiClient {
       case '/bookings':
         expect(query, {'page': '1'});
         return {
-          'data': [_response],
-          'meta': {'total': 1, 'last_page': 1, 'current_page': 1},
+          'data': items,
+          'meta': {'total': items.length, 'last_page': 1, 'current_page': 1},
         };
       case '/bookings/2/cancel':
         expect(body, {'reason': 'Mudança de planos'});
@@ -89,6 +91,45 @@ class _Auth extends AuthService {
 }
 
 void main() {
+  testWidgets('keeps the booking search after scrolling it out of view', (
+    tester,
+  ) async {
+    final api = _BookingApi()
+      ..items = [
+        {..._response, 'id': 30, 'space_name': 'Biblioteca'},
+        for (var i = 0; i < 15; i++)
+          {..._response, 'id': i, 'space_name': 'Sala $i'},
+      ];
+    final auth = _Auth(api);
+    addTearDown(auth.dispose);
+    await tester.pumpWidget(
+      AppScope(
+        auth: auth,
+        spaces: SpacesService(api),
+        child: const MaterialApp(home: MyBookingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final search = find.byType(TextField);
+    final list = find.byType(ListView);
+    await tester.enterText(search, 'Sala');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.text('Biblioteca'), findsNothing);
+
+    await tester.drag(list, const Offset(0, -1100));
+    await tester.pumpAndSettle();
+    expect(search, findsNothing);
+    await tester.drag(list, const Offset(0, 1500));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sala'), findsOneWidget);
+    expect(find.text('Biblioteca'), findsNothing);
+    await tester.enterText(search, '');
+    await tester.pumpAndSettle();
+    expect(find.text('Biblioteca'), findsOneWidget);
+  });
+
   test(
     'booking detail uses the coworking timezone instead of the device timezone',
     () {
