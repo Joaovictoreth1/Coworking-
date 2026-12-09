@@ -71,6 +71,8 @@ class Space {
   final List<DaySchedule> availability;
   final List<String> amenities;
   final bool isActive;
+  final bool bookingEnabled;
+  final String timezone;
   final List<SpacePhoto> photos;
   final String? coverUrl;
 
@@ -99,6 +101,8 @@ class Space {
     required this.availability,
     required this.amenities,
     required this.isActive,
+    this.bookingEnabled = false,
+    this.timezone = 'America/Sao_Paulo',
     required this.photos,
     this.coverUrl,
   });
@@ -134,6 +138,8 @@ class Space {
       availability: schedule(j['availability']),
       amenities: (j['amenities'] as List?)?.map((e) => e.toString()).toList() ?? [],
       isActive: j['is_active'] != false,
+      bookingEnabled: j['booking_enabled'] == true,
+      timezone: (j['timezone'] as String?) ?? 'America/Sao_Paulo',
       photos: (j['photos'] as List?)
               ?.map((e) => SpacePhoto.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -168,9 +174,14 @@ class Space {
         availability: availability,
         amenities: amenities,
         isActive: isActive,
+        bookingEnabled: bookingEnabled,
+        timezone: timezone,
         photos: photos,
         coverUrl: coverUrl,
       );
+
+  bool get supportsBooking => isActive && bookingEnabled &&
+      (isFree || (hourlyPrice ?? 0) > 0 || (dailyPrice ?? 0) > 0);
 }
 
 class PageMeta {

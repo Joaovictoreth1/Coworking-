@@ -12,6 +12,7 @@ import '../widgets/space_card.dart';
 import 'admin/spaces_list_screen.dart';
 import 'favorites_screen.dart';
 import 'login_screen.dart';
+import 'my_bookings_screen.dart';
 import 'space_detail_screen.dart';
 
 /// Vitrine pública: busca, filtros de preço, ordenação e lista de locais.
@@ -176,6 +177,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     switch (v) {
                       case 'favorites':
                         _push(const FavoritesScreen());
+                      case 'bookings':
+                        _push(const MyBookingsScreen());
                       case 'spaces':
                         _push(const SpacesListScreen());
                       case 'logout':
@@ -188,6 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text('Olá, ${user.name.split(' ').first}'),
                     ),
                     const PopupMenuItem(value: 'favorites', child: Text('Meus favoritos')),
+                    const PopupMenuItem(value: 'bookings', child: Text('Minhas reservas')),
                     PopupMenuItem(
                       value: 'spaces',
                       child: Text(user.isAdmin ? 'Gerenciar locais' : 'Meus locais'),

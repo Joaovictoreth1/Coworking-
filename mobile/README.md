@@ -1,7 +1,13 @@
 # Coworking Brasil — aplicativo Flutter
 
 O aplicativo usa a API Laravel para consultar espaços, gerenciar favoritos e
-fazer reservas. Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
+fazer reservas. Nos detalhes de um espaço que aceita reservas, escolha a data
+e o horário no fuso do espaço e consulte a disponibilidade e o preço antes de
+confirmar. Entre na sua conta para confirmar ou abrir **Minhas reservas** no
+menu da conta. Lá, você pode copiar o voucher quando a API disponibilizar um e
+cancelar reservas quando a opção estiver disponível.
+
+Inicie o [backend](../README.md#-como-executar-o-projeto-localmente)
 antes de executar o app.
 
 ## Executar
