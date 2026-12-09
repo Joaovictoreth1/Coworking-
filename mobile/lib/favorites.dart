@@ -31,7 +31,7 @@ Future<String?> toggleFavorite(
     }
     return null;
   } on ApiException catch (e) {
-    apply(space.id, !next);
+    if (context.mounted) apply(space.id, !next);
     return e.message;
   }
 }
