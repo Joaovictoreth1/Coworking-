@@ -28,8 +28,10 @@ Future<void> _show(WidgetTester tester, Space space) async {
 Finder _asset(String file) => find.byWidgetPredicate(
   (widget) =>
       widget is Image &&
-      widget.image is AssetImage &&
-      (widget.image as AssetImage).assetName == 'assets/workspaces/$file.webp',
+      widget.image is ResizeImage &&
+      (widget.image as ResizeImage).imageProvider is AssetImage &&
+      ((widget.image as ResizeImage).imageProvider as AssetImage).assetName ==
+          'assets/workspaces/$file.webp',
 );
 
 void main() {
@@ -55,6 +57,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final (name, asset) in [
+    ('Hot Desk', 'shared-desks'),
+    ('Escritório privativo', 'glass-office'),
+    ('Auditório', 'auditorium'),
+    ('Sala de workshop', 'team-table'),
+    ('Estúdio de podcast', 'recording-studio'),
+    ('Estúdio de gravação', 'recording-studio'),
+    ('Cabine de áudio', 'recording-studio'),
+    ('Estúdio de fotografia', 'open-office'),
+    ('Cabine de call', 'open-office'),
+  ]) {
+    testWidgets('matches the illustration to $name', (tester) async {
+      await _show(tester, _space(id: 1, name: name));
+      await tester.pumpAndSettle();
+      expect(_asset(asset), findsOneWidget);
+    });
+  }
+
   testWidgets(
     'tries the first real photo before showing the illustration on failure',
     (tester) async {
@@ -71,9 +91,16 @@ void main() {
       expect(
         find.byWidgetPredicate(
           (widget) =>
-              widget is Image && widget.image == const NetworkImage(url),
+              widget is Image &&
+              widget.image is ResizeImage &&
+              (widget.image as ResizeImage).imageProvider ==
+                  const NetworkImage(url),
         ),
         findsOneWidget,
+      );
+      expect(
+        tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+        0,
       );
       expect(find.text('Imagem ilustrativa'), findsNothing);
 

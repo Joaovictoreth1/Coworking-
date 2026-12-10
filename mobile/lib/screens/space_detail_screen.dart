@@ -20,6 +20,7 @@ class SpaceDetailScreen extends StatefulWidget {
 }
 
 class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
+  static const _galleryInset = 16.0;
   final _reviewsKey = GlobalKey();
   Space? _space;
   bool _loading = true;
@@ -111,30 +112,81 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
                 ])
               : space == null
                   ? const SizedBox()
-                  : _buildContent(space),
+                  : LayoutBuilder(
+                      builder: (_, constraints) =>
+                          _buildContent(space, constraints.maxWidth),
+                    ),
     );
   }
 
-  Widget _buildContent(Space space) {
+  Widget _buildContent(Space space, double width) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final photos = space.photos;
+    final galleryCacheWidth =
+        ((width - 2 * _galleryInset) * MediaQuery.devicePixelRatioOf(context))
+            .ceil()
+            .clamp(1, 1440);
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 32),
       children: [
         // Galeria
-        AspectRatio(
-          aspectRatio: 16 / 10,
-          child: photos.isEmpty
-              ? SpaceCoverImage(space)
-              : PageView.builder(
-                  controller: _pageCtrl,
-                  itemCount: photos.length,
-                  onPageChanged: (i) => setState(() => _photoIndex = i),
-                  itemBuilder: (_, i) =>
-                      SpaceCoverImage(space, photoUrl: photos[i].url),
-                ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(_galleryInset, 8, _galleryInset, 0),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (photos.isEmpty)
+                    SpaceCoverImage(space, gradient: true)
+                  else
+                    PageView.builder(
+                      controller: _pageCtrl,
+                      itemCount: photos.length,
+                      onPageChanged: (i) => setState(() => _photoIndex = i),
+                      itemBuilder: (_, i) => SpaceCoverImage(
+                        space,
+                        photoUrl: photos[i].url,
+                        networkCacheWidth: galleryCacheWidth,
+                        gradient: true,
+                      ),
+                    ),
+                  if (photos.length > 1)
+                    PositionedDirectional(
+                      start: 10,
+                      bottom: 10,
+                      child: Semantics(
+                        label: 'Foto ${_photoIndex + 1} de ${photos.length}',
+                        excludeSemantics: true,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: const Color(0xD9141828),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            child: Text(
+                              '${_photoIndex + 1} / ${photos.length}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
         ),
         if (photos.length > 1)
           SizedBox(
@@ -144,21 +196,35 @@ class _SpaceDetailScreenState extends State<SpaceDetailScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               itemCount: photos.length,
               separatorBuilder: (context, index) => const SizedBox(width: 8),
-              itemBuilder: (_, i) => GestureDetector(
-                onTap: () => _goToPhoto(i),
-                child: Container(
-                  width: 72,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(
-                      width: 2,
-                      color: i == _photoIndex ? theme.colorScheme.primary : Colors.transparent,
+              itemBuilder: (_, i) => Semantics(
+                button: true,
+                selected: i == _photoIndex,
+                label: 'Ver foto ${i + 1}',
+                child: GestureDetector(
+                  onTap: () => _goToPhoto(i),
+                  child: Container(
+                    width: 72,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(
+                        width: 2,
+                        color: i == _photoIndex
+                            ? theme.colorScheme.primary
+                            : Colors.transparent,
+                      ),
                     ),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: Opacity(
-                        opacity: i == _photoIndex ? 1 : 0.7, child: NetImage(photos[i].url)),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: Opacity(
+                        opacity: i == _photoIndex ? 1 : 0.7,
+                        child: SpaceCoverImage(
+                          space,
+                          photoUrl: photos[i].url,
+                          networkCacheWidth: galleryCacheWidth,
+                          showIllustrationLabel: false,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

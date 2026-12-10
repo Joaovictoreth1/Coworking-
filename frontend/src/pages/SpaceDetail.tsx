@@ -16,6 +16,7 @@ import Reviews from '../components/Reviews'
 import { Skeleton } from '../components/Skeleton'
 import SpaceMap from '../components/SpaceMap'
 import { Stars } from '../components/StarRating'
+import WorkspaceImage from '../components/WorkspaceImage'
 import { ApiError } from '../lib/api'
 import { catalogHash, catalogQueryKey, emptyCatalogFilters, loadCatalog } from '../lib/catalogDiscovery'
 import { useFavoriteToggle } from '../lib/favorites'
@@ -347,7 +348,7 @@ export default function SpaceDetail({ id }: { id: number }) {
 
                         {/* Galeria de fotos com navegação e lightbox */}
                         <div>
-                            <div className="group relative grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-500">
+                            <div className="group relative grid aspect-video place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-slate-500 sm:aspect-[16/10]">
                                 {current ? (
                                     <button
                                         ref={galleryTriggerRef}
@@ -356,18 +357,16 @@ export default function SpaceDetail({ id }: { id: number }) {
                                         aria-label="Ampliar foto em tela cheia"
                                         className="absolute inset-0 h-full w-full cursor-zoom-in focus-visible:outline-offset-[-4px]"
                                     >
-                                        <img
-                                            src={current.src}
-                                            alt={current.alt}
-                                            width={current.width}
-                                            height={current.height}
-                                            decoding="async"
+                                        <WorkspaceImage
+                                            image={current}
+                                            sizes="(min-width: 1024px) 800px, 100vw"
                                             onError={() => onPhotoError(current.src)}
-                                            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.01]"
+                                            className="h-full w-full object-cover motion-safe:transition-[opacity,transform] motion-safe:duration-300 motion-safe:group-hover:scale-[1.01]"
                                         />
                                     </button>
                                 ) : null}
 
+                                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-slate-950/60 to-transparent" />
                                 {current?.illustrative && (
                                     <span className={`pointer-events-none absolute bottom-3 rounded-md bg-slate-950/85 px-2.5 py-1 text-xs font-medium text-white ${photoCount > 1 ? 'left-3' : 'right-3'}`}>
                                         Imagem ilustrativa
@@ -392,7 +391,7 @@ export default function SpaceDetail({ id }: { id: number }) {
                                         >
                                             <ChevronRightIcon className="h-5 w-5" />
                                         </button>
-                                        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-slate-900/75 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-xs">
+                                        <span role="status" aria-label={`Foto ${active + 1} de ${photoCount}`} className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-medium tabular-nums text-white">
                                             {active + 1} / {photoCount}
                                         </span>
                                     </>
@@ -416,21 +415,19 @@ export default function SpaceDetail({ id }: { id: number }) {
                                                 onClick={() => setActive(index)}
                                                 aria-label={`Ver foto ${index + 1}`}
                                                 aria-current={photo.src === currentPhoto?.src}
-                                                className={`block h-16 w-24 overflow-hidden rounded-lg border-2 transition cursor-pointer ${
+                                                className={`relative block h-16 w-24 overflow-hidden rounded-lg border-2 transition cursor-pointer ${
                                                     photo.src === currentPhoto?.src
                                                         ? 'border-indigo-500 ring-2 ring-indigo-500/20'
                                                         : 'border-transparent opacity-70 hover:opacity-100'
                                                 }`}
                                             >
-                                                <img
-                                                    src={failedPhotos.has(photo.src) ? illustration?.src ?? photo.src : photo.src}
-                                                    alt=""
-                                                    width={96}
-                                                    height={64}
+                                                <WorkspaceImage
+                                                    image={failedPhotos.has(photo.src) ? illustration ?? photo : photo}
+                                                    decorative
+                                                    sizes="96px"
                                                     loading="lazy"
-                                                    decoding="async"
                                                     onError={() => onPhotoError(photo.src)}
-                                                    className="h-full w-full object-cover"
+                                                    className="h-full w-full object-cover motion-safe:transition-opacity"
                                                 />
                                             </button>
                                         </li>
@@ -646,6 +643,8 @@ export default function SpaceDetail({ id }: { id: number }) {
                     <figure className="flex max-h-[85vh] max-w-5xl flex-col items-center gap-3">
                         <img
                             src={current.src}
+                            srcSet={current.srcSet}
+                            sizes={current.srcSet ? '(min-width: 1280px) 1152px, 90vw' : undefined}
                             alt={current.alt}
                             width={current.width}
                             height={current.height}

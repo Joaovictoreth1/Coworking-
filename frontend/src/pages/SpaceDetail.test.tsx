@@ -65,11 +65,13 @@ test('replaces a broken gallery picture but keeps the other real photos', async 
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     render(<AuthProvider><QueryClientProvider client={client}><SpaceDetail id={1} /></QueryClientProvider></AuthProvider>)
     const photo = await screen.findByRole('img', { name: /foto 1/i })
+    expect(screen.getByRole('status', { name: 'Foto 1 de 2' })).toHaveTextContent('1 / 2')
     fireEvent.error(photo)
     expect(screen.getByRole('img', { name: /^Imagem ilustrativa:/ })).not.toHaveAttribute('src', '/broken.jpg')
     expect(screen.getByText('Imagem ilustrativa')).toBeVisible()
 
     fireEvent.click(screen.getByRole('button', { name: 'Próxima foto' }))
     expect(screen.getByRole('img', { name: /foto 2/i })).toHaveAttribute('src', '/available.jpg')
+    expect(screen.getByRole('status', { name: 'Foto 2 de 2' })).toHaveTextContent('2 / 2')
     expect(screen.queryByText('Imagem ilustrativa')).not.toBeInTheDocument()
 })

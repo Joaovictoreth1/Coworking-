@@ -11,6 +11,7 @@ import {
 } from '../lib/spaces'
 import FavoriteButton from './FavoriteButton'
 import { MapPinIcon, StarIcon, UserIcon } from './icons'
+import WorkspaceImage from './WorkspaceImage'
 
 function getTodayHours(schedule: DaySchedule[]): string | null {
     const today = new Date().getDay()
@@ -41,15 +42,12 @@ export default function SpaceCard({
                 className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs hover:border-indigo-300 hover:shadow-lg motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-1"
             >
                 <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-slate-100 text-slate-500">
-                    <img
-                        src={cover.src}
-                        alt={cover.alt}
-                        width={cover.width}
-                        height={cover.height}
+                    <WorkspaceImage
+                        image={cover}
+                        sizes="(min-width: 1536px) 250px, (min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         loading="lazy"
-                        decoding="async"
                         onError={cover.src === primaryCover.src ? () => setFailedSrc(primaryCover.src) : undefined}
-                        className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                        className="absolute inset-0 h-full w-full object-cover motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     />
                     {cover.illustrative && (
                         <span className="pointer-events-none absolute right-2.5 bottom-2.5 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-white">
