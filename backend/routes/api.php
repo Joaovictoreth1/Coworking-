@@ -20,6 +20,7 @@ Route::prefix('auth')->group(function () {
 
     Route::middleware('auth.token')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
+        Route::post('password', [AuthController::class, 'changePassword'])->middleware('throttle:6,1,change-password');
         Route::post('logout', [AuthController::class, 'logout']);
     });
 });

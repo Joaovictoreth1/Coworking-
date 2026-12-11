@@ -9,6 +9,7 @@ import AdminDashboard from './pages/admin/AdminDashboard'
 import Favorites from './pages/Favorites'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import Profile from './pages/Profile'
 import MyBookings from './pages/MyBookings'
 import Register from './pages/Register'
 import SpaceDetail from './pages/SpaceDetail'
@@ -22,12 +23,12 @@ function AppContent() {
 
     const isAuthRoute = route === 'login' || route === 'register'
     const isAdminRoute = ADMIN_ROUTES.includes(route)
-    const isPrivateRoute = isAdminRoute || route === 'favorites' || route === 'my-bookings'
+    const isPrivateRoute = isAdminRoute || route === 'favorites' || route === 'my-bookings' || route === 'profile'
 
     useEffect(() => {
         if (loading) return
         // Logou/cadastrou? Sai das telas de autenticação e cai na home ou painel.
-        if (user && isAuthRoute) navigate('home')
+        if (user && isAuthRoute) navigate(user.is_admin ? 'admin-dashboard' : 'home')
         // Rotas protegidas exigem login
         if (!user && isPrivateRoute) navigate('login')
         // Rotas exclusivas de admin bloqueiam usuários comuns
@@ -52,6 +53,7 @@ function AppContent() {
 
     if (route === 'favorites') return user ? <Favorites /> : null
     if (route === 'my-bookings') return user ? <MyBookings /> : null
+    if (route === 'profile') return user ? <Profile /> : null
 
     if (isAdminRoute) {
         if (!user) return null

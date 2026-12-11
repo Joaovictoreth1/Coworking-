@@ -2,7 +2,7 @@
 export default function Logo({ className = 'h-9 w-9' }: { className?: string }) {
     return (
         <span
-            className={`inline-grid shrink-0 place-items-center rounded-md bg-indigo-500 text-white ${className}`}
+            className={`inline-grid shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm shadow-indigo-500/30 ${className}`}
             aria-hidden="true"
         >
             <svg

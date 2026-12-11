@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
@@ -46,6 +47,29 @@ class AuthController extends Controller
         return response()->json([
             'user' => new UserResource($request->user())
         ]);
+    }
+
+    public function changePassword(ChangePasswordRequest $request): JsonResponse
+    {
+        $user = $request->user();
+
+        if (! Hash::check($request->input('current_password'), $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['A senha atual está incorreta.'],
+            ]);
+        }
+
+        // O cast "hashed" do modelo faz o hash da nova senha.
+        $user->password = $request->input('password');
+        $user->save();
+
+        // Encerra as outras sessões (outros dispositivos); a atual continua ativa.
+        $current = $request->attributes->get('api_token');
+        $user->apiTokens()
+            ->when($current, fn ($q) => $q->where('id', '!=', $current->id))
+            ->delete();
+
+        return response()->json(['message' => 'Senha alterada com sucesso.']);
     }
 
     public function logout(Request $request): JsonResponse

@@ -6,13 +6,13 @@ import Logo from './Logo'
 function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
     return (
         <nav aria-label={title}>
-            <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+            <h2 className="text-sm font-semibold text-white">{title}</h2>
             <ul className="mt-3 space-y-2">
                 {links.map((link) => (
                     <li key={link.href}>
                         <a
                             href={link.href}
-                            className="text-sm text-slate-600 transition hover:text-slate-900"
+                            className="text-sm text-slate-400 transition hover:text-white"
                         >
                             {link.label}
                         </a>
@@ -25,24 +25,24 @@ function FooterColumn({ title, links }: { title: string; links: NavLink[] }) {
 
 export default function ComponentFooter() {
     return (
-        <footer className="border-t border-slate-200 bg-slate-50">
+        <footer className="border-t border-slate-800 bg-slate-900">
             <Container className="py-10">
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
                     <div className="sm:col-span-2 lg:col-span-1">
                         <a href={href('home')} className="inline-flex items-center gap-2.5">
                             <Logo className="h-8 w-8" />
-                            <span className="font-display text-lg font-semibold tracking-tight text-slate-900">
+                            <span className="font-display text-lg font-semibold tracking-tight text-white">
                                 {APP_NAME}
                             </span>
                         </a>
-                        <p className="mt-3 max-w-xs text-sm text-slate-600">
-                            Um ponto de partida limpo para o seu projeto.
+                        <p className="mt-3 max-w-xs text-sm text-slate-400">
+                            Reserve coworkings, salas de reunião e espaços de trabalho por hora, dia ou mês — sem burocracia.
                         </p>
                     </div>
                     <FooterColumn title="Navegação" links={NAV_LINKS} />
                     <FooterColumn title={NAV_DROPDOWN.label} links={NAV_DROPDOWN.items} />
                 </div>
-                <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500">
+                <p className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-500">
                     © {new Date().getFullYear()} {APP_NAME}. Todos os direitos reservados.
                 </p>
             </Container>

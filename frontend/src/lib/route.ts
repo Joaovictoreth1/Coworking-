@@ -11,6 +11,7 @@ export type Route =
     | 'favorites'
     | 'my-bookings'
     | 'admin-dashboard'
+    | 'profile'
 
 type StaticRoute = Exclude<Route, 'space-edit' | 'space-detail'>
 
@@ -18,14 +19,15 @@ const PATHS: Record<StaticRoute, string> = {
     home: '#/',
     login: '#/login',
     register: '#/cadastro',
-    spaces: '#/admin/locais',
-    'space-new': '#/admin/locais/novo',
+    spaces: '#/adm/locais',
+    'space-new': '#/adm/locais/novo',
     favorites: '#/favoritos',
     'my-bookings': '#/minhas-reservas',
-    'admin-dashboard': '#/admin/dashboard',
+    'admin-dashboard': '#/adm',
+    profile: '#/perfil',
 }
 
-const EDIT_PATH = /^#\/admin\/locais\/(\d+)\/editar$/
+const EDIT_PATH = /^#\/adm\/locais\/(\d+)\/editar$/
 const DETAIL_PATH = /^#\/locais\/(\d+)$/
 
 function parseId(hash: string): number | null {
@@ -41,6 +43,7 @@ function parse(hash: string): Route {
     if (hash === PATHS.favorites) return 'favorites'
     if (hash === PATHS['my-bookings']) return 'my-bookings'
     if (hash === PATHS['admin-dashboard']) return 'admin-dashboard'
+    if (hash === PATHS.profile) return 'profile'
     if (EDIT_PATH.test(hash)) return 'space-edit'
     if (DETAIL_PATH.test(hash)) return 'space-detail'
     return 'home'
@@ -55,7 +58,7 @@ export function useRoute(): Route {
     return useSyncExternalStore(subscribe, () => parse(window.location.hash))
 }
 
-/** Id das rotas com parâmetro (#/locais/12 e #/admin/locais/12/editar), ou null nas outras. */
+/** Id das rotas com parâmetro (#/locais/12 e #/adm/locais/12/editar), ou null nas outras. */
 export function useRouteId(): number | null {
     return useSyncExternalStore(subscribe, () => parseId(window.location.hash))
 }
@@ -66,7 +69,7 @@ export function href(
 ): string {
     const id = typeof param === 'number' ? param : param?.id
 
-    if (route === 'space-edit') return `#/admin/locais/${id}/editar`
+    if (route === 'space-edit') return `#/adm/locais/${id}/editar`
     if (route === 'space-detail' || route === 'space') return `#/locais/${id}`
     if (route === 'admin_spaces') return PATHS.spaces
     if (route === 'admin_space_new') return PATHS['space-new']

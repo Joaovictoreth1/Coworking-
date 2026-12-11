@@ -84,6 +84,11 @@ export const authApi = {
 
     me: (token: string) => request<{ user: User }>('/auth/me', { token }),
 
+    changePassword: (
+        token: string,
+        data: { current_password: string; password: string; password_confirmation: string },
+    ) => request<{ message: string }>('/auth/password', { method: 'POST', token, body: data }),
+
     logout: (token: string) =>
         request<{ message: string }>('/auth/logout', { method: 'POST', token }),
 }
