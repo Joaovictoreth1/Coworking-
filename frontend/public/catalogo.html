@@ -707,6 +707,7 @@
     .pin { display: grid; place-items: center; background: #236348; color: #fff; border: 2px solid #fff; border-radius: 50%; font-weight: 800; box-shadow: 0 2px 5px #0006; }
     .map-popup { display: grid; gap: .3rem; max-height: 12rem; overflow: auto; }
     .footer { padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); font-size: .92rem; }
+    #conteudo:not([data-ready]) + .footer { display: none; }
     #toast { position: fixed; z-index: 1000; inset: auto 1rem 1rem auto; max-width: min(95vw, 28rem); }
     #toast:not(:empty) { border: 1px solid var(--line); background: var(--surface); border-radius: .7rem; padding: .7rem 1rem; box-shadow: var(--shadow); }
     details summary { cursor: pointer; font-weight: 750; }
@@ -730,6 +731,7 @@
       .card:hover img { transform: none; }
     }
   </style>
+  <noscript><style>#conteudo:not([data-ready]) + .footer { display: block; }</style></noscript>
 </head>
 <body>
   <a class="button skip" href="#conteudo">Pular para o conteúdo</a>
@@ -5648,7 +5650,8 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
     const safeURL = value => URL.canParse(value) && new URL(value).protocol === "https:" ? value : "";
-    const images = JSON.parse($("#photo-data").textContent);
+    const photoData = $("#photo-data");
+    const images = photoData ? JSON.parse(photoData.textContent) : null;
     const networks = [
       ["Teia", /^teia\b/], ["GoWork", /^gowork\b/], ["Regus / IWG", /^(regus|iwg)\b/],
       ["Spaces", /^spaces\b/], ["WeWork", /^wework\b/], ["Eureka", /^eureka\b/],
@@ -5746,9 +5749,10 @@
     }
     function photo(venue, { eager = false, label = true } = {}) {
       const credit = venue.catalog_details?.photo;
-      const source = images[credit?.file];
+      const source = images ? images[credit?.file] && "data:image/webp;base64," + images[credit.file]
+        : credit?.file && "./catalogo-fotos/" + encodeURIComponent(credit.file);
       if (!source) return '<div class="photo muted">Foto indisponível</div>';
-      return `<figure class="photo detail-photo"><img src="data:image/webp;base64,${source}"
+      return `<figure class="photo detail-photo"><img src="${source}"${eager ? ' fetchpriority="high"' : ""}
         width="600" height="375" loading="${eager ? "eager" : "lazy"}" decoding="async" alt="${escape(credit.alt || "")}">
         ${credit.illustrative && label ? "<figcaption>Imagem ilustrativa</figcaption>" : ""}</figure>`;
     }
@@ -6323,6 +6327,7 @@
         reservar: () => bookingPage(params), "minhas-reservas": bookingList, faq, sobre: about
       };
       root.innerHTML = (Object.hasOwn(views, name) ? views[name] : notFound)();
+      root.dataset.ready = "";
       const title = $("h1", root);
       document.title = title.textContent + " · Coworking Brasil";
       updateNavigation();
