@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -28,23 +28,23 @@
     /* Tema, layout e navegação */
     :root {
       color-scheme: light;
-      --bg: #f1f5f9; --surface: #fff; --text: #0f172a; --muted: #475569;
-      --line: #cbd5e1; --accent: #4338ca; --on-accent: #fff; --soft: #e0e7ff;
-      --hero: #24205b; --hero-end: #4338ca; --shadow: #0f172a22;
+      --bg: #f6f4ec; --surface: #fffdf6; --text: #18372c; --muted: #44594e;
+      --line: #c1cbbd; --accent: #236348; --on-accent: #fff; --soft: #e3eee3;
+      --hero: #0d2c21; --shadow: #13362922;
       font: 100%/1.5 system-ui, sans-serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0f172a; --surface: #18233b; --text: #f1f5f9; --muted: #cbd5e1;
-      --line: #475569; --accent: #c7d2fe; --on-accent: #172554; --soft: #2d3a60;
-      --hero: #1e1b4b; --hero-end: #3730a3; --shadow: #0005;
+      --bg: #10271f; --surface: #19382d; --text: #f8f3e5; --muted: #ccd9cc;
+      --line: #577669; --accent: #b9e2c7; --on-accent: #10271f; --soft: #294c3d;
+      --shadow: #0005;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --bg: #0f172a; --surface: #18233b; --text: #f1f5f9; --muted: #cbd5e1;
-        --line: #475569; --accent: #c7d2fe; --on-accent: #172554; --soft: #2d3a60;
-        --hero: #1e1b4b; --hero-end: #3730a3; --shadow: #0005;
+        --bg: #10271f; --surface: #19382d; --text: #f8f3e5; --muted: #ccd9cc;
+        --line: #577669; --accent: #b9e2c7; --on-accent: #10271f; --soft: #294c3d;
+        --shadow: #0005;
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -63,17 +63,22 @@
     .skip:focus { transform: none; }
     .hero {
       padding: 1.25rem 0 4rem; color: #fff;
-      background: linear-gradient(130deg, var(--hero), var(--hero-end));
+      background:
+        radial-gradient(ellipse at 90% 0%, #2b513c, transparent 55%),
+        repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 3rem),
+        var(--hero);
     }
     .hero :focus-visible { outline-color: #fff; }
     .top, .checks, .actions {
       display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
     }
     .top { justify-content: space-between; margin-bottom: clamp(1.5rem, 5vw, 3.5rem); }
-    .brand { font-weight: 800; }
-    .eyebrow { color: #e0e7ff; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    h1 { font-size: clamp(1.9rem, 6vw, 3.5rem); line-height: 1.1; margin: .25rem 0 .75rem; }
-    .hero p:last-child { max-width: 55ch; color: #e0e7ff; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.25rem Georgia, serif; }
+    .brand::before { content: ""; inline-size: 1.15rem; block-size: 1.15rem; border: 2px solid #ffd49c; border-radius: .15rem; box-shadow: inset 0 -.35rem #ffd49c; }
+    .eyebrow { color: #ffd49c; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
+    h1 { max-width: 20ch; font-size: clamp(2.25rem, 6vw, 4.75rem); font-weight: 500; line-height: 1; letter-spacing: -.045em; margin: .5rem 0 1rem; text-wrap: balance; }
+    .hero p:last-child { max-width: 55ch; color: #e0e9db; }
     .control {
       display: inline-flex; justify-content: center; align-items: center; min-height: 2.75rem;
       padding: .45rem .85rem; border: 1px solid var(--line); border-radius: .6rem;
@@ -182,6 +187,7 @@
         <label><input id="saved" type="checkbox"> Favoritos</label>
         <button class="control" type="button" id="clear">Limpar filtros</button>
       </div>
+      <button type="submit" hidden>Aplicar filtros</button>
     </form>
     <p id="count" role="status"></p>
     <div id="list" class="grid"></div>
@@ -194,7 +200,7 @@
   </main>
   <dialog id="detail" aria-labelledby="detail-name">
     <div class="dialog-top">
-      <div><h2 id="detail-name"></h2><p id="detail-city" class="muted"></p></div>
+      <div><h2 id="detail-name">Detalhes do espaço</h2><p id="detail-city" class="muted"></p></div>
       <button class="control" type="button" id="close" autofocus>Fechar</button>
     </div>
     <div id="detail-photo"></div>
@@ -202,8 +208,8 @@
       <p id="detail-address"></p>
       <p><span id="detail-badge" class="badge"></span></p>
       <div class="actions">
-        <a class="control primary" id="directions" target="_blank" rel="noopener">Como chegar</a>
-        <a class="control" id="source" target="_blank" rel="noopener">Site oficial</a>
+        <a class="control primary" id="directions" hidden>Como chegar</a>
+        <a class="control" id="source" hidden>Site oficial</a>
         <button class="control favorite" type="button" id="detail-save" aria-pressed="false">Salvar</button>
         <button class="control" type="button" id="share">Compartilhar</button>
       </div>
@@ -477,6 +483,11 @@
 
     // Ficha modal, navegação por teclado e compartilhamento.
     const dialog = $("detail");
+    function setExternalLink(link, url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
     function openDetail(venue, trigger, writeHash = true) {
       current = venue;
       opener = trigger;
@@ -487,14 +498,14 @@
       $("detail-photo").replaceChildren(photoFor(venue, false));
       $("source").hidden = !venue.source;
       if (venue.source) {
-        $("source").href = venue.source;
+        setExternalLink($("source"), venue.source);
         $("source").textContent = new URL(venue.source).hostname.includes("openstreetmap.org") ? "Ver fonte" : "Ver site";
       }
       $("directions").hidden = !venue.address;
       const maps = new URL("https://www.google.com/maps/search/");
       maps.searchParams.set("api", "1");
       maps.searchParams.set("query", [venue.address, venue.city, "SP, Brasil"].filter(Boolean).join(", "));
-      $("directions").href = maps.href;
+      setExternalLink($("directions"), maps.href);
       $("share-link").hidden = true;
       $("share-feedback").textContent = "";
       favoriteState($("detail-save"), venue);
