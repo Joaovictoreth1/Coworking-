@@ -4,11 +4,33 @@ export const API_URL: string =
     import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
 const TOKEN_KEY = 'auth_token'
+let memoryToken: string | null = null
+let storageUnavailable = false
 
 export const tokenStorage = {
-    get: () => localStorage.getItem(TOKEN_KEY),
-    set: (token: string) => localStorage.setItem(TOKEN_KEY, token),
-    clear: () => localStorage.removeItem(TOKEN_KEY),
+    get: () => {
+        if (!storageUnavailable) {
+            try {
+                memoryToken = localStorage.getItem(TOKEN_KEY)
+            } catch {
+                storageUnavailable = true
+            }
+        }
+        return memoryToken
+    },
+    set: (token: string) => storeToken(token),
+    clear: () => storeToken(null),
+}
+
+function storeToken(token: string | null) {
+    memoryToken = token
+    try {
+        if (token === null) localStorage.removeItem(TOKEN_KEY)
+        else localStorage.setItem(TOKEN_KEY, token)
+        storageUnavailable = false
+    } catch {
+        storageUnavailable = true
+    }
 }
 
 export interface User {
