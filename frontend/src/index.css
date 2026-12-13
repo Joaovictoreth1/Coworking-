@@ -1,9 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --color-slate-50: #f6f4ec;
+    --color-indigo-50: #eef6ee;
+    --color-indigo-100: #dfeee2;
+    --color-indigo-200: #c5e3cf;
+    --color-indigo-300: #a4cdb3;
+    --color-indigo-400: #69a284;
+    --color-indigo-500: #307357;
+    --color-indigo-600: #236348;
+    --color-indigo-700: #1a533c;
+    --color-indigo-800: #164632;
+    --color-indigo-900: #123b2c;
+    --color-indigo-950: #0d2c21;
 
     --animate-pop: pop 140ms ease-out;
     @keyframes pop {
@@ -37,18 +48,80 @@
 
 @utility bg-grid {
     background-image:
-        linear-gradient(to right, rgb(79 70 229 / 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgb(79 70 229 / 0.08) 1px, transparent 1px);
+        linear-gradient(to right, rgb(35 99 72 / 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(35 99 72 / 0.08) 1px, transparent 1px);
     background-size: 32px 32px;
+}
+
+.catalog-hero {
+    display: grid;
+    grid-template-areas: 'copy photo';
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    background: var(--color-indigo-950);
+    color: #fff9ed;
+    border-radius: 1.25rem;
+    isolation: isolate;
+}
+
+.catalog-hero-content {
+    grid-area: copy;
+    padding: clamp(1.25rem, 3.5vw, 3.25rem);
+    align-self: center;
+    min-width: 0;
+}
+
+.catalog-hero h1 {
+    margin-block-start: .7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 4.3vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.catalog-kicker {
+    color: #ffd49c;
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.catalog-intro { margin-block-start: .9rem; color: #e0e9db; max-width: 52ch; }
+.catalog-notice { color: #fff2dc; border-inline-start: 2px solid #ffd49c; padding-inline-start: .75rem; font-size: .875rem; }
+.catalog-hero :focus-visible { outline-color: #ffd49c; }
+.catalog-results-title { font: 500 clamp(1.75rem, 3.1vw, 2.65rem)/1.1 var(--font-display); letter-spacing: -.03em; }
+
+.catalog-hero-photo {
+    grid-area: photo;
+    position: relative;
+    min-height: 20rem;
+    margin: .65rem .65rem .65rem 0;
+    overflow: hidden;
+    border-radius: .85rem;
+    background: var(--color-indigo-800);
+}
+
+.catalog-hero-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.catalog-hero-photo figcaption {
+    position: absolute;
+    inset: auto .65rem .65rem auto;
+    background: var(--color-indigo-950);
+    color: #fff9ed;
+    padding: .3rem .65rem;
+    border-radius: .35rem;
+    font-size: .7rem;
+}
+
+@media (max-width: 47.99rem) {
+    .catalog-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'photo'; }
+    .catalog-hero-photo { min-height: 0; aspect-ratio: 16 / 8; margin: 0 .65rem .65rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .page-enter {
         animation: page-fade-in 220ms ease-out;
-    }
-
-    .catalog-hero-enter {
-        animation: catalog-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .catalog-card[data-revealed] {
