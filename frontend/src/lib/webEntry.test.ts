@@ -20,10 +20,11 @@ describe('Vite web entry', () => {
         )
     })
 
-    it('links to the HTML catalog from the no-JavaScript message at the configured base path', () => {
+    it('does not link the no-JavaScript message to catalogs that also need JavaScript', () => {
         const document = new DOMParser().parseFromString(html, 'text/html')
 
-        expect(document.querySelector('body noscript a')?.getAttribute('href')).toBe('%BASE_URL%catalogo.html')
+        expect(document.querySelector('body noscript')).not.toBeNull()
+        expect(document.querySelector('body noscript a')).toBeNull()
     })
 
     it.each(['', '#espaco=', '#q=wework', '#/locais/12', '#/?q=wework&espaco=other'])(
