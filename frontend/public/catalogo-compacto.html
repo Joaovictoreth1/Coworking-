@@ -110,7 +110,6 @@
     .card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: .9rem; overflow: hidden; transition: transform .2s, box-shadow .2s;
-      animation: reveal .35s ease-out both; animation-delay: var(--delay, 0ms);
     }
     .card-body, .dialog-body { padding: 1rem; }
     .card h2 { font-size: 1.1rem; }
@@ -118,11 +117,6 @@
     .photo {
       position: relative; aspect-ratio: 16 / 9; overflow: hidden;
       display: grid; place-items: center; background: var(--soft); color: var(--text);
-    }
-    .photo[data-state="loading"]::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(110deg, transparent 25%, var(--surface) 50%, transparent 75%);
-      background-size: 220% 100%; animation: shimmer 1.5s linear infinite;
     }
     .photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .25s; }
     .photo[data-state="loading"] img { opacity: 0; }
@@ -143,8 +137,6 @@
     #share-link { margin-top: .65rem; }
     #share-feedback { min-height: 1.5em; }
     footer { margin-top: 2.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(.5rem); } }
-    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
     @media (any-hover: hover) {
       .card:hover { transform: translateY(-.2rem); box-shadow: 0 .6rem 1.25rem var(--shadow); }
       .card:hover img { transform: scale(1.04); }
@@ -406,6 +398,7 @@
       const image = element("img");
       const label = element("span", "credit", "Imagem ilustrativa");
       image.alt = "";
+      image.decoding = "async";
       label.hidden = fallback.hidden = true;
       box.dataset.state = "loading";
       if (lazy) image.loading = "lazy";
@@ -456,9 +449,8 @@
       $("empty-copy").textContent = $("saved").checked && !favorites.size
         ? "Você ainda não salvou espaços. Volte ao catálogo para escolher seus favoritos."
         : "Tente buscar outro termo ou combinar menos filtros.";
-      const cards = results.map((venue, i) => {
+      const cards = results.map(venue => {
         const card = element("article", "card");
-        card.style.setProperty("--delay", Math.min(i, 7) * 35 + "ms");
         const body = element("div", "card-body");
         const actions = element("div", "actions");
         const detail = element("button", "control primary", "Ver detalhes");
@@ -475,7 +467,7 @@
         const badges = element("p");
         badges.append(element("span", "badge", venue.free ? "Gratuito" : "Consulte valores"));
         body.append(element("h2", "", venue.name), summary, badges, actions);
-        card.append(photoFor(venue, i >= 4), body);
+        card.append(photoFor(venue, true), body);
         return card;
       });
       $("list").replaceChildren(...cards);
