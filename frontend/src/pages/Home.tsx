@@ -1,16 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import ComponentBody from '../components/ComponentBody'
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from '../components/icons'
 import { SpaceCardSkeleton } from '../components/Skeleton'
 import SpaceCard from '../components/SpaceCard'
+import SpaceComparison from '../components/SpaceComparison'
 import SpaceFilters from '../components/SpaceFilters'
 import SpaceMap from '../components/SpaceMap'
+import WorkspaceExhibit from '../components/WorkspaceExhibit'
 import { useSpaceSearch } from '../hooks/useSpaceSearch'
 import { href } from '../lib/route'
 import { catalogHeroImage } from '../lib/spaceImages'
-import { type FilterState } from '../lib/spaces'
+import { comparisonLimit, toggleComparison } from '../lib/spaceComparison'
+import { type FilterState, type Space } from '../lib/spaces'
 import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
 import { primaryButton, secondaryButton } from '../lib/ui'
 
@@ -49,6 +52,8 @@ export default function Home() {
         setView,
     } = useSpaceSearch()
     const catalogList = useRef<HTMLUListElement>(null)
+    const [comparison, setComparison] = useState<Space[]>([])
+    const compare = (space: Space) => setComparison((current) => toggleComparison(current, space))
 
     useEffect(() => {
         const list = catalogList.current
@@ -78,7 +83,7 @@ export default function Home() {
                             {STATIC_MODE ? 'Coworking Brasil · Catálogo de São Paulo' : 'Coworking Brasil · Reserva imediata'}
                         </p>
                         <h1 id="catalog-heading">
-                            Encontre o espaço ideal para produzir melhor
+                            Encontre o seu <em>espaço.</em>
                         </h1>
                         <p className="catalog-intro">
                             {user
@@ -191,7 +196,7 @@ export default function Home() {
                         </ul>}
                     </div>
                 </div>
-                <figure className="catalog-hero-photo">
+                <WorkspaceExhibit fallback={<figure className="catalog-hero-photo">
                     <img
                         src={catalogHeroImage.src}
                         alt={catalogHeroImage.alt}
@@ -201,7 +206,7 @@ export default function Home() {
                         decoding="async"
                     />
                     <figcaption>Imagem ilustrativa</figcaption>
-                </figure>
+                </figure>} />
             </section>
 
             <div className="mt-5">
@@ -299,24 +304,33 @@ export default function Home() {
                             aria-busy={isFetching}
                         >
                             {items.map((space) => (
-                                <li key={space.id} className="catalog-card flex">
+                                <li key={space.id} className="catalog-card">
                                     <SpaceCard space={space} onToggleFavorite={favorites.toggle} />
+                                    <button
+                                        type="button"
+                                        className="comparison-button"
+                                        aria-label={`Comparar ${space.name}`}
+                                        aria-pressed={comparison.some(({ id }) => id === space.id)}
+                                        aria-disabled={comparison.length === comparisonLimit && !comparison.some(({ id }) => id === space.id)}
+                                        onClick={() => compare(space)}
+                                    >Comparar</button>
                                 </li>
                             ))}
                         </ul>}
                     </>
                 )}
             </section>
+            <SpaceComparison spaces={comparison} onToggle={compare} />
 
             {view === 'list' && meta && meta.last_page > 1 && !errorMessage && (
                 <nav
                     aria-label="Paginação"
-                    className="mt-8 flex items-center justify-between gap-3 text-sm text-slate-600"
+                    className="mt-8 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600"
                 >
                     <span>
                         Página {meta.current_page} de {meta.last_page}
                     </span>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <button
                             type="button"
                             disabled={meta.current_page <= 1}

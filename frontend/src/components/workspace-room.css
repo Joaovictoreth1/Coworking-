@@ -1,0 +1,104 @@
+.workspace-room {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: .6rem;
+    padding: .8rem;
+    background: radial-gradient(ellipse at 50% 35%, #304840, #101a17 75%);
+    color: #fff9ed;
+}
+
+.room-perspective {
+    display: grid;
+    place-items: center;
+    perspective: 30rem;
+    min-height: 0;
+}
+
+.room-floor {
+    position: relative;
+    width: min(72%, 21rem);
+    aspect-ratio: 1.35;
+    transform-style: preserve-3d;
+    background: repeating-linear-gradient(90deg, #73927d 0 1px, transparent 1px 12.5%), #31483d;
+    border: 1px solid #87a992;
+    box-shadow: 0 0 3rem #0008;
+    transition: transform .55s ease;
+}
+
+.room-entry { transform: rotateX(58deg) rotateZ(-30deg); }
+.room-desk { transform: rotateX(38deg) rotateZ(28deg); }
+
+.room-wall {
+    position: absolute;
+    background: repeating-linear-gradient(90deg, #365d4b 0 1px, transparent 1px 16%), #8bad93;
+    border: 1px solid #b6cbb7;
+    opacity: .72;
+}
+
+.room-wall-back {
+    inset: auto 0 100%;
+    height: 35%;
+    transform-origin: bottom;
+    transform: rotateX(-90deg);
+}
+
+.room-wall-side {
+    inset: 0 100% 0 auto;
+    width: 26%;
+    transform-origin: right;
+    transform: rotateY(90deg);
+}
+
+.room-table {
+    position: absolute;
+    inset: 33% 24%;
+    transform-style: preserve-3d;
+}
+
+.room-table-top {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #d3ad7c;
+    border: 1px solid #f2ce98;
+    transform: translateZ(1.4rem);
+}
+
+.room-table-top span { width: 20%; height: 34%; background: #263730; border: 1px solid #f2ce98; }
+
+.room-table i {
+    position: absolute;
+    width: .22rem;
+    height: 1.4rem;
+    transform: rotateX(90deg);
+    transform-origin: top;
+    background: #d3ad7c;
+}
+
+.room-table i:nth-of-type(1) { inset: 2% auto auto 4%; }
+.room-table i:nth-of-type(2) { inset: 2% 4% auto auto; }
+.room-table i:nth-of-type(3) { inset: 92% auto auto 4%; }
+.room-table i:nth-of-type(4) { inset: 92% 4% auto auto; }
+
+.room-seat {
+    position: absolute;
+    width: 14%;
+    height: 15%;
+    background: #d0e4d2;
+    border: 1px solid #94bc9e;
+    box-shadow: 0 0 .75rem #0e1612;
+    transform: translateZ(.65rem);
+}
+
+.room-seat-a { inset: 15% auto auto 27%; }
+.room-seat-b { inset: 15% 27% auto auto; }
+.room-seat-c { inset: auto auto 15% 27%; }
+.room-seat-d { inset: auto 27% 15% auto; }
+
+.workspace-room figcaption { font-size: .78rem; max-width: 36ch; }
+.room-angles { display: flex; flex-wrap: wrap; gap: .45rem; }
+.room-angles button[aria-pressed='true'] { color: #142019; background: #ffd49c; }
