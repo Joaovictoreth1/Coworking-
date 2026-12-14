@@ -57,7 +57,6 @@ export default function WorkspaceExhibit({ fallback }: { fallback: ReactNode }) 
     const active = view === 'room' && Room
     return (
         <div ref={exhibit} tabIndex={-1} className="workspace-exhibit">
-            <div className="workspace-frame">{active ? <Room /> : fallback}</div>
             <div className="workspace-controls">
                 <span>01 / {active ? 'Sala conceitual' : 'Fotografia de referência'}</span>
                 {(!reduced || active) && <button type="button" aria-pressed={Boolean(active)} onClick={toggle}>
@@ -67,6 +66,7 @@ export default function WorkspaceExhibit({ fallback }: { fallback: ReactNode }) 
                     {view === 'loading' ? 'Carregando modelo.' : view === 'unavailable' ? 'Modelo indisponível. Fotografia mantida.' : active ? 'Modelo 3D aberto.' : ''}
                 </span>
             </div>
+            <div className="workspace-frame">{active ? <Room /> : fallback}</div>
         </div>
     )
 }
