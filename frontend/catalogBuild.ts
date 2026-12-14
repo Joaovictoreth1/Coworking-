@@ -17,7 +17,18 @@ export function splitCatalogPhotos(html: string) {
 export function catalogBuild(): Plugin {
     return {
         name: 'coworking-catalog-photos',
-        apply: 'build',
+        async configureServer(server) {
+            const { photos } = splitCatalogPhotos(await readFile(join(server.config.publicDir, 'catalogo.html'), 'utf8'))
+            const photoPrefix = server.config.base + 'catalogo-fotos/'
+            server.middlewares.use((request, response, next) => {
+                const path = request.url?.split('?')[0]
+                if (!path?.startsWith(photoPrefix)) return next()
+                const file = path.slice(photoPrefix.length)
+                if (!Object.hasOwn(photos, file)) return next()
+                response.setHeader('Content-Type', 'image/webp')
+                response.end(Buffer.from(photos[file], 'base64'))
+            })
+        },
         async writeBundle({ dir }) {
             if (!dir) return
             const catalog = join(dir, 'catalogo.html')

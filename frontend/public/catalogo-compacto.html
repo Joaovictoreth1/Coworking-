@@ -406,7 +406,12 @@
         box.dataset.state = "loaded";
         label.hidden = false;
       }, { once: true });
-      image.addEventListener("error", () => {
+      image.addEventListener("error", function showFallback() {
+        if (location.protocol === "file:" && image.getAttribute("src") === venue.photo) {
+          image.addEventListener("error", showFallback, { once: true });
+          image.src = venue.photo.replace("./catalogo-fotos/", "../src/assets/workspaces/catalog/");
+          return;
+        }
         box.dataset.state = "error";
         fallback.hidden = false;
         image.remove();
