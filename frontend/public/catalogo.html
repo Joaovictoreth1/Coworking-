@@ -724,7 +724,8 @@
       .nav a { padding-inline: .4rem; }
       .list .card { display: block; }
       .list .photo { height: auto; }
-      .chart li { grid-template-columns: minmax(5.5rem, 2fr) minmax(2rem, 3fr) 1.5rem; }
+      .chart li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) max-content; }
+      .chart li > :first-child { overflow-wrap: anywhere; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
