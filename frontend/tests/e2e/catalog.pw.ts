@@ -1,6 +1,30 @@
 import { expect, test } from '@playwright/test'
 import axe from 'axe-core'
 
+test('discovers the hero image before the React entry is available', async ({ page }) => {
+    let releaseEntry!: () => void
+    const entryGate = new Promise<void>((resolve) => { releaseEntry = resolve })
+    await page.route('**/assets/index-*.js', async (route) => {
+        await entryGate
+        await route.continue()
+    })
+    const heroResponse = page.waitForResponse((response) =>
+        /\/assets\/hero-[^/]+\.webp$/.test(new URL(response.url()).pathname) && response.ok(),
+    )
+    try {
+        await page.goto('./', { waitUntil: 'commit' })
+        const hero = await heroResponse
+        const preload = page.locator('link[rel="preload"][as="image"]')
+        expect(await preload.evaluate((element: HTMLLinkElement) => element.href)).toBe(hero.url())
+        releaseEntry()
+        const image = page.locator('.catalog-hero-photo img')
+        await expect(image).toBeVisible()
+        expect(await image.evaluate((element: HTMLImageElement) => element.currentSrc)).toBe(hero.url())
+    } finally {
+        releaseEntry()
+    }
+})
+
 test('loads the room on demand and returns to the original illustration', async ({ page }) => {
     const requested: string[] = []
     page.on('request', (request) => requested.push(request.url()))
