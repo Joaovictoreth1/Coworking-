@@ -92,10 +92,44 @@ test('checks axe and text enlargement on the catalog', async ({ page }) => {
         return violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))
     })
     expect(violations).toEqual([])
-    await page.evaluate(() => {
-        const els = [...document.querySelectorAll<HTMLElement>('main, main *')].filter((element) => element instanceof HTMLElement)
-        const sizes = els.map((element) => parseFloat(getComputedStyle(element).fontSize))
-        els.forEach((element, index) => { element.style.fontSize = sizes[index] * 2 + 'px' })
-    })
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+    const header = page.getByRole('banner')
+    const checkHeader = async () => {
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+        expect(await header.evaluate((element) => {
+            const broken = []
+            for (const control of element.querySelectorAll('a, button')) {
+                const bounds = control.getBoundingClientRect()
+                if (!bounds.width || !bounds.height) continue
+                if (bounds.left < 0 || bounds.right > innerWidth) broken.push(control.outerHTML)
+                const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT)
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    if (!node.parentElement?.getClientRects().length) continue
+                    for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+                        const range = document.createRange()
+                        range.setStart(node, word.index)
+                        range.setEnd(node, word.index + word[0].length)
+                        const rects = range.getClientRects()
+                        if (rects.length !== 1 || rects[0].left < bounds.left - 1 || rects[0].right > bounds.right + 1) {
+                            broken.push(word[0])
+                        }
+                    }
+                }
+            }
+            return broken
+        })).toEqual([])
+    }
+    await checkHeader()
+    await header.getByRole('button', { name: 'Abrir menu' }).click()
+    await expect(header.getByRole('navigation', { name: 'Navegação mobile' })).toBeVisible()
+    await checkHeader()
+    await header.getByRole('button', { name: 'Fechar menu' }).click()
+    await header.getByRole('button', { name: 'Menu do usuário' }).click()
+    await expect(header.getByRole('link', { name: 'Entrar', exact: true })).toBeVisible()
+    await checkHeader()
+    await page.keyboard.press('Escape')
+    await page.getByRole('list', { name: 'Lista de espaços' }).getByRole('link').first().click()
+    await expect(page).toHaveURL(/#\/locais\/\d+$/)
+    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible()
+    await checkHeader()
 })

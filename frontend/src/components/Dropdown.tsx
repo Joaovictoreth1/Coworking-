@@ -42,7 +42,7 @@ export default function Dropdown({
     }, [open])
 
     return (
-        <div ref={ref} className="relative">
+        <div ref={ref} className="lg:relative">
             <button
                 ref={triggerRef}
                 type="button"
@@ -57,8 +57,8 @@ export default function Dropdown({
             {open && (
                 <div
                     id={menuId}
-                    className={`absolute z-50 mt-2 w-60 rounded-md border border-slate-200 bg-white p-1.5 motion-safe:animate-pop ${
-                        align === 'right' ? 'right-0' : 'left-0'
+                    className={`absolute z-50 mt-2 w-60 max-w-[calc(100%-2rem)] rounded-md border border-slate-200 bg-white p-1.5 motion-safe:animate-pop lg:max-w-none ${
+                        align === 'right' ? 'right-4 lg:right-0' : 'left-4 lg:left-0'
                     }`}
                 >
                     {children(() => setOpen(false))}
