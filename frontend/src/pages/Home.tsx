@@ -1,16 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import ComponentBody from '../components/ComponentBody'
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from '../components/icons'
 import { SpaceCardSkeleton } from '../components/Skeleton'
 import SpaceCard from '../components/SpaceCard'
+import SpaceComparison from '../components/SpaceComparison'
 import SpaceFilters from '../components/SpaceFilters'
 import SpaceMap from '../components/SpaceMap'
+import WorkspaceExhibit from '../components/WorkspaceExhibit'
 import { useSpaceSearch } from '../hooks/useSpaceSearch'
 import { href } from '../lib/route'
 import { catalogHeroImage } from '../lib/spaceImages'
-import { type FilterState } from '../lib/spaces'
+import { comparisonLimit, toggleComparison } from '../lib/spaceComparison'
+import { type FilterState, type Space } from '../lib/spaces'
 import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
 import { primaryButton, secondaryButton } from '../lib/ui'
 
@@ -49,6 +52,8 @@ export default function Home() {
         setView,
     } = useSpaceSearch()
     const catalogList = useRef<HTMLUListElement>(null)
+    const [comparison, setComparison] = useState<Space[]>([])
+    const compare = (space: Space) => setComparison((current) => toggleComparison(current, space))
 
     useEffect(() => {
         const list = catalogList.current
@@ -71,47 +76,25 @@ export default function Home() {
     return (
         <ComponentBody>
             {/* Hero com busca integrada e atalhos rápidos */}
-            <section className="catalog-hero-enter relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
-                <img
-                    src={catalogHeroImage.src}
-                    alt={catalogHeroImage.alt}
-                    width={catalogHeroImage.width}
-                    height={catalogHeroImage.height}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-                />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-r from-slate-950/95 via-slate-950/80 to-indigo-950/45" />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-500/15 blur-3xl"
-                />
-                <span className="absolute right-4 bottom-3 rounded-md bg-slate-950/80 px-2 py-1 text-[11px] text-white">
-                    Imagem ilustrativa
-                </span>
-
-                <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                    <div className="max-w-2xl">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-indigo-200">
+            <section className="catalog-hero" aria-labelledby="catalog-heading">
+                <div className="catalog-hero-content">
+                    <div>
+                        <p className="catalog-kicker">
                             {STATIC_MODE ? 'Coworking Brasil · Catálogo de São Paulo' : 'Coworking Brasil · Reserva imediata'}
-                        </span>
-                        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                            Encontre o espaço ideal para produzir melhor
+                        </p>
+                        <h1 id="catalog-heading">
+                            Encontre o seu <em>espaço.</em>
                         </h1>
-                        <p className="mt-3 text-base text-slate-300 sm:text-lg">
+                        <p className="catalog-intro">
                             {user
                                 ? `Olá, ${user.name.split(' ')[0]}. Compare salas de reunião, estações compartilhadas e espaços gratuitos em segundos.`
                                 : 'Coworkings, salas de reunião, bibliotecas e centros culturais: por hora, diária, mensal ou de graça.'}
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-3">
+                    <div className="mt-5 flex flex-wrap gap-3">
                         {STATIC_MODE ? (
-                            <p className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white">
+                            <p className="catalog-notice">
                                 {STATIC_NOTICE}
                             </p>
                         ) : user ? (
@@ -146,87 +129,98 @@ export default function Home() {
                             </>
                         )}
                     </div>
-                </div>
 
-                {/* Barra de busca principal */}
-                <form
-                    role="search"
-                    aria-label="Buscar espaços de coworking"
-                    onSubmit={(e) => e.preventDefault()}
-                    className="relative mt-8"
-                >
-                    <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                    <input
-                        type="search"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Buscar por nome do espaço, bairro ou cidade (ex.: Paulista, Pinheiros, São Paulo)..."
-                        aria-label="Buscar locais"
-                        className="h-13 w-full rounded-2xl border border-white/15 bg-white pl-12 pr-4 text-base text-slate-900 shadow-lg placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/25 focus:outline-none"
-                    />
-                </form>
+                    {/* Barra de busca principal */}
+                    <form
+                        role="search"
+                        aria-label="Buscar espaços de coworking"
+                        onSubmit={(e) => e.preventDefault()}
+                        className="relative mt-6"
+                    >
+                        <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                        <input
+                            type="search"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Nome, bairro ou cidade"
+                            aria-label="Buscar locais"
+                            className="h-13 w-full rounded-lg bg-white pl-12 pr-4 text-base text-slate-900 placeholder:text-slate-600"
+                        />
+                    </form>
 
-                {/* Atalhos rápidos + indicadores de confiança */}
-                <div className="relative mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="flex flex-wrap gap-2" role="group" aria-label="Atalhos de busca">
-                        {QUICK_PRESETS.map((preset) => {
-                            const active = preset.sort
-                                ? filters.sort === 'rating' && filters.priceType === ''
-                                : filters.priceType === preset.priceType &&
-                                  (preset.priceType !== '' || filters.sort !== 'rating')
-                            return (
-                                <button
-                                    key={preset.label}
-                                    type="button"
-                                    aria-pressed={active}
-                                    onClick={() =>
-                                        setFilters({
-                                            ...filters,
-                                            priceType: preset.priceType,
-                                            sort: preset.sort ?? (filters.sort === 'rating' ? 'recent' : filters.sort),
-                                        })
-                                    }
-                                    className={`press-feedback rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                                        active
-                                            ? 'bg-white text-slate-900 shadow-sm'
-                                            : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                                    }`}
-                                >
-                                    {preset.label}
-                                </button>
-                            )
-                        })}
+                    {/* Atalhos rápidos + indicadores de confiança */}
+                    <div className="mt-4 flex flex-col gap-4">
+                        <div className="flex flex-wrap gap-2" role="group" aria-label="Atalhos de busca">
+                            {QUICK_PRESETS.map((preset) => {
+                                const active = preset.sort
+                                    ? filters.sort === 'rating' && filters.priceType === ''
+                                    : filters.priceType === preset.priceType &&
+                                      (preset.priceType !== '' || filters.sort !== 'rating')
+                                return (
+                                    <button
+                                        key={preset.label}
+                                        type="button"
+                                        aria-pressed={active}
+                                        onClick={() =>
+                                            setFilters({
+                                                ...filters,
+                                                priceType: preset.priceType,
+                                                sort: preset.sort ?? (filters.sort === 'rating' ? 'recent' : filters.sort),
+                                            })
+                                        }
+                                        className={`press-feedback min-h-8 rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                                            active
+                                                ? 'bg-white text-slate-900 shadow-sm'
+                                                : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                                        }`}
+                                    >
+                                        {preset.label}
+                                    </button>
+                                )
+                            })}
+                        </div>
+
+                        {!STATIC_MODE && <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
+                            <li className="inline-flex items-center gap-1.5">
+                                <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                                Confirmação imediata
+                            </li>
+                            <li className="inline-flex items-center gap-1.5">
+                                <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                                Voucher digital
+                            </li>
+                            <li className="inline-flex items-center gap-1.5">
+                                <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                                Sem taxas ocultas
+                            </li>
+                        </ul>}
                     </div>
-
-                    {!STATIC_MODE && <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
-                        <li className="inline-flex items-center gap-1.5">
-                            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                            Confirmação imediata
-                        </li>
-                        <li className="inline-flex items-center gap-1.5">
-                            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                            Voucher digital
-                        </li>
-                        <li className="inline-flex items-center gap-1.5">
-                            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                            Sem taxas ocultas
-                        </li>
-                    </ul>}
                 </div>
+                <WorkspaceExhibit fallback={<figure className="catalog-hero-photo">
+                    <img
+                        src={catalogHeroImage.src}
+                        alt={catalogHeroImage.alt}
+                        width={catalogHeroImage.width}
+                        height={catalogHeroImage.height}
+                        fetchPriority="high"
+                        decoding="async"
+                    />
+                    <figcaption>Imagem ilustrativa</figcaption>
+                </figure>} />
             </section>
 
             <div className="mt-5">
                 <SpaceFilters value={filters} options={options} onChange={setFilters} onClear={clearFilters} />
             </div>
 
-            <section aria-labelledby="spaces-results-heading" className="mt-6">
-                <h2 id="spaces-results-heading" className="sr-only">
-                    Resultados da busca
-                </h2>
+            <section aria-labelledby="spaces-results-heading" className="mt-8">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <p aria-live="polite" className="text-sm font-medium text-slate-700">
-                        {meta && `${meta.total} ${meta.total === 1 ? 'local' : 'locais'} ${filtersOn ? 'na busca' : 'no catálogo'}`}
-                    </p>
+                    <div>
+                        <h2 id="spaces-results-heading" className="catalog-results-title">Resultados da busca</h2>
+                        <p aria-live="polite" className="text-sm font-medium text-slate-700">
+                            {meta && `${meta.total} ${meta.total === 1 ? 'local' : 'locais'} ${filtersOn ? 'na busca' : 'no catálogo'}`}
+                        </p>
+                    </div>
                     <div role="group" aria-label="Visualização dos resultados" className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
                         {([['list', 'Lista'], ['map', 'Mapa']] as const).map(([key, label]) => (
                             <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}
@@ -310,24 +304,33 @@ export default function Home() {
                             aria-busy={isFetching}
                         >
                             {items.map((space) => (
-                                <li key={space.id} className="catalog-card flex">
+                                <li key={space.id} className="catalog-card">
                                     <SpaceCard space={space} onToggleFavorite={favorites.toggle} />
+                                    <button
+                                        type="button"
+                                        className="comparison-button"
+                                        aria-label={`Comparar ${space.name}`}
+                                        aria-pressed={comparison.some(({ id }) => id === space.id)}
+                                        aria-disabled={comparison.length === comparisonLimit && !comparison.some(({ id }) => id === space.id)}
+                                        onClick={() => compare(space)}
+                                    >Comparar</button>
                                 </li>
                             ))}
                         </ul>}
                     </>
                 )}
             </section>
+            <SpaceComparison spaces={comparison} onToggle={compare} />
 
             {view === 'list' && meta && meta.last_page > 1 && !errorMessage && (
                 <nav
                     aria-label="Paginação"
-                    className="mt-8 flex items-center justify-between gap-3 text-sm text-slate-600"
+                    className="mt-8 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600"
                 >
                     <span>
                         Página {meta.current_page} de {meta.last_page}
                     </span>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <button
                             type="button"
                             disabled={meta.current_page <= 1}

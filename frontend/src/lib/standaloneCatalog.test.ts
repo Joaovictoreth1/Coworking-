@@ -2,6 +2,8 @@
 
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { createServer } from 'vite'
+import { catalogBuild, splitCatalogPhotos } from '../../catalogBuild'
 
 const html = readFileSync(new URL('../../public/catalogo.html', import.meta.url), 'utf8')
 const embedded = (pattern: RegExp) => JSON.parse(html.match(pattern)?.[1] ?? 'null')
@@ -37,5 +39,32 @@ describe('standalone catalog snapshot', () => {
         expect(itemList.itemListElement.map((item: { url: string }) => new URL(item.url).hash)).toEqual(
             venues.map(venue => '#/espaco/' + slug(venue.name + '-' + venue.city)),
         )
+    })
+
+    it('moves only photo bytes out of the hosted HTML and preserves every photo', () => {
+        const hosted = splitCatalogPhotos(html)
+        expect(hosted.html).not.toContain('id="photo-data"')
+        expect(hosted.photos).toEqual(photos)
+        expect(hosted.html).toContain(html.match(/<script id="catalog-data"[\s\S]*?<\/script>/)?.[0])
+        expect(hosted.html).toContain(html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)?.[0])
+    })
+
+    it('serves the same local WebP bytes under the Vite development base', async () => {
+        const server = await createServer({
+            configFile: false,
+            base: '/Coworking-/',
+            plugins: [catalogBuild()],
+            server: { host: '127.0.0.1', port: 0, watch: null },
+        })
+        try {
+            await server.listen()
+            const url = server.resolvedUrls!.local[0]
+            const [file, photo] = Object.entries(photos)[0]
+            const response = await fetch(new URL('catalogo-fotos/' + file, url))
+            expect(response.headers.get('content-type')).toBe('image/webp')
+            expect(Buffer.from(await response.arrayBuffer()).toString('base64')).toBe(photo)
+        } finally {
+            await server.close()
+        }
     })
 })

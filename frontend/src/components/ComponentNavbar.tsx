@@ -194,7 +194,7 @@ function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
     return (
         <div
             id="mobile-menu"
-            className="absolute left-0 top-16 z-30 w-full border-b border-slate-200 bg-white/95 px-4 pb-5 pt-3 shadow-xl backdrop-blur-md lg:hidden"
+            className="absolute left-0 top-full z-30 w-full border-b border-slate-200 bg-white/95 px-4 pb-5 pt-3 shadow-xl backdrop-blur-md lg:hidden"
         >
             {onSearch && <SearchBar onSearch={onSearch} className="mb-4" />}
             <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
@@ -290,9 +290,9 @@ export default function ComponentNavbar({ onSearch }: NavbarProps) {
         <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
             <div className="border-b border-slate-200/80">
                 <Container>
-                    <div className="flex h-16 items-center gap-3">
+                    <div className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 py-2 lg:flex-nowrap lg:py-0">
                         {/* Esquerda: logo + título */}
-                        <a href={href('home')} className="mr-auto flex shrink-0 items-center gap-2.5 lg:mr-0">
+                        <a href={href('home')} className="mr-auto flex max-w-full items-center gap-2.5 lg:mr-0 lg:shrink-0">
                             <Logo />
                             <span className="font-display text-lg font-bold tracking-tight text-slate-900">
                                 {APP_NAME}

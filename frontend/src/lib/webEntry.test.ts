@@ -20,6 +20,13 @@ describe('Vite web entry', () => {
         )
     })
 
+    it('does not link the no-JavaScript message to catalogs that also need JavaScript', () => {
+        const document = new DOMParser().parseFromString(html, 'text/html')
+
+        expect(document.querySelector('body noscript')).not.toBeNull()
+        expect(document.querySelector('body noscript a')).toBeNull()
+    })
+
     it.each(['', '#espaco=', '#q=wework', '#/locais/12', '#/?q=wework&espaco=other'])(
         'leaves the React entry alone for %s',
         (hash) => expect(getLegacyCatalogUrl(new URL('https://example.com/' + hash))).toBeUndefined(),

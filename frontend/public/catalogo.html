@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -531,29 +531,29 @@
     /* Tokens e elementos HTML */
     :root {
       color-scheme: light;
-      --canvas: #f5f6ff;
-      --surface: #fff;
-      --ink: #182039;
-      --muted: #505b77;
-      --line: #c5cbe0;
-      --accent: #4936b6;
+      --canvas: #f6f4ec;
+      --surface: #fffdf6;
+      --ink: #18372c;
+      --muted: #44594e;
+      --line: #c1cbbd;
+      --accent: #236348;
       --accent-text: #fff;
-      --tint: #eee9ff;
+      --tint: #e3eee3;
       --success: #155b45;
-      --shadow: 0 12px 30px #27234b16;
+      --shadow: 0 12px 30px #13362914;
       --radius: 1rem;
       font: 100%/1.55 system-ui, sans-serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --canvas: #13162a;
-      --surface: #1e243b;
-      --ink: #f4f4fe;
-      --muted: #c4cbe2;
-      --line: #59617b;
-      --accent: #c9bcff;
-      --accent-text: #201544;
-      --tint: #302955;
+      --canvas: #10271f;
+      --surface: #19382d;
+      --ink: #f8f3e5;
+      --muted: #ccd9cc;
+      --line: #577669;
+      --accent: #b9e2c7;
+      --accent-text: #10271f;
+      --tint: #294c3d;
       --success: #9ce2c1;
       --shadow: 0 12px 30px #0004;
     }
@@ -562,8 +562,9 @@
     body { margin: 0; background: var(--canvas); color: var(--ink); }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
-    h1 { font-size: clamp(2rem, 6.2vw, 4rem); letter-spacing: -.045em; }
-    h2 { font-size: clamp(1.35rem, 3.6vw, 2rem); letter-spacing: -.025em; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+    h1 { font-size: clamp(2.25rem, 5.1vw, 4.5rem); letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+    h2 { font-size: clamp(1.55rem, 3.6vw, 2.3rem); letter-spacing: -.025em; }
     h3 { font-size: 1.1rem; }
     a { color: var(--accent); text-underline-offset: .2em; }
     button, input, select, textarea { font: inherit; color: inherit; }
@@ -604,7 +605,8 @@
     .skip { position: fixed; z-index: 10; top: .5rem; left: .5rem; transform: translateY(-180%); }
     .skip:focus { transform: none; }
     .top { background: var(--surface); border-bottom: 1px solid var(--line); padding-block: .65rem; }
-    .brand { text-decoration: none; color: var(--ink); font-weight: 850; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); font: 700 1.25rem Georgia, serif; }
+    .brand::before { content: ""; inline-size: 1.15rem; block-size: 1.15rem; border: 2px solid var(--accent); border-radius: .15rem; box-shadow: inset 0 -.35rem var(--accent); }
     .nav { display: flex; flex-wrap: wrap; gap: .25rem; }
     .nav a {
       min-height: 2.6rem;
@@ -653,14 +655,21 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      gap: .65rem;
+      padding: .65rem;
+      background: #0d2c21;
+      color: #fff9ed;
       border-radius: calc(var(--radius) * 1.4);
       box-shadow: var(--shadow);
     }
     .hero-copy { padding: clamp(1rem, 4vw, 3rem); align-content: center; }
-    .hero .photo { height: 100%; min-height: 17rem; }
+    .hero .eyebrow { color: #ffd49c; }
+    .hero .muted { color: #e0e9db; }
+    .hero .button { background: #224536; border-color: #8ba99a; color: #fff9ed; }
+    .hero .primary { background: #ffd49c; color: #18372c; border-color: #ffd49c; }
+    .hero .button:hover { text-decoration: underline; }
+    .hero :focus-visible { outline-color: #ffd49c; }
+    .hero .photo { width: 100%; min-height: 17rem; aspect-ratio: auto; }
     .photo { position: relative; aspect-ratio: 16 / 10; background: var(--tint); overflow: hidden; display: grid; place-items: center; }
     .photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .25s; }
     .photo figcaption, .photo-label {
@@ -695,9 +704,10 @@
     .chart svg { display: block; width: 100%; height: .65rem; fill: var(--accent); }
     .map { min-height: 20rem; height: min(55vh, 36rem); border-radius: .75rem; isolation: isolate; background: var(--tint); }
     .mini-map { min-height: 13rem; height: 15rem; }
-    .pin { display: grid; place-items: center; background: #4936b6; color: #fff; border: 2px solid #fff; border-radius: 50%; font-weight: 800; box-shadow: 0 2px 5px #0006; }
+    .pin { display: grid; place-items: center; background: #236348; color: #fff; border: 2px solid #fff; border-radius: 50%; font-weight: 800; box-shadow: 0 2px 5px #0006; }
     .map-popup { display: grid; gap: .3rem; max-height: 12rem; overflow: auto; }
     .footer { padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); font-size: .92rem; }
+    #conteudo:not([data-ready]) + .footer { display: none; }
     #toast { position: fixed; z-index: 1000; inset: auto 1rem 1rem auto; max-width: min(95vw, 28rem); }
     #toast:not(:empty) { border: 1px solid var(--line); background: var(--surface); border-radius: .7rem; padding: .7rem 1rem; box-shadow: var(--shadow); }
     details summary { cursor: pointer; font-weight: 750; }
@@ -708,19 +718,21 @@
     @media (max-width: 52rem) {
       .top .nav { width: 100%; }
       .hero, .detail-grid { grid-template-columns: 1fr; }
-      .hero .photo { min-height: 0; }
+      .hero .photo { min-height: 0; aspect-ratio: 16 / 10; }
     }
     @media (max-width: 30rem) {
       .nav a { padding-inline: .4rem; }
       .list .card { display: block; }
       .list .photo { height: auto; }
-      .chart li { grid-template-columns: minmax(5.5rem, 2fr) minmax(2rem, 3fr) 1.5rem; }
+      .chart li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) max-content; }
+      .chart li > :first-child { overflow-wrap: anywhere; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .card:hover img { transform: none; }
     }
   </style>
+  <noscript><style>#conteudo:not([data-ready]) + .footer { display: block; }</style></noscript>
 </head>
 <body>
   <a class="button skip" href="#conteudo">Pular para o conteúdo</a>
@@ -756,7 +768,7 @@
     <div class="stack">
       <div class="row between">
         <h2 id="photo-dialog-title">Foto do espaço</h2>
-        <form method="dialog"><button class="button" autofocus>Fechar</button></form>
+        <form method="dialog"><button class="button" type="submit" autofocus>Fechar</button></form>
       </div>
       <div id="photo-dialog-content"></div>
     </div>
@@ -5639,7 +5651,8 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
     const safeURL = value => URL.canParse(value) && new URL(value).protocol === "https:" ? value : "";
-    const images = JSON.parse($("#photo-data").textContent);
+    const photoData = $("#photo-data");
+    const images = photoData ? JSON.parse(photoData.textContent) : null;
     const networks = [
       ["Teia", /^teia\b/], ["GoWork", /^gowork\b/], ["Regus / IWG", /^(regus|iwg)\b/],
       ["Spaces", /^spaces\b/], ["WeWork", /^wework\b/], ["Eureka", /^eureka\b/],
@@ -5737,9 +5750,10 @@
     }
     function photo(venue, { eager = false, label = true } = {}) {
       const credit = venue.catalog_details?.photo;
-      const source = images[credit?.file];
+      const source = images ? images[credit?.file] && "data:image/webp;base64," + images[credit.file]
+        : credit?.file && "./catalogo-fotos/" + encodeURIComponent(credit.file);
       if (!source) return '<div class="photo muted">Foto indisponível</div>';
-      return `<figure class="photo detail-photo"><img src="data:image/webp;base64,${source}"
+      return `<figure class="photo detail-photo"><img src="${source}"${eager ? ' fetchpriority="high"' : ""}
         width="600" height="375" loading="${eager ? "eager" : "lazy"}" decoding="async" alt="${escape(credit.alt || "")}">
         ${credit.illustrative && label ? "<figcaption>Imagem ilustrativa</figcaption>" : ""}</figure>`;
     }
@@ -6314,6 +6328,7 @@
         reservar: () => bookingPage(params), "minhas-reservas": bookingList, faq, sobre: about
       };
       root.innerHTML = (Object.hasOwn(views, name) ? views[name] : notFound)();
+      root.dataset.ready = "";
       const title = $("h1", root);
       document.title = title.textContent + " · Coworking Brasil";
       updateNavigation();

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -28,23 +28,23 @@
     /* Tema, layout e navegação */
     :root {
       color-scheme: light;
-      --bg: #f1f5f9; --surface: #fff; --text: #0f172a; --muted: #475569;
-      --line: #cbd5e1; --accent: #4338ca; --on-accent: #fff; --soft: #e0e7ff;
-      --hero: #24205b; --hero-end: #4338ca; --shadow: #0f172a22;
+      --bg: #f6f4ec; --surface: #fffdf6; --text: #18372c; --muted: #44594e;
+      --line: #c1cbbd; --accent: #236348; --on-accent: #fff; --soft: #e3eee3;
+      --hero: #0d2c21; --shadow: #13362922;
       font: 100%/1.5 system-ui, sans-serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0f172a; --surface: #18233b; --text: #f1f5f9; --muted: #cbd5e1;
-      --line: #475569; --accent: #c7d2fe; --on-accent: #172554; --soft: #2d3a60;
-      --hero: #1e1b4b; --hero-end: #3730a3; --shadow: #0005;
+      --bg: #10271f; --surface: #19382d; --text: #f8f3e5; --muted: #ccd9cc;
+      --line: #577669; --accent: #b9e2c7; --on-accent: #10271f; --soft: #294c3d;
+      --shadow: #0005;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
         color-scheme: dark;
-        --bg: #0f172a; --surface: #18233b; --text: #f1f5f9; --muted: #cbd5e1;
-        --line: #475569; --accent: #c7d2fe; --on-accent: #172554; --soft: #2d3a60;
-        --hero: #1e1b4b; --hero-end: #3730a3; --shadow: #0005;
+        --bg: #10271f; --surface: #19382d; --text: #f8f3e5; --muted: #ccd9cc;
+        --line: #577669; --accent: #b9e2c7; --on-accent: #10271f; --soft: #294c3d;
+        --shadow: #0005;
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -63,17 +63,22 @@
     .skip:focus { transform: none; }
     .hero {
       padding: 1.25rem 0 4rem; color: #fff;
-      background: linear-gradient(130deg, var(--hero), var(--hero-end));
+      background:
+        radial-gradient(ellipse at 90% 0%, #2b513c, transparent 55%),
+        repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 3rem),
+        var(--hero);
     }
     .hero :focus-visible { outline-color: #fff; }
     .top, .checks, .actions {
       display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
     }
     .top { justify-content: space-between; margin-bottom: clamp(1.5rem, 5vw, 3.5rem); }
-    .brand { font-weight: 800; }
-    .eyebrow { color: #e0e7ff; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    h1 { font-size: clamp(1.9rem, 6vw, 3.5rem); line-height: 1.1; margin: .25rem 0 .75rem; }
-    .hero p:last-child { max-width: 55ch; color: #e0e7ff; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.25rem Georgia, serif; }
+    .brand::before { content: ""; inline-size: 1.15rem; block-size: 1.15rem; border: 2px solid #ffd49c; border-radius: .15rem; box-shadow: inset 0 -.35rem #ffd49c; }
+    .eyebrow { color: #ffd49c; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; }
+    h1 { max-width: 20ch; font-size: clamp(2.25rem, 6vw, 4.75rem); font-weight: 500; line-height: 1; letter-spacing: -.045em; margin: .5rem 0 1rem; text-wrap: balance; }
+    .hero p:last-child { max-width: 55ch; color: #e0e9db; }
     .control {
       display: inline-flex; justify-content: center; align-items: center; min-height: 2.75rem;
       padding: .45rem .85rem; border: 1px solid var(--line); border-radius: .6rem;
@@ -105,7 +110,6 @@
     .card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: .9rem; overflow: hidden; transition: transform .2s, box-shadow .2s;
-      animation: reveal .35s ease-out both; animation-delay: var(--delay, 0ms);
     }
     .card-body, .dialog-body { padding: 1rem; }
     .card h2 { font-size: 1.1rem; }
@@ -113,11 +117,6 @@
     .photo {
       position: relative; aspect-ratio: 16 / 9; overflow: hidden;
       display: grid; place-items: center; background: var(--soft); color: var(--text);
-    }
-    .photo[data-state="loading"]::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(110deg, transparent 25%, var(--surface) 50%, transparent 75%);
-      background-size: 220% 100%; animation: shimmer 1.5s linear infinite;
     }
     .photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .25s; }
     .photo[data-state="loading"] img { opacity: 0; }
@@ -138,8 +137,6 @@
     #share-link { margin-top: .65rem; }
     #share-feedback { min-height: 1.5em; }
     footer { margin-top: 2.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(.5rem); } }
-    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
     @media (any-hover: hover) {
       .card:hover { transform: translateY(-.2rem); box-shadow: 0 .6rem 1.25rem var(--shadow); }
       .card:hover img { transform: scale(1.04); }
@@ -182,6 +179,7 @@
         <label><input id="saved" type="checkbox"> Favoritos</label>
         <button class="control" type="button" id="clear">Limpar filtros</button>
       </div>
+      <button type="submit" hidden>Aplicar filtros</button>
     </form>
     <p id="count" role="status"></p>
     <div id="list" class="grid"></div>
@@ -194,7 +192,7 @@
   </main>
   <dialog id="detail" aria-labelledby="detail-name">
     <div class="dialog-top">
-      <div><h2 id="detail-name"></h2><p id="detail-city" class="muted"></p></div>
+      <div><h2 id="detail-name">Detalhes do espaço</h2><p id="detail-city" class="muted"></p></div>
       <button class="control" type="button" id="close" autofocus>Fechar</button>
     </div>
     <div id="detail-photo"></div>
@@ -202,8 +200,8 @@
       <p id="detail-address"></p>
       <p><span id="detail-badge" class="badge"></span></p>
       <div class="actions">
-        <a class="control primary" id="directions" target="_blank" rel="noopener">Como chegar</a>
-        <a class="control" id="source" target="_blank" rel="noopener">Site oficial</a>
+        <a class="control primary" id="directions" hidden>Como chegar</a>
+        <a class="control" id="source" hidden>Site oficial</a>
         <button class="control favorite" type="button" id="detail-save" aria-pressed="false">Salvar</button>
         <button class="control" type="button" id="share">Compartilhar</button>
       </div>
@@ -221,90 +219,90 @@
   <!-- Dados embutidos: nome, cidade, endereço, fonte, foto, gratuidade -->
   <script type="application/json" id="spaces-data">
     [
-      ["WeWork Paulista 1374", "São Paulo", "Avenida Paulista 1374, Bela Vista", "https://www.wework.com/pt-BR/buildings/paulista-1374--sao-paulo", "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=640&q=70&auto=format&fit=crop", 0],
-      ["WeWork Nações Unidas 12901", "São Paulo", "Avenida das Nações Unidas 12901, Brooklin Paulista", "https://www.wework.com/pt-BR/buildings/nacoes-unidas-12901--sao-paulo", "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=640&q=70&auto=format&fit=crop", 0],
-      ["WeWork Faria Lima 4055", "São Paulo", "Avenida Brigadeiro Faria Lima 4055, Itaim Bibi", "https://www.wework.com/buildings/faria-lima-4055--sao-paulo", "https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=640&q=70&auto=format&fit=crop", 0],
-      ["Regus Torre João Salem", "São Paulo", "Avenida Paulista 1079, Bela Vista", "https://www.regus.com/pt/br/1500", "https://images.unsplash.com/photo-1606836576983-8b458e75221d?w=640&q=70&auto=format&fit=crop", 0],
-      ["Spaces Alameda Santos", "São Paulo", "Alameda Santos 200, Cerqueira César", "https://www.myspacesworks.com/centre/2025/details", "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=640&q=70&auto=format&fit=crop", 0],
-      ["Locus Coworking Avenida Paulista", "São Paulo", "Avenida Paulista 777, Jardim Paulista", "https://locus.digital/coworking/", "https://images.unsplash.com/photo-1623177623442-979c1e42c255?w=640&q=70&auto=format&fit=crop", 0],
-      ["CIVI-CO / Impact Hub São Paulo", "São Paulo", "Rua Doutor Virgílio de Carvalho Pinto 445, Pinheiros", "https://civi-co.com/contato/", "https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d?w=640&q=70&auto=format&fit=crop", 0],
-      ["Cubo Itaú", "São Paulo", "Alameda Vicente Pinzon 54, Vila Olímpia", "https://site.cubo.itau/", "https://images.unsplash.com/photo-1571624436279-b272aff752b5?w=640&q=70&auto=format&fit=crop", 0],
-      ["Teia Centro", "São Paulo", "Rua Doutor Bráulio Gomes 139, Centro Histórico", "https://adesampa.com.br/teia/work/centro/", "https://images.unsplash.com/photo-1525896544042-354764aa27e6?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Taipas", "São Paulo", "Rua Diógenes Dourado 101, Taipas", "https://adesampa.com.br/teia/work/taipas/", "https://images.unsplash.com/photo-1577017040065-650ee4d43339?w=640&q=70&auto=format&fit=crop", 1],
+      ["WeWork Paulista 1374", "São Paulo", "Avenida Paulista 1374, Bela Vista", "https://www.wework.com/pt-BR/buildings/paulista-1374--sao-paulo", "./catalogo-fotos/VWcPlbHglYc.webp", 0],
+      ["WeWork Nações Unidas 12901", "São Paulo", "Avenida das Nações Unidas 12901, Brooklin Paulista", "https://www.wework.com/pt-BR/buildings/nacoes-unidas-12901--sao-paulo", "./catalogo-fotos/yWwob8kwOCk.webp", 0],
+      ["WeWork Faria Lima 4055", "São Paulo", "Avenida Brigadeiro Faria Lima 4055, Itaim Bibi", "https://www.wework.com/buildings/faria-lima-4055--sao-paulo", "./catalogo-fotos/9l_326FISzk.webp", 0],
+      ["Regus Torre João Salem", "São Paulo", "Avenida Paulista 1079, Bela Vista", "https://www.regus.com/pt/br/1500", "./catalogo-fotos/PYqzYhTNjho.webp", 0],
+      ["Spaces Alameda Santos", "São Paulo", "Alameda Santos 200, Cerqueira César", "https://www.myspacesworks.com/centre/2025/details", "./catalogo-fotos/FV3GConVSss.webp", 0],
+      ["Locus Coworking Avenida Paulista", "São Paulo", "Avenida Paulista 777, Jardim Paulista", "https://locus.digital/coworking/", "./catalogo-fotos/tdnYk4qOGhc.webp", 0],
+      ["CIVI-CO / Impact Hub São Paulo", "São Paulo", "Rua Doutor Virgílio de Carvalho Pinto 445, Pinheiros", "https://civi-co.com/contato/", "./catalogo-fotos/UUsQk_9bdR8.webp", 0],
+      ["Cubo Itaú", "São Paulo", "Alameda Vicente Pinzon 54, Vila Olímpia", "https://site.cubo.itau/", "./catalogo-fotos/1RT4txDDAbM.webp", 0],
+      ["Teia Centro", "São Paulo", "Rua Doutor Bráulio Gomes 139, Centro Histórico", "https://adesampa.com.br/teia/work/centro/", "./catalogo-fotos/Gdufctyvzjo.webp", 1],
+      ["Teia Taipas", "São Paulo", "Rua Diógenes Dourado 101, Taipas", "https://adesampa.com.br/teia/work/taipas/", "./catalogo-fotos/xREzOtWzDrQ.webp", 1],
       ["Biblioteca Mário de Andrade — Sala de Estudos", "São Paulo", "Rua da Consolação 94, Centro", "https://prefeitura.sp.gov.br/web/cultura/bma/menu/servico", "", 1],
-      ["Eureka Coworking", "São Paulo", "Rua Ernesto de Oliveira", "https://www.openstreetmap.org/node/5138765265", "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=640&q=70&auto=format&fit=crop", 0],
-      ["Ninho coworking", "Ubatuba", "Rua Leovigildo Dias Vieira 1534, Itaguá", "https://wiki.ubatuba.cc/doku.php?id=ninho:ninho", "https://images.unsplash.com/photo-1572521165329-b197f9ea3da6?w=640&q=70&auto=format&fit=crop", 0],
-      ["Google for Startups Campus São Paulo", "São Paulo", "Rua Coronel Oscar Porto 70", "https://www.openstreetmap.org/node/6073219264", "https://images.unsplash.com/photo-1698680746129-89aea8bb512d?w=640&q=70&auto=format&fit=crop", 0],
-      ["ÔSHI Apollo Center", "São José dos Campos", "Avenida Nove de Julho 765, Jardim Apolo", "https://www.openstreetmap.org/node/6532250296", "https://images.unsplash.com/photo-1715593949273-09009558300a?w=640&q=70&auto=format&fit=crop", 0],
-      ["Workflex", "São José dos Campos", "Rua dos Piquirões 40, Parque Residencial Aquarius", "https://www.openstreetmap.org/node/6932166625", "https://images.unsplash.com/photo-1704655295066-681e61ecca6b?w=640&q=70&auto=format&fit=crop", 0],
-      ["Flexpoint Office", "Santana de Parnaíba", "Avenida Valville 189A", "https://www.openstreetmap.org/node/10916472299", "https://images.unsplash.com/photo-1596749853719-e6aa1dc2eabe?w=640&q=70&auto=format&fit=crop", 0],
-      ["Ibrawork Open Innovation", "São Paulo", "", "https://www.openstreetmap.org/node/10990133927", "https://images.unsplash.com/photo-1516611350064-481224e0cb0d?w=640&q=70&auto=format&fit=crop", 0],
-      ["Sextante Coworking", "São Paulo", "Rua Alceu Wamosy 20", "https://www.openstreetmap.org/node/10992121087", "https://images.unsplash.com/photo-1631248899260-2ebc8466befe?w=640&q=70&auto=format&fit=crop", 0],
-      ["Base Coworking", "São Paulo", "Avenida Francisco Matarazzo 1705", "https://basecoworking.space/", "https://images.unsplash.com/photo-1653463174260-8e974b584704?w=640&q=70&auto=format&fit=crop", 0],
-      ["King Coworking", "Campinas", "", "https://www.openstreetmap.org/node/11592315634", "https://images.unsplash.com/photo-1504297050568-910d24c426d3?w=640&q=70&auto=format&fit=crop", 0],
-      ["Escinter", "São Paulo", "", "https://www.openstreetmap.org/node/12879115834", "https://images.unsplash.com/photo-1488901512066-cd403111aeb2?w=640&q=70&auto=format&fit=crop", 0],
-      ["Borboleta", "Sorocaba", "Avenida Presidente Kennedy 239", "https://www.openstreetmap.org/node/13332644971", "https://images.unsplash.com/photo-1592770308855-82565c056c04?w=640&q=70&auto=format&fit=crop", 0],
-      ["gowork", "São Paulo", "", "https://www.openstreetmap.org/node/13338904567", "https://images.unsplash.com/photo-1559310278-18a9192d909f?w=640&q=70&auto=format&fit=crop", 0],
-      ["youw", "São Paulo", "", "https://www.openstreetmap.org/node/13338911083", "https://images.unsplash.com/photo-1720139290909-5f05410b20c6?w=640&q=70&auto=format&fit=crop", 0],
-      ["Espaço Sequoia", "São José dos Campos", "Avenida da Aclimação 622, Jardim Alvorada", "https://www.openstreetmap.org/node/13790916285", "https://images.unsplash.com/photo-1720139290958-d8676702c3ed?w=640&q=70&auto=format&fit=crop", 0],
-      ["Grand Plaza Work", "Santo André", "", "https://www.openstreetmap.org/node/13854603094", "https://images.unsplash.com/photo-1653463174225-fb1c604b8812?w=640&q=70&auto=format&fit=crop", 0],
-      ["It Coworking", "Presidente Prudente", "", "https://www.openstreetmap.org/node/14212062972", "https://images.unsplash.com/photo-1606836607008-af1ec58251eb?w=640&q=70&auto=format&fit=crop", 0],
-      ["Innovare Cowork", "Vinhedo", "Avenida Páscoa Zanetti Trevisan 510", "https://innovarecoworking.com.br/", "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=640&q=70&auto=format&fit=crop", 0],
-      ["Workspace", "São Paulo", "", "https://www.openstreetmap.org/way/334734582", "https://images.unsplash.com/photo-1643267514395-b36b3f7e8281?w=640&q=70&auto=format&fit=crop", 0],
-      ["Casa B2Mamy", "São Paulo", "Rua Mateus Grou 576, Pinheiros", "https://www.b2mamy.com.br/", "https://images.unsplash.com/photo-1700809888987-cf2b29ecbd2c?w=640&q=70&auto=format&fit=crop", 0],
-      ["Teia Pinheiros", "São Paulo", "Rua Sumidouro 580, Pinheiros", "https://adesampa.com.br/teia/work/pinheiros/", "https://images.unsplash.com/photo-1700809887584-0798672b1d48?w=640&q=70&auto=format&fit=crop", 1],
-      ["Unique Building Offices", "Vinhedo", "Rua Célia P. Monteiro 250", "https://www.openstreetmap.org/way/558480248", "https://images.unsplash.com/photo-1555212697-194d092e3b8f?w=640&q=70&auto=format&fit=crop", 0],
-      ["Global Labs", "Araraquara", "", "https://www.openstreetmap.org/way/614283374", "https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?w=640&q=70&auto=format&fit=crop", 0],
-      ["Co-necta Coworking", "São José dos Campos", "Praça Chuí 35, Vila Ema", "https://www.co-necta.com/", "https://images.unsplash.com/photo-1598016677484-ad34c3fd766e?w=640&q=70&auto=format&fit=crop", 0],
-      ["Vilinha", "São José dos Campos", "Rua José Francisco Alves 173, Vila Ema", "https://www.openstreetmap.org/way/638633572", "https://images.unsplash.com/photo-1758630737900-a28682c5aa69?w=640&q=70&auto=format&fit=crop", 0],
-      ["L'Oasi Coworking", "São José dos Campos", "Rua Coronel José Domingues de Vasconcelos 181, Vila Adyana", "https://loasicoworking.com.br/", "https://images.unsplash.com/photo-1526887593587-a307ea5d46b4?w=640&q=70&auto=format&fit=crop", 0],
-      ["Grand Hub", "Campinas", "Rua José Lins do Rego 129, Parque Alto Taquaral", "https://grandhub.com.br/", "https://images.unsplash.com/photo-1594849966511-77c211e68154?w=640&q=70&auto=format&fit=crop", 0],
-      ["Espaço Empresarial", "Descalvado", "Rua Nicolau Antônio Lobo", "https://www.openstreetmap.org/way/1209443684", "https://images.unsplash.com/photo-1597935258735-285ded529e93?w=640&q=70&auto=format&fit=crop", 0],
-      ["Área p/ 160 pessoas", "São Paulo", "", "https://www.openstreetmap.org/way/1500323992", "https://images.unsplash.com/photo-1603673329776-28248af53fc0?w=640&q=70&auto=format&fit=crop", 0],
-      ["Think Tech & Coworking", "Boituva", "Avenida Zélia de Lima Rosa", "https://www.openstreetmap.org/way/1503798058", "https://images.unsplash.com/photo-1603673319826-2f109cbf42aa?w=640&q=70&auto=format&fit=crop", 0],
-      ["Casa da Juventude Wiliam Paulo Venâncio Pereira", "Boituva", "Rua Benedito Rodrigues de Melo 300", "https://www.openstreetmap.org/way/1504083399", "https://images.unsplash.com/photo-1652738318959-c48d4ee026cb?w=640&q=70&auto=format&fit=crop", 0],
-      ["Teia Grajaú", "São Paulo", "Rua Maria Moassab Barbour S/N, Cantinho do Céu", "https://adesampa.com.br/teia/work/grajau/", "https://images.unsplash.com/photo-1770992225357-21eb44fcf04a?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Interlagos", "São Paulo", "Av. Interlagos 6122, Interlagos", "https://adesampa.com.br/teia/work/interlagos/", "https://images.unsplash.com/photo-1614250836482-b596f7494f2f?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Lapa", "São Paulo", "Rua Catão 611, Vila Romana", "https://adesampa.com.br/teia/work/lapa/", "https://images.unsplash.com/photo-1770992225308-154250075727?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Parque Novo Mundo", "São Paulo", "Av. Ernesto Augusto Lopes 100, Parque Vila Maria", "https://adesampa.com.br/teia/work/parque-novo-mundo/", "https://images.unsplash.com/photo-1770993151205-f9534b48eb8b?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Pinheirinho", "São Paulo", "Rua Camilo Zanotti 92, Conjunto City Jaraguá", "https://adesampa.com.br/teia/work/pinheirinho/", "https://images.unsplash.com/photo-1611484488893-77e78e3f8b9a?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia São Miguel Paulista", "São Paulo", "Rua Ana Flora Pinheiro de Sousa 76, Vila Jacuí", "https://adesampa.com.br/teia/work/sao-miguel-paulista/", "https://images.unsplash.com/photo-1770992190476-3f1b0a116c58?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Tamanduateí", "São Paulo", "Av. Presidente Wilson 4801, Vila Independência", "https://adesampa.com.br/teia/work/tamanduatei/", "https://images.unsplash.com/photo-1770992161088-7ad66282c9af?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Perus", "São Paulo", "Rua Antônio Maia 651, Vila Perus", "https://adesampa.com.br/teia/work/teia-perus/", "https://images.unsplash.com/photo-1557681653-e7f58f1e3043?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Três Lagos", "São Paulo", "Rua Maria Moura da Conceição S/N, Jardim Belcito", "https://adesampa.com.br/teia/work/tres-lagos/", "https://images.unsplash.com/photo-1630283018262-d0df4afc2fef?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Vergueiro", "São Paulo", "Rua Vergueiro 1000, Liberdade", "https://adesampa.com.br/teia/work/vergueiro/", "https://images.unsplash.com/photo-1770992161135-e566047ddc22?w=640&q=70&auto=format&fit=crop", 1],
-      ["Teia Vila Curuçá", "São Paulo", "Av. Marechal Tito 3452, Itaim Paulista", "https://adesampa.com.br/teia/work/vila-curuca/", "https://images.unsplash.com/photo-1794074599849-c724183b937e?w=640&q=70&auto=format&fit=crop", 1],
-      ["GoWork Itaim Bibi 2", "São Paulo", "Rua Renato Paes de Barros 33, Itaim Bibi", "https://www.gowork.com.br/coworking-9-julho-sao-paulo/", "https://images.unsplash.com/photo-1770992203133-263e3034a367?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Alameda Santos", "São Paulo", "Alameda Santos 647", "https://www.gowork.com.br/coworking-alameda-santos-sp/", "https://images.unsplash.com/photo-1770992161068-cff084f5ad04?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Funchal", "São Paulo", "Rua Funchal 538, Vila Olímpia", "https://www.gowork.com.br/coworking-berrini-sp/", "https://images.unsplash.com/photo-1587717468251-4c747c3b1fe6?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Paulista 475", "São Paulo", "Avenida Paulista 475", "https://www.gowork.com.br/coworking-brigadeiro-sp/", "https://images.unsplash.com/photo-1605797491749-0c6989a44356?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Paulista 2202", "São Paulo", "Avenida Paulista 2202", "https://www.gowork.com.br/coworking-consolacao-sp/", "https://images.unsplash.com/photo-1646215993365-125e6428e1dc?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Fradique Coutinho", "São Paulo", "Rua dos Pinheiros 498, Pinheiros", "https://www.gowork.com.br/coworking-fradique-coutinho-sp/", "https://images.unsplash.com/photo-1740933084056-078fac872bff?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Jardim Paulista", "São Paulo", "Alameda Ministro Rocha Azevedo 912, Jardim Paulista", "https://www.gowork.com.br/coworking-jardim-paulista-sp/", "https://images.unsplash.com/photo-1703355685952-03ed19f70f51?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Butantã 468", "São Paulo", "Rua Butantã 468, Pinheiros", "https://www.gowork.com.br/coworking-morumbi-sp/", "https://images.unsplash.com/photo-1771147372627-7fffe86cf00b?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Paulista 302", "São Paulo", "Avenida Paulista 302", "https://www.gowork.com.br/coworking-bela-vista-sp/", "https://images.unsplash.com/photo-1716703432136-eb99e503a16c?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Joaquim Antunes", "São Paulo", "Rua Joaquim Antunes 470, Pinheiros", "https://www.gowork.com.br/coworking-joaquim-antunes-sp/", "https://images.unsplash.com/photo-1772112334844-2eed0111e690?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Amauri 227", "São Paulo", "Rua Amauri 227, Itaim Bibi", "https://www.gowork.com.br/coworking-rua-amauri-sp/", "https://images.unsplash.com/photo-1766802981801-4b4a9a1d8f1c?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Itaim Bibi 1", "São Paulo", "Rua Renato Paes de Barros 618, Itaim Bibi", "https://www.gowork.com.br/coworking-santo-amaro-sp/", "https://images.unsplash.com/photo-1631248119882-c30225ac9904?w=640&q=70&auto=format&fit=crop", 0],
-      ["GoWork Amauri 116", "São Paulo", "Rua Amauri 116, Itaim Bibi", "https://www.gowork.com.br/coworking-jardim-europa-sp/", "https://images.unsplash.com/photo-1532103054090-3491f1a05d0d?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Norte-Sul 1549", "Campinas", "Avenida José de Souza Campos 1549, Cambuí", "https://eurekacoworking.com/locais/av-norte-sul-1549/", "https://images.unsplash.com/photo-1794415287131-2b8bbb5e06b5?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Norte-Sul 507", "Campinas", "Avenida José de Souza Campos 507, Cambuí", "https://eurekacoworking.com/locais/av-norte-sul-507/", "https://images.unsplash.com/photo-1716703432377-0f8e64f7914c?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Paulista 2439", "São Paulo", "Avenida Paulista 2439", "https://eurekacoworking.com/locais/av-paulista-2439/", "https://images.unsplash.com/photo-1687945727613-a4d06cc41024?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Paulista 460", "São Paulo", "Avenida Paulista 460", "https://eurekacoworking.com/locais/av-paulista-460/", "https://images.unsplash.com/photo-1572025442348-511bdcae389b?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Paulista 688", "São Paulo", "Avenida Paulista 688", "https://eurekacoworking.com/locais/av-paulista-688/", "https://images.unsplash.com/photo-1771147372799-d94991e92ce7?w=640&q=70&auto=format&fit=crop", 0],
-      ["Eureka Casa Guararapes", "São Paulo", "Avenida Brasil 637", "https://eurekacoworking.com/locais/casa-guararapes/", "https://images.unsplash.com/photo-1771147372634-976f022c0033?w=640&q=70&auto=format&fit=crop", 0],
-      ["Workflex Jardim Satélite", "São José dos Campos", "Avenida Andrômeda 227, Jardim Satélite", "https://www.meuworkflex.com.br/", "https://images.unsplash.com/photo-1761735486549-7a6a04e67061?w=640&q=70&auto=format&fit=crop", 0],
-      ["Workflex Jardim Aquarius", "São José dos Campos", "Avenida Comendador Vicente de Paulo Penido 564, Jardim Aquarius", "https://www.meuworkflex.com.br/", "https://images.unsplash.com/photo-1629640868376-373f05c618fc?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Paulista Casa das Rosas", "São Paulo", "Avenida Paulista 37, Bela Vista", "https://www.myspacesworks.com/centre/1592/details", "https://images.unsplash.com/photo-1794415286919-b9178fea600f?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Jardins – Tutoia", "São Paulo", "Rua Manuel da Nóbrega 676, Paraíso", "https://www.myspacesworks.com/centre/6931/details", "https://images.unsplash.com/photo-1793392600229-c501561037a5?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Liberdade – São Joaquim", "São Paulo", "Avenida da Liberdade 851, Liberdade", "https://www.myspacesworks.com/centre/6979/details", "https://images.unsplash.com/photo-1766802981831-8baf453bb1ee?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Paulista Center 3", "São Paulo", "Avenida Paulista 2064", "https://www.myspacesworks.com/centre/4427/details", "https://images.unsplash.com/photo-1758630737403-1bda34e3f98e?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Centro XV de Novembro", "São Paulo", "Rua XV de Novembro 228, Centro", "https://www.myspacesworks.com/centre/7335/details", "https://images.unsplash.com/photo-1771270759486-1f7703945072?w=640&q=70&auto=format&fit=crop", 0],
-      ["IWG Paulista Consolação – Edifício São Luiz", "São Paulo", "Avenida Paulista 2300", "https://www.myspacesworks.com/centre/323/details", "https://images.unsplash.com/photo-1794415287161-30edac5974c6?w=640&q=70&auto=format&fit=crop", 0],
-      ["Regus Frei Caneca – Bela Vista", "São Paulo", "Rua Antônio Carlos 220, Consolação", "https://www.myspacesworks.com/centre/6995/details", "https://images.unsplash.com/photo-1761818645928-47e5dad8ec76?w=640&q=70&auto=format&fit=crop", 0],
-      ["Club Coworking Avenida Paulista", "São Paulo", "Avenida Paulista 2028, Bela Vista", "https://clubcoworking.com.br/locais/club-coworking-av-paulista/", "https://images.unsplash.com/photo-1772164585108-f391c1b1771a?w=640&q=70&auto=format&fit=crop", 0],
-      ["Club Coworking Faria Lima", "São Paulo", "Avenida Presidente Juscelino Kubitschek 1327, Itaim Bibi", "https://clubcoworking.com.br/locais/club-coworking-faria-lima/", "https://images.unsplash.com/photo-1774186184471-32c1339d2d8c?w=640&q=70&auto=format&fit=crop", 0],
-      ["Club Coworking Pinheiros", "São Paulo", "Rua Pais Leme 524, Pinheiros", "https://clubcoworking.com.br/locais/club-coworking-pinheiros/", "https://images.unsplash.com/photo-1774186184383-90fc06307e77?w=640&q=70&auto=format&fit=crop", 0]
+      ["Eureka Coworking", "São Paulo", "Rua Ernesto de Oliveira", "https://www.openstreetmap.org/node/5138765265", "./catalogo-fotos/GWe0dlVD9e0.webp", 0],
+      ["Ninho coworking", "Ubatuba", "Rua Leovigildo Dias Vieira 1534, Itaguá", "https://wiki.ubatuba.cc/doku.php?id=ninho:ninho", "./catalogo-fotos/zCQsBI7ZltQ.webp", 0],
+      ["Google for Startups Campus São Paulo", "São Paulo", "Rua Coronel Oscar Porto 70", "https://www.openstreetmap.org/node/6073219264", "./catalogo-fotos/_VOotpSw5nc.webp", 0],
+      ["ÔSHI Apollo Center", "São José dos Campos", "Avenida Nove de Julho 765, Jardim Apolo", "https://www.openstreetmap.org/node/6532250296", "./catalogo-fotos/srTPWPbK0Dg.webp", 0],
+      ["Workflex", "São José dos Campos", "Rua dos Piquirões 40, Parque Residencial Aquarius", "https://www.openstreetmap.org/node/6932166625", "./catalogo-fotos/3HP6_D9hxFY.webp", 0],
+      ["Flexpoint Office", "Santana de Parnaíba", "Avenida Valville 189A", "https://www.openstreetmap.org/node/10916472299", "./catalogo-fotos/kTlUazWP5b0.webp", 0],
+      ["Ibrawork Open Innovation", "São Paulo", "", "https://www.openstreetmap.org/node/10990133927", "./catalogo-fotos/TNJdsXC_wtY.webp", 0],
+      ["Sextante Coworking", "São Paulo", "Rua Alceu Wamosy 20", "https://www.openstreetmap.org/node/10992121087", "./catalogo-fotos/BN7UlHMejko.webp", 0],
+      ["Base Coworking", "São Paulo", "Avenida Francisco Matarazzo 1705", "https://basecoworking.space/", "./catalogo-fotos/P6hueeKfmQE.webp", 0],
+      ["King Coworking", "Campinas", "", "https://www.openstreetmap.org/node/11592315634", "./catalogo-fotos/jjhvyxm34nY.webp", 0],
+      ["Escinter", "São Paulo", "", "https://www.openstreetmap.org/node/12879115834", "./catalogo-fotos/Q1zJtNdMEQY.webp", 0],
+      ["Borboleta", "Sorocaba", "Avenida Presidente Kennedy 239", "https://www.openstreetmap.org/node/13332644971", "./catalogo-fotos/4LaFanthIOw.webp", 0],
+      ["gowork", "São Paulo", "", "https://www.openstreetmap.org/node/13338904567", "./catalogo-fotos/matzZGQk4o4.webp", 0],
+      ["youw", "São Paulo", "", "https://www.openstreetmap.org/node/13338911083", "./catalogo-fotos/LFbIWlI0GFw.webp", 0],
+      ["Espaço Sequoia", "São José dos Campos", "Avenida da Aclimação 622, Jardim Alvorada", "https://www.openstreetmap.org/node/13790916285", "./catalogo-fotos/DeDWCcLUHSs.webp", 0],
+      ["Grand Plaza Work", "Santo André", "", "https://www.openstreetmap.org/node/13854603094", "./catalogo-fotos/cpDBPCwTs2s.webp", 0],
+      ["It Coworking", "Presidente Prudente", "", "https://www.openstreetmap.org/node/14212062972", "./catalogo-fotos/V5Pg4sc6CAs.webp", 0],
+      ["Innovare Cowork", "Vinhedo", "Avenida Páscoa Zanetti Trevisan 510", "https://innovarecoworking.com.br/", "./catalogo-fotos/wJ7yGwz2-00.webp", 0],
+      ["Workspace", "São Paulo", "", "https://www.openstreetmap.org/way/334734582", "./catalogo-fotos/p2u7eu00DCA.webp", 0],
+      ["Casa B2Mamy", "São Paulo", "Rua Mateus Grou 576, Pinheiros", "https://www.b2mamy.com.br/", "./catalogo-fotos/fftMS_6sRHo.webp", 0],
+      ["Teia Pinheiros", "São Paulo", "Rua Sumidouro 580, Pinheiros", "https://adesampa.com.br/teia/work/pinheiros/", "./catalogo-fotos/HYYHvBsZOfU.webp", 1],
+      ["Unique Building Offices", "Vinhedo", "Rua Célia P. Monteiro 250", "https://www.openstreetmap.org/way/558480248", "./catalogo-fotos/lB9ylP8e9Sg.webp", 0],
+      ["Global Labs", "Araraquara", "", "https://www.openstreetmap.org/way/614283374", "./catalogo-fotos/B74lBYC3PXI.webp", 0],
+      ["Co-necta Coworking", "São José dos Campos", "Praça Chuí 35, Vila Ema", "https://www.co-necta.com/", "./catalogo-fotos/5684tm9pat8.webp", 0],
+      ["Vilinha", "São José dos Campos", "Rua José Francisco Alves 173, Vila Ema", "https://www.openstreetmap.org/way/638633572", "./catalogo-fotos/IN_YVhv-Le8.webp", 0],
+      ["L'Oasi Coworking", "São José dos Campos", "Rua Coronel José Domingues de Vasconcelos 181, Vila Adyana", "https://loasicoworking.com.br/", "./catalogo-fotos/Zg9R__O-8fM.webp", 0],
+      ["Grand Hub", "Campinas", "Rua José Lins do Rego 129, Parque Alto Taquaral", "https://grandhub.com.br/", "./catalogo-fotos/naL5IO2dT40.webp", 0],
+      ["Espaço Empresarial", "Descalvado", "Rua Nicolau Antônio Lobo", "https://www.openstreetmap.org/way/1209443684", "./catalogo-fotos/4eld0s-hwoo.webp", 0],
+      ["Área p/ 160 pessoas", "São Paulo", "", "https://www.openstreetmap.org/way/1500323992", "./catalogo-fotos/Niv2v0idsv0.webp", 0],
+      ["Think Tech & Coworking", "Boituva", "Avenida Zélia de Lima Rosa", "https://www.openstreetmap.org/way/1503798058", "./catalogo-fotos/tkhUqM1Eq1E.webp", 0],
+      ["Casa da Juventude Wiliam Paulo Venâncio Pereira", "Boituva", "Rua Benedito Rodrigues de Melo 300", "https://www.openstreetmap.org/way/1504083399", "./catalogo-fotos/yApMfJ8sh18.webp", 0],
+      ["Teia Grajaú", "São Paulo", "Rua Maria Moassab Barbour S/N, Cantinho do Céu", "https://adesampa.com.br/teia/work/grajau/", "./catalogo-fotos/DKV-jw5Hu0g.webp", 1],
+      ["Teia Interlagos", "São Paulo", "Av. Interlagos 6122, Interlagos", "https://adesampa.com.br/teia/work/interlagos/", "./catalogo-fotos/vYXBUftnh9s.webp", 1],
+      ["Teia Lapa", "São Paulo", "Rua Catão 611, Vila Romana", "https://adesampa.com.br/teia/work/lapa/", "./catalogo-fotos/lZkRGePI5HA.webp", 1],
+      ["Teia Parque Novo Mundo", "São Paulo", "Av. Ernesto Augusto Lopes 100, Parque Vila Maria", "https://adesampa.com.br/teia/work/parque-novo-mundo/", "./catalogo-fotos/OomWjRY_qPY.webp", 1],
+      ["Teia Pinheirinho", "São Paulo", "Rua Camilo Zanotti 92, Conjunto City Jaraguá", "https://adesampa.com.br/teia/work/pinheirinho/", "./catalogo-fotos/Z4qAX447FEU.webp", 1],
+      ["Teia São Miguel Paulista", "São Paulo", "Rua Ana Flora Pinheiro de Sousa 76, Vila Jacuí", "https://adesampa.com.br/teia/work/sao-miguel-paulista/", "./catalogo-fotos/5hGx8Ak_0as.webp", 1],
+      ["Teia Tamanduateí", "São Paulo", "Av. Presidente Wilson 4801, Vila Independência", "https://adesampa.com.br/teia/work/tamanduatei/", "./catalogo-fotos/mBcar0a3Fj8.webp", 1],
+      ["Teia Perus", "São Paulo", "Rua Antônio Maia 651, Vila Perus", "https://adesampa.com.br/teia/work/teia-perus/", "./catalogo-fotos/xv8XBza8Z5k.webp", 1],
+      ["Teia Três Lagos", "São Paulo", "Rua Maria Moura da Conceição S/N, Jardim Belcito", "https://adesampa.com.br/teia/work/tres-lagos/", "./catalogo-fotos/9lPRtU-mZRg.webp", 1],
+      ["Teia Vergueiro", "São Paulo", "Rua Vergueiro 1000, Liberdade", "https://adesampa.com.br/teia/work/vergueiro/", "./catalogo-fotos/3pfPFO8XRbI.webp", 1],
+      ["Teia Vila Curuçá", "São Paulo", "Av. Marechal Tito 3452, Itaim Paulista", "https://adesampa.com.br/teia/work/vila-curuca/", "./catalogo-fotos/HjKoLK6Eif0.webp", 1],
+      ["GoWork Itaim Bibi 2", "São Paulo", "Rua Renato Paes de Barros 33, Itaim Bibi", "https://www.gowork.com.br/coworking-9-julho-sao-paulo/", "./catalogo-fotos/hjdM_mlzzWY.webp", 0],
+      ["GoWork Alameda Santos", "São Paulo", "Alameda Santos 647", "https://www.gowork.com.br/coworking-alameda-santos-sp/", "./catalogo-fotos/lilNr5W_FFU.webp", 0],
+      ["GoWork Funchal", "São Paulo", "Rua Funchal 538, Vila Olímpia", "https://www.gowork.com.br/coworking-berrini-sp/", "./catalogo-fotos/UNVvKmnjzKs.webp", 0],
+      ["GoWork Paulista 475", "São Paulo", "Avenida Paulista 475", "https://www.gowork.com.br/coworking-brigadeiro-sp/", "./catalogo-fotos/537j94qTwDc.webp", 0],
+      ["GoWork Paulista 2202", "São Paulo", "Avenida Paulista 2202", "https://www.gowork.com.br/coworking-consolacao-sp/", "./catalogo-fotos/OiHtbBm6tj4.webp", 0],
+      ["GoWork Fradique Coutinho", "São Paulo", "Rua dos Pinheiros 498, Pinheiros", "https://www.gowork.com.br/coworking-fradique-coutinho-sp/", "./catalogo-fotos/PvNXRpRfbwo.webp", 0],
+      ["GoWork Jardim Paulista", "São Paulo", "Alameda Ministro Rocha Azevedo 912, Jardim Paulista", "https://www.gowork.com.br/coworking-jardim-paulista-sp/", "./catalogo-fotos/ZCDA1-cih6o.webp", 0],
+      ["GoWork Butantã 468", "São Paulo", "Rua Butantã 468, Pinheiros", "https://www.gowork.com.br/coworking-morumbi-sp/", "./catalogo-fotos/Jrq1Bmb2Mmk.webp", 0],
+      ["GoWork Paulista 302", "São Paulo", "Avenida Paulista 302", "https://www.gowork.com.br/coworking-bela-vista-sp/", "./catalogo-fotos/Xm67QMObhNs.webp", 0],
+      ["GoWork Joaquim Antunes", "São Paulo", "Rua Joaquim Antunes 470, Pinheiros", "https://www.gowork.com.br/coworking-joaquim-antunes-sp/", "./catalogo-fotos/Je5JlRkxseU.webp", 0],
+      ["GoWork Amauri 227", "São Paulo", "Rua Amauri 227, Itaim Bibi", "https://www.gowork.com.br/coworking-rua-amauri-sp/", "./catalogo-fotos/eyz70mo9x-E.webp", 0],
+      ["GoWork Itaim Bibi 1", "São Paulo", "Rua Renato Paes de Barros 618, Itaim Bibi", "https://www.gowork.com.br/coworking-santo-amaro-sp/", "./catalogo-fotos/i5IuumGvics.webp", 0],
+      ["GoWork Amauri 116", "São Paulo", "Rua Amauri 116, Itaim Bibi", "https://www.gowork.com.br/coworking-jardim-europa-sp/", "./catalogo-fotos/nZ50HrjAFNc.webp", 0],
+      ["Eureka Norte-Sul 1549", "Campinas", "Avenida José de Souza Campos 1549, Cambuí", "https://eurekacoworking.com/locais/av-norte-sul-1549/", "./catalogo-fotos/8ZGZYOLeYz0.webp", 0],
+      ["Eureka Norte-Sul 507", "Campinas", "Avenida José de Souza Campos 507, Cambuí", "https://eurekacoworking.com/locais/av-norte-sul-507/", "./catalogo-fotos/PEjEZzNx4GY.webp", 0],
+      ["Eureka Paulista 2439", "São Paulo", "Avenida Paulista 2439", "https://eurekacoworking.com/locais/av-paulista-2439/", "./catalogo-fotos/ri3EqQWYahM.webp", 0],
+      ["Eureka Paulista 460", "São Paulo", "Avenida Paulista 460", "https://eurekacoworking.com/locais/av-paulista-460/", "./catalogo-fotos/m2RFkLGL8Qs.webp", 0],
+      ["Eureka Paulista 688", "São Paulo", "Avenida Paulista 688", "https://eurekacoworking.com/locais/av-paulista-688/", "./catalogo-fotos/Ct6XLcNY_80.webp", 0],
+      ["Eureka Casa Guararapes", "São Paulo", "Avenida Brasil 637", "https://eurekacoworking.com/locais/casa-guararapes/", "./catalogo-fotos/0_OlKblZ4eY.webp", 0],
+      ["Workflex Jardim Satélite", "São José dos Campos", "Avenida Andrômeda 227, Jardim Satélite", "https://www.meuworkflex.com.br/", "./catalogo-fotos/bDABXzkqexg.webp", 0],
+      ["Workflex Jardim Aquarius", "São José dos Campos", "Avenida Comendador Vicente de Paulo Penido 564, Jardim Aquarius", "https://www.meuworkflex.com.br/", "./catalogo-fotos/-EljnGHqRvU.webp", 0],
+      ["IWG Paulista Casa das Rosas", "São Paulo", "Avenida Paulista 37, Bela Vista", "https://www.myspacesworks.com/centre/1592/details", "./catalogo-fotos/YnqYhUioGRY.webp", 0],
+      ["IWG Jardins – Tutoia", "São Paulo", "Rua Manuel da Nóbrega 676, Paraíso", "https://www.myspacesworks.com/centre/6931/details", "./catalogo-fotos/8yCw47vChI0.webp", 0],
+      ["IWG Liberdade – São Joaquim", "São Paulo", "Avenida da Liberdade 851, Liberdade", "https://www.myspacesworks.com/centre/6979/details", "./catalogo-fotos/rm3PeMyY2GU.webp", 0],
+      ["IWG Paulista Center 3", "São Paulo", "Avenida Paulista 2064", "https://www.myspacesworks.com/centre/4427/details", "./catalogo-fotos/PeRMFBdrScs.webp", 0],
+      ["IWG Centro XV de Novembro", "São Paulo", "Rua XV de Novembro 228, Centro", "https://www.myspacesworks.com/centre/7335/details", "./catalogo-fotos/Q31mm9jfUWU.webp", 0],
+      ["IWG Paulista Consolação – Edifício São Luiz", "São Paulo", "Avenida Paulista 2300", "https://www.myspacesworks.com/centre/323/details", "./catalogo-fotos/3I2hBX2ruq4.webp", 0],
+      ["Regus Frei Caneca – Bela Vista", "São Paulo", "Rua Antônio Carlos 220, Consolação", "https://www.myspacesworks.com/centre/6995/details", "./catalogo-fotos/K-Cj2udYd4g.webp", 0],
+      ["Club Coworking Avenida Paulista", "São Paulo", "Avenida Paulista 2028, Bela Vista", "https://clubcoworking.com.br/locais/club-coworking-av-paulista/", "./catalogo-fotos/PFaIaIwhlGc.webp", 0],
+      ["Club Coworking Faria Lima", "São Paulo", "Avenida Presidente Juscelino Kubitschek 1327, Itaim Bibi", "https://clubcoworking.com.br/locais/club-coworking-faria-lima/", "./catalogo-fotos/PK-XFfQgDGw.webp", 0],
+      ["Club Coworking Pinheiros", "São Paulo", "Rua Pais Leme 524, Pinheiros", "https://clubcoworking.com.br/locais/club-coworking-pinheiros/", "./catalogo-fotos/56U797Gamac.webp", 0]
     ]
   </script>
   <script>
@@ -400,6 +398,7 @@
       const image = element("img");
       const label = element("span", "credit", "Imagem ilustrativa");
       image.alt = "";
+      image.decoding = "async";
       label.hidden = fallback.hidden = true;
       box.dataset.state = "loading";
       if (lazy) image.loading = "lazy";
@@ -407,7 +406,12 @@
         box.dataset.state = "loaded";
         label.hidden = false;
       }, { once: true });
-      image.addEventListener("error", () => {
+      image.addEventListener("error", function showFallback() {
+        if (location.protocol === "file:" && image.getAttribute("src") === venue.photo) {
+          image.addEventListener("error", showFallback, { once: true });
+          image.src = venue.photo.replace("./catalogo-fotos/", "../src/assets/workspaces/catalog/");
+          return;
+        }
         box.dataset.state = "error";
         fallback.hidden = false;
         image.remove();
@@ -450,9 +454,8 @@
       $("empty-copy").textContent = $("saved").checked && !favorites.size
         ? "Você ainda não salvou espaços. Volte ao catálogo para escolher seus favoritos."
         : "Tente buscar outro termo ou combinar menos filtros.";
-      const cards = results.map((venue, i) => {
+      const cards = results.map(venue => {
         const card = element("article", "card");
-        card.style.setProperty("--delay", Math.min(i, 7) * 35 + "ms");
         const body = element("div", "card-body");
         const actions = element("div", "actions");
         const detail = element("button", "control primary", "Ver detalhes");
@@ -469,7 +472,7 @@
         const badges = element("p");
         badges.append(element("span", "badge", venue.free ? "Gratuito" : "Consulte valores"));
         body.append(element("h2", "", venue.name), summary, badges, actions);
-        card.append(photoFor(venue, i >= 4), body);
+        card.append(photoFor(venue, true), body);
         return card;
       });
       $("list").replaceChildren(...cards);
@@ -477,6 +480,11 @@
 
     // Ficha modal, navegação por teclado e compartilhamento.
     const dialog = $("detail");
+    function setExternalLink(link, url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
     function openDetail(venue, trigger, writeHash = true) {
       current = venue;
       opener = trigger;
@@ -487,14 +495,14 @@
       $("detail-photo").replaceChildren(photoFor(venue, false));
       $("source").hidden = !venue.source;
       if (venue.source) {
-        $("source").href = venue.source;
+        setExternalLink($("source"), venue.source);
         $("source").textContent = new URL(venue.source).hostname.includes("openstreetmap.org") ? "Ver fonte" : "Ver site";
       }
       $("directions").hidden = !venue.address;
       const maps = new URL("https://www.google.com/maps/search/");
       maps.searchParams.set("api", "1");
       maps.searchParams.set("query", [venue.address, venue.city, "SP, Brasil"].filter(Boolean).join(", "));
-      $("directions").href = maps.href;
+      setExternalLink($("directions"), maps.href);
       $("share-link").hidden = true;
       $("share-feedback").textContent = "";
       favoriteState($("detail-save"), venue);
