@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_scope.dart';
 import 'models/space.dart';
@@ -31,7 +31,7 @@ Future<String?> toggleFavorite(
     }
     return null;
   } on ApiException catch (e) {
-    apply(space.id, !next);
+    if (context.mounted) apply(space.id, !next);
     return e.message;
   }
 }

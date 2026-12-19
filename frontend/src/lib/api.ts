@@ -1,3 +1,5 @@
+import { STATIC_MODE, STATIC_NOTICE } from './staticMode'
+
 export const API_URL: string =
     import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
@@ -37,6 +39,8 @@ export async function request<T>(
     path: string,
     options: { method?: string; body?: unknown; form?: FormData; token?: string | null } = {},
 ): Promise<T> {
+    if (STATIC_MODE) throw new ApiError(STATIC_NOTICE, 503)
+
     const headers: Record<string, string> = { Accept: 'application/json' }
     // Com FormData o navegador define o Content-Type (com o boundary) sozinho
     if (options.body !== undefined) headers['Content-Type'] = 'application/json'
@@ -91,77 +95,4 @@ export const authApi = {
 
     logout: (token: string) =>
         request<{ message: string }>('/auth/logout', { method: 'POST', token }),
-}
-
-export interface BookingPayload {
-    start_time: string
-    end_time: string
-    notes?: string
-}
-
-export interface BookingPreviewResult {
-    available: boolean
-    total_price: number
-    duration_hours: number
-    message: string
-    errors?: Record<string, string[]>
-}
-
-export const bookingsApi = {
-    preview: (spaceId: number, data: { start_time: string; end_time: string }) =>
-        request<BookingPreviewResult>(`/spaces/${spaceId}/bookings/preview`, {
-            method: 'POST',
-            body: data,
-        }),
-
-    create: (spaceId: number, data: BookingPayload) =>
-        request<{ data: unknown }>(`/spaces/${spaceId}/bookings`, {
-            method: 'POST',
-            body: data,
-            token: tokenStorage.get(),
-        }),
-
-    list: (status?: string) => {
-        const query = status ? `?status=${encodeURIComponent(status)}` : ''
-        return request<{ data: unknown[] }>(`/bookings${query}`, {
-            token: tokenStorage.get(),
-        })
-    },
-
-    get: (id: number) =>
-        request<{ data: unknown }>(`/bookings/${id}`, {
-            token: tokenStorage.get(),
-        }),
-
-    cancel: (id: number, reason?: string) =>
-        request<{ message: string; booking: unknown }>(`/bookings/${id}/cancel`, {
-            method: 'POST',
-            body: { reason },
-            token: tokenStorage.get(),
-        }),
-
-    adminList: (params?: { status?: string; space_id?: number; search?: string; page?: number }) => {
-        const sp = new URLSearchParams()
-        if (params?.status) sp.set('status', params.status)
-        if (params?.space_id) sp.set('space_id', String(params.space_id))
-        if (params?.search) sp.set('search', params.search)
-        if (params?.page) sp.set('page', String(params.page))
-        const q = sp.toString() ? `?${sp.toString()}` : ''
-        return request<{ data: unknown[]; meta?: { current_page: number; last_page: number; total: number } }>(
-            `/admin/bookings${q}`,
-            { token: tokenStorage.get() },
-        )
-    },
-
-    adminUpdateStatus: (id: number, status: string, notes?: string) =>
-        request<{ message: string; booking: unknown }>(`/admin/bookings/${id}/status`, {
-            method: 'PATCH',
-            body: { status, notes },
-            token: tokenStorage.get(),
-        }),
-
-    adminMetrics: () =>
-        request<unknown>('/admin/metrics', {
-            token: tokenStorage.get(),
-        }),
 }

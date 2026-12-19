@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+# Frontend web do Coworking Brasil
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A interface usa React, TypeScript e Vite. A página inicial, os filtros e o mapa
+ficam em `src/pages/` e `src/components/`; as consultas à API ficam em `src/lib/`.
 
-Currently, two official plugins are available:
+## Desenvolvimento local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use uma versão atualizada da série 22 do Node.js (como na CI) e npm.
+A partir deste diretório, instale as versões do lockfile e inicie o Vite:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Abra [http://localhost:5173](http://localhost:5173). Para usar login, cadastro
+e reservas, inicie também o [backend Laravel](../README.md#1-backend-laravel).
+Por padrão, o frontend chama `http://localhost:8000/api`. Para apontar
+para outro endereço, copie [.env.example](.env.example) para `.env.local`
+e ajuste `VITE_API_URL`. O backend precisa autorizar a origem usada pelo
+Vite em `CORS_ALLOWED_ORIGINS` (por exemplo, `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Catálogo sem backend
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Execute `VITE_STATIC_DATA=true npm run dev` para navegar com dados locais.
+Nesse modo, login, cadastro e reservas reais não estão disponíveis. O GitHub
+Pages publica esse modo com `VITE_BASE_PATH=/Coworking-/`.
 
+Também é possível abrir [catalogo.html](public/catalogo.html) ou a
+[versão compacta](public/catalogo-compacto.html) diretamente no navegador,
+sem Vite. Os dois arquivos são independentes da interface React; fotos
+remotas e links externos requerem acesso à internet.
+
+## Verificação
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
+
+O build gera `dist/`; use `npm run preview` para servi-lo localmente.
+O Docker de produção usa a API na mesma origem (`/api`); veja o
+[guia de deploy](../DEPLOY.md).

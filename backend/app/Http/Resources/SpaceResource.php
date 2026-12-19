@@ -2,13 +2,16 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Space;
 use App\Models\SpacePhoto;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\Space */
+/** @mixin Space */
 class SpaceResource extends JsonResource
 {
+    /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
         $photos = $this->relationLoaded('photos') ? $this->photos : collect();
@@ -31,6 +34,12 @@ class SpaceResource extends JsonResource
             'daily_price' => $this->daily_price !== null ? (float) $this->daily_price : null,
             'monthly_price' => $this->monthly_price !== null ? (float) $this->monthly_price : null,
             'is_free' => (bool) $this->is_free,
+            'booking_enabled' => $this->booking_enabled,
+            'source_url' => $this->source_url,
+            'osm_ref' => $this->osm_ref,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
+            'catalog_details' => $this->catalog_details,
 
             // Preenchidos por Space::withStats(); sem isso, ficam nulos/zerados.
             'rating_avg' => ($avg = ($this->resource->getAttributes()['reviews_avg_rating'] ?? null)) !== null ? round((float) $avg, 1) : null,
@@ -39,10 +48,11 @@ class SpaceResource extends JsonResource
 
             'opening_hours' => $this->opening_hours ?? [],
             'availability' => $this->availability ?? [],
+            'timezone' => config('coworking.timezone'),
             'amenities' => $this->amenities ?? [],
             'is_active' => $this->is_active,
             'owner_id' => $this->user_id,
-            'owner' => $this->whenLoaded('user', fn () => ['id' => $this->user->id, 'name' => $this->user->name]),
+            'owner' => $this->whenLoaded('user', fn (User $user) => ['id' => $user->id, 'name' => $user->name]),
 
             'photos' => $photos
                 ->map(fn (SpacePhoto $photo) => [

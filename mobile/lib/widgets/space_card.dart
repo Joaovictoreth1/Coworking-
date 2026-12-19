@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/space.dart';
-import 'common.dart';
 import 'favorite_button.dart';
+import 'space_cover_image.dart';
 
 class SpaceCard extends StatelessWidget {
   final Space space;
@@ -31,7 +31,7 @@ class SpaceCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  NetImage(space.coverUrl),
+                  SpaceCoverImage(space),
                   if (space.isFree)
                     Positioned(
                       top: 8,
@@ -93,7 +93,7 @@ class SpaceCard extends StatelessWidget {
                   if (space.isFree)
                     Text('Entrada gratuita',
                         style: TextStyle(
-                            fontWeight: FontWeight.w600, color: Colors.green.shade800))
+                            fontWeight: FontWeight.w600, color: theme.colorScheme.tertiary))
                   else
                     Wrap(
                       spacing: 12,

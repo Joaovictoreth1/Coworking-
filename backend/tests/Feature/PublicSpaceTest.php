@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\Space;
-use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -51,6 +50,18 @@ class PublicSpaceTest extends TestCase
         $data = $response->json('data');
         $this->assertCount(1, $data);
         $this->assertSame('Hub Faria Lima', $data[0]['name']);
+    }
+
+    public function test_search_treats_like_wildcards_and_escape_character_as_literal_text(): void
+    {
+        $matching = Space::factory()->create(['street' => 'Rua 100%_!']);
+        Space::factory()->create(['street' => 'Rua 100AB!']);
+        Space::factory()->inactive()->create(['street' => 'Rua 100%_!']);
+
+        $this->getJson('/api/spaces?'.http_build_query(['q' => '100%_!']))
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $matching->id);
     }
 
     public function test_can_filter_free_spaces(): void
@@ -104,4 +115,3 @@ class PublicSpaceTest extends TestCase
         $response->assertStatus(404);
     }
 }
-

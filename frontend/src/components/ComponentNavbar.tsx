@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '../auth/context'
-import { href } from '../lib/route'
-import { APP_NAME, NAV_DROPDOWN, NAV_LINKS } from '../lib/site'
+import { href, useRoute } from '../lib/route'
+import { APP_NAME } from '../lib/site'
 import Container from './Container'
 import Dropdown from './Dropdown'
 import {
@@ -30,10 +30,12 @@ interface MobileMenuProps {
 
 // --- Estilos Base ---
 const linkBase =
-    'rounded px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900'
+    'rounded-lg px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900'
+const linkActive = 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800'
 const menuItem =
-    'flex w-full items-center gap-2.5 rounded px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100 hover:text-slate-900'
+    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100 hover:text-slate-900'
 
+<<<<<<< HEAD
 function ResourcesDropdown() {
     return (
         <Dropdown
@@ -65,6 +67,50 @@ function ResourcesDropdown() {
                 ))
             }
         </Dropdown>
+=======
+// --- Hooks Customizados ---
+/** Hook para adicionar debounce em um valor (útil para buscas) */
+function useDebounce<T>(value: T, delay: number): T {
+    const [debouncedValue, setDebouncedValue] = useState<T>(value)
+
+    useEffect(() => {
+        const timer = setTimeout(() => setDebouncedValue(value), delay)
+        return () => clearTimeout(timer)
+    }, [value, delay])
+
+    return debouncedValue
+}
+
+// --- Componentes Menores ---
+function SearchBar({ onSearch, className = '', placeholder = 'Pesquisar' }: SearchBarProps) {
+    const [query, setQuery] = useState('')
+    const debouncedQuery = useDebounce(query, 500) // Aguarda 500ms após parar de digitar
+
+    // Dispara a busca automaticamente via debounce
+    useEffect(() => {
+        if (onSearch) {
+            onSearch(debouncedQuery.trim())
+        }
+    }, [debouncedQuery, onSearch])
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault()
+        onSearch?.(query.trim())
+    }
+
+    return (
+        <form role="search" onSubmit={handleSubmit} className={`relative ${className}`}>
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={placeholder}
+                aria-label={placeholder}
+                className="h-9 w-full rounded border border-slate-200 bg-slate-100 pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white"
+            />
+        </form>
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
     )
 }
 
@@ -81,7 +127,10 @@ function UserMenu() {
             triggerClassName="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 py-1 pl-1 pr-2.5 text-sm text-slate-800 transition hover:bg-slate-100"
             trigger={
                 <>
-                    <span className="grid h-7 w-7 place-items-center rounded-full bg-indigo-500 text-xs font-semibold text-white">
+                    <span
+                        aria-hidden="true"
+                        className="grid h-7 w-7 place-items-center rounded-full bg-indigo-500 text-xs font-semibold text-white"
+                    >
                         {initial ? initial : <UserIcon className="h-4 w-4" />}
                     </span>
                     <span className="hidden max-w-28 truncate sm:inline">
@@ -104,7 +153,7 @@ function UserMenu() {
                             Meu perfil
                         </a>
                         <a href={href('my-bookings')} onClick={close} className={menuItem}>
-                            <span className="text-sm">📅</span>
+                            <span className="text-sm" aria-hidden="true">📅</span>
                             Minhas reservas
                         </a>
                         <a href={href('favorites')} onClick={close} className={menuItem}>
@@ -113,7 +162,7 @@ function UserMenu() {
                         </a>
                         {user.is_admin && (
                             <a href={href('admin-dashboard')} onClick={close} className={menuItem}>
-                                <span className="text-sm">📊</span>
+                                <span className="text-sm" aria-hidden="true">📊</span>
                                 Dashboard Admin
                             </a>
                         )}
@@ -150,26 +199,40 @@ function UserMenu() {
     )
 }
 
+<<<<<<< HEAD
 function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     // Acessibilidade extra: previne rolagem do body quando o menu está aberto
+=======
+function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
+    const { user } = useAuth()
+    const route = useRoute()
+
+    // Acessibilidade extra: previne rolagem do body e fecha com Escape quando o menu está aberto
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden'
-        } else {
+        if (!isOpen) {
             document.body.style.overflow = ''
+            return
         }
+        document.body.style.overflow = 'hidden'
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose()
+        }
+        document.addEventListener('keydown', onKeyDown)
         return () => {
             document.body.style.overflow = ''
+            document.removeEventListener('keydown', onKeyDown)
         }
-    }, [isOpen])
+    }, [isOpen, onClose])
 
     if (!isOpen) return null
 
     return (
-        <div 
-            id="mobile-menu" 
-            className="absolute left-0 top-16 z-30 w-full border-b border-slate-200 bg-white px-4 pb-4 pt-3 shadow-lg lg:hidden"
+        <div
+            id="mobile-menu"
+            className="absolute left-0 top-16 z-30 w-full border-b border-slate-200 bg-white/95 px-4 pb-5 pt-3 shadow-xl backdrop-blur-md lg:hidden"
         >
+<<<<<<< HEAD
             <nav className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
                     <a
@@ -182,19 +245,95 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     </a>
                 ))}
                             </nav>
+=======
+            {onSearch && <SearchBar onSearch={onSearch} className="mb-4" />}
+            <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
+                <a
+                    href={href('home')}
+                    onClick={onClose}
+                    aria-current={route === 'home' ? 'page' : undefined}
+                    className={`${linkBase} py-3 ${route === 'home' ? linkActive : ''}`}
+                >
+                    Explorar espaços
+                </a>
+                {user ? (
+                    <>
+                        <a
+                            href={href('my-bookings')}
+                            onClick={onClose}
+                            aria-current={route === 'my-bookings' ? 'page' : undefined}
+                            className={`${linkBase} py-3 ${route === 'my-bookings' ? linkActive : ''}`}
+                        >
+                            Minhas reservas
+                        </a>
+                        <a
+                            href={href('favorites')}
+                            onClick={onClose}
+                            aria-current={route === 'favorites' ? 'page' : undefined}
+                            className={`${linkBase} py-3 ${route === 'favorites' ? linkActive : ''}`}
+                        >
+                            Meus favoritos
+                        </a>
+                        {user.is_admin && (
+                            <a
+                                href={href('admin-dashboard')}
+                                onClick={onClose}
+                                aria-current={route === 'admin-dashboard' ? 'page' : undefined}
+                                className={`${linkBase} py-3 ${route === 'admin-dashboard' ? linkActive : ''}`}
+                            >
+                                Dashboard Admin
+                            </a>
+                        )}
+                        <a
+                            href={href('spaces')}
+                            onClick={onClose}
+                            aria-current={route === 'spaces' ? 'page' : undefined}
+                            className={`${linkBase} py-3 ${route === 'spaces' ? linkActive : ''}`}
+                        >
+                            {user.is_admin ? 'Gerenciar locais' : 'Meus locais'}
+                        </a>
+                    </>
+                ) : (
+                    <>
+                        <a
+                            href={href('login')}
+                            onClick={onClose}
+                            aria-current={route === 'login' ? 'page' : undefined}
+                            className={`${linkBase} py-3 ${route === 'login' ? linkActive : ''}`}
+                        >
+                            Entrar
+                        </a>
+                        <a
+                            href={href('register')}
+                            onClick={onClose}
+                            aria-current={route === 'register' ? 'page' : undefined}
+                            className={`${linkBase} py-3 ${route === 'register' ? linkActive : ''}`}
+                        >
+                            Criar conta
+                        </a>
+                    </>
+                )}
+            </nav>
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
         </div>
     )
 }
 
 // --- Componente Principal ---
+<<<<<<< HEAD
 export default function ComponentNavbar(_props: NavbarProps) {
+=======
+export default function ComponentNavbar({ onSearch }: NavbarProps) {
+    const { user } = useAuth()
+    const route = useRoute()
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
     const [menuOpen, setMenuOpen] = useState(false)
     const closeMenu = useCallback(() => setMenuOpen(false), [])
 
     // Fecha o menu mobile se a tela for redimensionada para desktop
     useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth >= 1024) { // 1024px é o breakpoint 'lg' do Tailwind
+            if (window.innerWidth >= 1024) {
                 setMenuOpen(false)
             }
         }
@@ -203,26 +342,67 @@ export default function ComponentNavbar(_props: NavbarProps) {
     }, [])
 
     return (
+<<<<<<< HEAD
         <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl">
             <div className="border-b border-slate-200/70">
+=======
+        <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
+            <div className="border-b border-slate-200/80">
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
                 <Container>
                     <div className="flex h-16 items-center gap-3">
                         {/* Esquerda: logo + título */}
                         <a href={href('home')} className="mr-auto flex shrink-0 items-center gap-2.5 lg:mr-0">
                             <Logo />
-                            <span className="font-display text-lg font-semibold tracking-tight text-slate-900">
+                            <span className="font-display text-lg font-bold tracking-tight text-slate-900">
                                 {APP_NAME}
                             </span>
                         </a>
 
-                        {/* Meio: links, dropdown e pesquisa (desktop) */}
+                        {/* Meio: links funcionais com estado ativo (desktop) */}
                         <div className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-                            {NAV_LINKS.map((link) => (
-                                <a key={link.href} href={link.href} className={`${linkBase} py-2`}>
-                                    {link.label}
+                            <nav aria-label="Navegação principal" className="flex items-center gap-1">
+                                <a
+                                    href={href('home')}
+                                    aria-current={route === 'home' ? 'page' : undefined}
+                                    className={`${linkBase} py-2 ${route === 'home' ? linkActive : ''}`}
+                                >
+                                    Explorar
                                 </a>
+<<<<<<< HEAD
                             ))}
                             <ResourcesDropdown />
+=======
+                                {user && (
+                                    <>
+                                        <a
+                                            href={href('my-bookings')}
+                                            aria-current={route === 'my-bookings' ? 'page' : undefined}
+                                            className={`${linkBase} py-2 ${route === 'my-bookings' ? linkActive : ''}`}
+                                        >
+                                            Minhas reservas
+                                        </a>
+                                        <a
+                                            href={href('favorites')}
+                                            aria-current={route === 'favorites' ? 'page' : undefined}
+                                            className={`${linkBase} py-2 ${route === 'favorites' ? linkActive : ''}`}
+                                        >
+                                            Favoritos
+                                        </a>
+                                        {user.is_admin && (
+                                            <a
+                                                href={href('admin-dashboard')}
+                                                aria-current={route === 'admin-dashboard' ? 'page' : undefined}
+                                                className={`${linkBase} py-2 ${route === 'admin-dashboard' ? linkActive : ''}`}
+                                            >
+                                                Admin
+                                            </a>
+                                        )}
+                                    </>
+                                )}
+                            </nav>
+                            {onSearch && <SearchBar onSearch={onSearch} className="ml-3 w-48 xl:w-64" />}
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
                         </div>
 
                         {/* Direita: usuário + botão do menu mobile */}

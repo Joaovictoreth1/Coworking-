@@ -4,15 +4,35 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreBookingRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        foreach (['start_time', 'end_time'] as $field) {
+            $value = $this->input($field);
+            if (! is_string($value)) {
+                continue;
+            }
+
+            $parsed = date_parse($value);
+            if (! $parsed['is_localtime']
+                && $parsed['error_count'] === 0
+                && $parsed['warning_count'] === 0
+                && checkdate((int) $parsed['month'], (int) $parsed['day'], (int) $parsed['year'])) {
+                $this->merge([$field => CarbonImmutable::parse($value, config('coworking.timezone'))->format('Y-m-d\TH:i:s.uP')]);
+            }
+        }
+    }
+
     public function authorize(): bool
     {
         return true;
     }
 
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         return [

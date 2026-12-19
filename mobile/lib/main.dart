@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_scope.dart';
-import 'screens/home_screen.dart';
+import 'screens/app_shell.dart';
 import 'services/auth_service.dart';
 import 'services/spaces_service.dart';
 
@@ -24,12 +24,22 @@ class MyApp extends StatelessWidget {
       spaces: spaces,
       child: MaterialApp(
         title: 'Coworking',
+        locale: const Locale('pt', 'BR'),
+        supportedLocales: const [Locale('pt', 'BR')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
           useMaterial3: true,
         ),
-        home: HomeScreen(auth: auth),
+        darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.indigo,
+            brightness: Brightness.dark,
+          ),
+          useMaterial3: true,
+        ),
+        home: const AppShell(),
       ),
     );
   }

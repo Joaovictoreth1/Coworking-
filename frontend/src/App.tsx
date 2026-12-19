@@ -1,20 +1,59 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useAuth } from './auth/context'
+import ComponentBody from './components/ComponentBody'
 import { ToastContainer } from './components/Toast'
-import { navigate, useRoute, useRouteId, type Route } from './lib/route'
-import SpaceForm from './pages/admin/SpaceForm'
-import SpacesList from './pages/admin/SpacesList'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import Favorites from './pages/Favorites'
+import { href, navigate, useRoute, useRouteId, type Route } from './lib/route'
+import { STATIC_MODE, STATIC_NOTICE } from './lib/staticMode'
+import { primaryButton } from './lib/ui'
 import Home from './pages/Home'
 import Login from './pages/Login'
+<<<<<<< HEAD
 import Profile from './pages/Profile'
 import MyBookings from './pages/MyBookings'
+=======
+>>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
 import Register from './pages/Register'
-import SpaceDetail from './pages/SpaceDetail'
+import AccessDenied from './pages/AccessDenied'
+
+// Caminho crítico (Home/Login/Register) entra no bundle inicial.
+// As demais rotas são carregadas sob demanda (code-splitting), aliviando o
+// primeiro carregamento — sobretudo os painéis admin, que são grandes.
+const SpaceDetail = lazy(() => import('./pages/SpaceDetail'))
+const Favorites = lazy(() => import('./pages/Favorites'))
+const MyBookings = lazy(() => import('./pages/MyBookings'))
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
+const SpacesList = lazy(() => import('./pages/admin/SpacesList'))
+const SpaceForm = lazy(() => import('./pages/admin/SpaceForm'))
 
 const ADMIN_ROUTES: Route[] = ['spaces', 'space-new', 'space-edit', 'admin-dashboard']
+
+const ROUTE_TITLES: Record<Route, string> = {
+    home: 'Coworking Brasil · Encontre e reserve espaços de trabalho',
+    login: 'Entrar · Coworking Brasil',
+    register: 'Criar conta · Coworking Brasil',
+    'space-detail': 'Detalhes do espaço · Coworking Brasil',
+    favorites: 'Meus favoritos · Coworking Brasil',
+    'my-bookings': 'Minhas reservas · Coworking Brasil',
+    'admin-dashboard': 'Painel administrativo · Coworking Brasil',
+    spaces: 'Gerenciar locais · Coworking Brasil',
+    'space-new': 'Novo espaço · Coworking Brasil',
+    'space-edit': 'Editar espaço · Coworking Brasil',
+}
+
+function FullScreenLoader({ label }: { label: string }) {
+    return (
+        <main
+            className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-600"
+            aria-busy="true"
+        >
+            <div className="flex items-center gap-3">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                <span>{label}</span>
+            </div>
+        </main>
+    )
+}
 
 function AppContent() {
     const { user, loading } = useAuth()
@@ -26,7 +65,11 @@ function AppContent() {
     const isPrivateRoute = isAdminRoute || route === 'favorites' || route === 'my-bookings' || route === 'profile'
 
     useEffect(() => {
-        if (loading) return
+        document.title = ROUTE_TITLES[route] ?? ROUTE_TITLES.home
+    }, [route])
+
+    useEffect(() => {
+        if (loading || STATIC_MODE) return
         // Logou/cadastrou? Sai das telas de autenticação e cai na home ou painel.
         if (user && isAuthRoute) navigate(user.is_admin ? 'admin-dashboard' : 'home')
         // Rotas protegidas exigem login
@@ -35,15 +78,20 @@ function AppContent() {
         if (user && !user.is_admin && route === 'admin-dashboard') navigate('home')
     }, [user, loading, isAuthRoute, isPrivateRoute, route])
 
-    if (loading) {
+    if (STATIC_MODE && (isAuthRoute || isPrivateRoute)) {
         return (
-            <main className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-600">
-                <div className="flex items-center gap-3">
-                    <span className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-                    <span>Carregando aplicação...</span>
-                </div>
-            </main>
+            <ComponentBody>
+                <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+                    <h1 className="font-display text-2xl font-bold text-slate-900">Catálogo de coworkings</h1>
+                    <p>{STATIC_NOTICE}</p>
+                    <a href={href('home')} className={primaryButton}>Ver espaços</a>
+                </section>
+            </ComponentBody>
         )
+    }
+
+    if (loading) {
+        return <FullScreenLoader label="Carregando aplicação..." />
     }
 
     if (!user && route === 'login') return <Login onGoRegister={() => navigate('register')} />
@@ -59,7 +107,7 @@ function AppContent() {
         if (!user) return null
         if (route === 'admin-dashboard') return user.is_admin ? <AdminDashboard /> : <Home />
         if (route === 'spaces') return <SpacesList />
-        if (route === 'space-new') return <SpaceForm key="new" id={null} />
+        if (route === 'space-new') return user.is_admin ? <SpaceForm key="new" id={null} /> : <AccessDenied />
         if (route === 'space-edit' && routeId !== null) return <SpaceForm key={routeId} id={routeId} />
     }
 
@@ -67,6 +115,12 @@ function AppContent() {
 }
 
 export default function App() {
+    const { user } = useAuth()
+
+    return <SessionApp key={user?.id ?? 'guest'} />
+}
+
+function SessionApp() {
     const [queryClient] = useState(
         () =>
             new QueryClient({
@@ -82,7 +136,9 @@ export default function App() {
 
     return (
         <QueryClientProvider client={queryClient}>
-            <AppContent />
+            <Suspense fallback={<FullScreenLoader label="Carregando..." />}>
+                <AppContent />
+            </Suspense>
             <ToastContainer />
         </QueryClientProvider>
     )
