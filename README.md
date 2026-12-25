@@ -65,9 +65,11 @@ A solução integra **Backend robusto em Laravel 13**, **Frontend web em React 1
 
 ---
 
-## 🔑 Credenciais de Teste (Populadas via Seeder)
+## 🔑 Credenciais de Teste (Seeder Opcional)
 
-O banco de dados já conta com seeders realistas contendo dezenas de espaços, fotos, comodidades, avaliações e reservas pré-configuradas:
+O seeder opcional adiciona contas de demonstração e dados fictícios, como espaços,
+fotos, comodidades, avaliações e reservas. Ele cria ou redefine as senhas das
+contas abaixo; use-o apenas em um banco de desenvolvimento isolado.
 
 | Perfil | E-mail | Senha | Papel |
 |---|---|---|---|
@@ -91,12 +93,28 @@ disponível na rede interna do Compose, mas não é usado pelo backend por padr�
 docker compose up -d
 ```
 
+Esse comando aplica as migrations, mas não cria contas de demonstração.
+Depois que o backend estiver pronto, carregue os dados de demonstração
+explicitamente, se quiser:
+
+```bash
+docker compose exec backend php artisan db:seed
+```
+
+Reiniciar o Compose não executa o seeder nem remove contas criadas anteriormente.
+
 | Serviço | URL Local | Descrição |
 |---|---|---|
 | **Frontend Web** | [http://localhost:5173](http://localhost:5173) | Interface React com Hot Reload |
 | **Backend API** | [http://localhost:8000](http://localhost:8000) | Servidor Laravel 13 |
 | **MySQL** | `db:3306` | Acessível apenas na rede interna do Compose; sem porta publicada no host |
 | **phpMyAdmin** (opcional) | [http://localhost:8081](http://localhost:8081) | Gerencia o MySQL interno, não o SQLite do Laravel |
+
+Por padrão, as portas do frontend, da API e do phpMyAdmin são publicadas apenas
+em `127.0.0.1`. Para acesso remoto intencional, defina `COWORKING_DEV_BIND_IP`
+com o IPv4 da interface do host no ambiente ou no arquivo `.env` da raiz antes
+de executar o Compose. Não exponha o ambiente de desenvolvimento com contas de
+demonstração habilitadas.
 
 Para habilitar o phpMyAdmin, execute na raiz:
 
