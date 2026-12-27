@@ -9,6 +9,12 @@ test('evaluates weekday and opening boundaries in the venue timezone', () => {
     expect(status('2026-12-07T20:00:00Z')).toEqual({ day: 1, open: false })
 })
 
+test('carries a Saturday overnight interval into Sunday only before closing', () => {
+    const schedule = [{ day: 6, enabled: true, from: '22:00', to: '02:00' }]
+    expect(openingStatus(schedule, 'UTC', new Date('2026-12-13T01:59:00Z'))).toEqual({ day: 0, open: true })
+    expect(openingStatus(schedule, 'UTC', new Date('2026-12-13T02:00:00Z'))).toEqual({ day: 0, open: false })
+})
+
 test('recognizes overnight hours and leaves an unknown schedule unclassified', () => {
     const late = [{ day: 1, enabled: true, from: '22:00', to: '02:00' }]
     const instant = new Date('2026-12-08T04:59:00Z')
