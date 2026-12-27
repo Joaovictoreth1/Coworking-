@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { parseMoney, supportsBooking } from './spaces'
+import { parseMoney, priceList, supportsBooking } from './spaces'
 
 test('requires a paid hourly or daily rate unless booking is free', () => {
     const space = { booking_enabled: true, is_free: false, hourly_price: null, daily_price: null, monthly_price: 800 }
@@ -16,6 +16,12 @@ test('accepts reais with Brazilian grouping or a plain decimal point', () => {
     expect(parseMoney('35,5')).toBe(35.5)
     expect(parseMoney('35.5')).toBe(35.5)
     expect(parseMoney(' 42 ')).toBe(42)
+})
+
+test('labels a monthly rate without showing unavailable hourly or daily rates', () => {
+    expect(priceList({ hourly_price: null, daily_price: null, monthly_price: 1234.5 })).toEqual([
+        { key: 'monthly', value: 1234.5, unit: '/mês', label: 'Mensal' },
+    ])
 })
 
 test('does not turn negative or malformed prices into valid prices', () => {
