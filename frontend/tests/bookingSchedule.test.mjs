@@ -7,6 +7,12 @@ const weekdays = Array.from({ length: 7 }, (_, day) => ({
 }))
 const friday = '2026-11-13'
 
+test('booking suggestions roll over into a new year in UTC', () => {
+    assert.deepEqual(getDefaultBookingSlot(weekdays, '2026-12-31'), {
+        date: '2027-01-01', start: '10:00', end: '12:00',
+    })
+})
+
 test('selects the next open day and fits the slot within its opening hours', () => {
     assert.deepEqual(getDefaultBookingSlot(weekdays, friday), {
         date: '2026-11-16', start: '10:00', end: '12:00',
