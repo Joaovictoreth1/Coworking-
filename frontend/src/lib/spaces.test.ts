@@ -8,6 +8,12 @@ test('only compresses contiguous opening days with matching hours', () => {
     expect(summarizeSchedule(split)).toBe('Seg, Ter, Qui, Sex, 08:00–18:00')
 })
 
+test('distinguishes a closed schedule from days with different hours', () => {
+    expect(summarizeSchedule([])).toBe('Nenhum dia')
+    const schedule = defaultSchedule().map(day => day.day === 5 ? { ...day, to: '16:00' } : day)
+    expect(summarizeSchedule(schedule)).toBe('Seg a Sex (horários variados)')
+})
+
 test('formats addresses without dangling separators when street details are absent', () => {
     const city = { city: 'São Paulo', state: 'SP' }
     expect(formatAddress({ ...city, street: null, number: null, neighborhood: null })).toBe('São Paulo/SP')
