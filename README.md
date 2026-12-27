@@ -183,6 +183,10 @@ DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=coworking_test \
 Forneça `DB_PASSWORD` no ambiente, não no comando. O fluxo de autenticação usa tokens
 Bearer da aplicação, não sessão de navegador.
 
+Com MySQL, confira se o resumo inclui os testes de concorrência. No SQLite,
+a suíte também é útil para validar as rotas, mas esses cenários precisam de
+conexões independentes e bloqueio de linha do MySQL.
+
 ### Validação do Frontend (TypeScript + ESLint + Build)
 ```bash
 # Via container:
