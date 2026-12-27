@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest'
-import { formatAddress, parseMoney, priceList, supportsBooking } from './spaces'
+import { defaultSchedule, formatAddress, parseMoney, priceList, summarizeSchedule, supportsBooking } from './spaces'
+
+test('only compresses contiguous opening days with matching hours', () => {
+    const schedule = defaultSchedule().reverse()
+    expect(summarizeSchedule(schedule)).toBe('Seg a Sex, 08:00–18:00')
+    const split = schedule.map(day => ({ ...day, enabled: day.enabled && day.day !== 3 }))
+    expect(summarizeSchedule(split)).toBe('Seg, Ter, Qui, Sex, 08:00–18:00')
+})
 
 test('formats addresses without dangling separators when street details are absent', () => {
     const city = { city: 'São Paulo', state: 'SP' }
