@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest'
-import { parseMoney, priceList, supportsBooking } from './spaces'
+import { formatAddress, parseMoney, priceList, supportsBooking } from './spaces'
+
+test('formats addresses without dangling separators when street details are absent', () => {
+    const city = { city: 'São Paulo', state: 'SP' }
+    expect(formatAddress({ ...city, street: null, number: null, neighborhood: null })).toBe('São Paulo/SP')
+    expect(formatAddress({ ...city, street: 'Rua Exemplo', number: null, neighborhood: 'Centro' }))
+        .toBe('Rua Exemplo – Centro · São Paulo/SP')
+})
 
 test('requires a paid hourly or daily rate unless booking is free', () => {
     const space = { booking_enabled: true, is_free: false, hourly_price: null, daily_price: null, monthly_price: 800 }
