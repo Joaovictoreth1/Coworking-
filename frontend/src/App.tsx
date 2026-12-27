@@ -8,11 +8,7 @@ import { STATIC_MODE, STATIC_NOTICE } from './lib/staticMode'
 import { primaryButton } from './lib/ui'
 import Home from './pages/Home'
 import Login from './pages/Login'
-<<<<<<< HEAD
 import Profile from './pages/Profile'
-import MyBookings from './pages/MyBookings'
-=======
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
 import Register from './pages/Register'
 import AccessDenied from './pages/AccessDenied'
 
@@ -35,6 +31,7 @@ const ROUTE_TITLES: Record<Route, string> = {
     'space-detail': 'Detalhes do espaço · Coworking Brasil',
     favorites: 'Meus favoritos · Coworking Brasil',
     'my-bookings': 'Minhas reservas · Coworking Brasil',
+    profile: 'Meu perfil · Coworking Brasil',
     'admin-dashboard': 'Painel administrativo · Coworking Brasil',
     spaces: 'Gerenciar locais · Coworking Brasil',
     'space-new': 'Novo espaço · Coworking Brasil',

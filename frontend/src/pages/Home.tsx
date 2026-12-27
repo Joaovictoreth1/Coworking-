@@ -1,35 +1,20 @@
-<<<<<<< HEAD
-import { CalendarCheck, Clock, Search, ShieldCheck, Sparkles, Wifi } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
-import { useAuth } from '../auth/context'
-import { Alert } from '../components/admin/FormControls'
-import ComponentBody from '../components/ComponentBody'
-import Container from '../components/Container'
-import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons'
-=======
+import { CalendarCheck, Search, Sparkles } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useAuth } from '../auth/context'
 import { Alert } from '../components/admin/FormControls'
 import ComponentBody from '../components/ComponentBody'
+import Container from '../components/Container'
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from '../components/icons'
 import { SpaceCardSkeleton } from '../components/Skeleton'
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
 import SpaceCard from '../components/SpaceCard'
 import SpaceFilters from '../components/SpaceFilters'
 import SpaceMap from '../components/SpaceMap'
 import { useSpaceSearch } from '../hooks/useSpaceSearch'
 import { href } from '../lib/route'
-<<<<<<< HEAD
-import {
-    EMPTY_FILTERS,
-    PRICE_TYPES,
-    hasPriceFilter,
-    publicSpacesApi,
-    type FilterState,
-    type Paginated,
-    type Space,
-} from '../lib/spaces'
-import { secondaryButton } from '../lib/ui'
+import { catalogHeroImage } from '../lib/spaceImages'
+import { type FilterState } from '../lib/spaces'
+import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
+import { primaryButton, secondaryButton } from '../lib/ui'
 
 const STEPS = [
     {
@@ -40,19 +25,17 @@ const STEPS = [
     {
         icon: CalendarCheck,
         title: 'Reserve',
-        text: 'Escolha o dia e o horário. A disponibilidade é checada na hora, sem conflito de agenda.',
+        text: STATIC_MODE
+            ? 'Consulte horários e disponibilidade no site oficial do espaço.'
+            : 'Escolha o dia e o horário. A disponibilidade é checada na hora, sem conflito de agenda.',
     },
     {
         icon: Sparkles,
         title: 'Trabalhe',
-        text: 'Chegue, apresente seu voucher digital e use o espaço. Simples assim.',
+        text: STATIC_MODE
+            ? 'Confirme com o local as condições de acesso antes de ir.'
+            : 'Chegue, apresente seu voucher digital e use o espaço. Simples assim.',
     },
-]
-
-const PERKS = [
-    { icon: Clock, title: 'Flexível', text: 'Reserve por uma hora, um dia ou o mês inteiro.' },
-    { icon: Wifi, title: 'Tudo incluso', text: 'Wi-Fi, salas de reunião, café e muito mais.' },
-    { icon: ShieldCheck, title: 'Reserva segura', text: 'Confirmação imediata e voucher digital.' },
 ]
 
 function goTo(id: string) {
@@ -65,12 +48,6 @@ function scrollToHash() {
     const id = window.location.hash.split('#').pop()
     if (id === 'espacos' || id === 'como-funciona') goTo(id)
 }
-=======
-import { catalogHeroImage } from '../lib/spaceImages'
-import { type FilterState } from '../lib/spaces'
-import { STATIC_MODE, STATIC_NOTICE } from '../lib/staticMode'
-import { primaryButton, secondaryButton } from '../lib/ui'
-
 const SKELETON_KEYS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7']
 
 const QUICK_PRESETS: { label: string; priceType: FilterState['priceType']; sort?: 'rating' }[] = [
@@ -81,7 +58,6 @@ const QUICK_PRESETS: { label: string; priceType: FilterState['priceType']; sort?
     { label: 'Gratuitos', priceType: 'free' },
     { label: 'Mais bem avaliados', priceType: '', sort: 'rating' },
 ]
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
 
 export default function Home() {
     const { user } = useAuth()
@@ -109,166 +85,17 @@ export default function Home() {
     const catalogList = useRef<HTMLUListElement>(null)
 
     useEffect(() => {
-        const list = catalogList.current
-        if (!list || !('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-            return
-        }
-
-<<<<<<< HEAD
-    useEffect(() => {
         scrollToHash()
         window.addEventListener('hashchange', scrollToHash)
         return () => window.removeEventListener('hashchange', scrollToHash)
     }, [])
 
-    const applyFavorite = useCallback((id: number, favorite: boolean) => {
-        setItems((list) => list.map((s) => (s.id === id ? { ...s, is_favorite: favorite } : s)))
-    }, [])
-    const favorites = useFavoriteToggle(applyFavorite)
+    useEffect(() => {
+        const list = catalogList.current
+        if (!list || !('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            return
+        }
 
-    const filtersOn = hasPriceFilter(applied) || applied.q !== ''
-    const clearFilters = () => setFilters((f) => ({ ...EMPTY_FILTERS, sort: f.sort }))
-
-    function goToPage(next: number) {
-        setPage(next)
-        setLoading(true)
-        goTo('espacos')
-    }
-
-    function pickQuick(value: FilterState['priceType']) {
-        setFilters((f) => ({ ...f, priceType: value }))
-        goTo('espacos')
-    }
-
-    return (
-        <ComponentBody bare>
-            {/* HERO */}
-            <section className="relative isolate overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-800 to-violet-700 text-white">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 -z-10 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl"
-                />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl"
-                />
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-                    style={{
-                        backgroundImage:
-                            'linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px)',
-                        backgroundSize: '40px 40px',
-                    }}
-                />
-                <Container className="py-20 sm:py-28 lg:py-32">
-                    <div className="mx-auto max-w-3xl text-center">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-sm font-medium text-indigo-100 backdrop-blur">
-                            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                            {meta ? `${meta.total} espaços disponíveis` : 'Espaços de trabalho para reservar'}
-                        </span>
-                        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-                            O espaço certo para{' '}
-                            <span className="bg-gradient-to-r from-sky-300 to-fuchsia-300 bg-clip-text text-transparent">
-                                trabalhar do seu jeito
-                            </span>
-                        </h1>
-                        <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty text-indigo-100/90">
-                            {user
-                                ? `Olá, ${user.name.split(' ')[0]}! Encontre e reserve coworkings, salas de reunião e muito mais.`
-                                : 'Coworkings, salas de reunião e centros culturais para reservar por hora, dia ou mês — ou de graça.'}
-                        </p>
-
-                        <form
-                            role="search"
-                            onSubmit={(e) => {
-                                e.preventDefault()
-                                goTo('espacos')
-                            }}
-                            className="mx-auto mt-9 flex max-w-2xl items-center gap-2 rounded-2xl bg-white p-2 shadow-2xl shadow-indigo-950/40 ring-1 ring-white/20"
-                        >
-                            <Search className="ml-3 h-5 w-5 shrink-0 text-slate-400" />
-                            <input
-                                type="search"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Busque por nome, bairro ou cidade"
-                                aria-label="Buscar locais"
-                                className="h-12 min-w-0 flex-1 bg-transparent px-1 text-base text-slate-900 outline-none placeholder:text-slate-400"
-                            />
-                            <button
-                                type="submit"
-                                className="h-12 shrink-0 cursor-pointer rounded-xl bg-indigo-600 px-6 font-semibold text-white transition hover:bg-indigo-500 active:scale-[0.98]"
-                            >
-                                Buscar
-                            </button>
-                        </form>
-
-                        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
-                            <span className="text-indigo-200">Popular:</span>
-                            {PRICE_TYPES.filter((t) => t.value !== '').map((t) => (
-                                <button
-                                    key={t.value}
-                                    type="button"
-                                    onClick={() => pickQuick(t.value)}
-                                    className="cursor-pointer rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-medium text-white backdrop-blur transition hover:bg-white/20"
-                                >
-                                    {t.label}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                </Container>
-            </section>
-
-            {/* VANTAGENS */}
-            <section className="border-b border-slate-200 bg-white">
-                <Container className="grid gap-6 py-8 sm:grid-cols-3">
-                    {PERKS.map(({ icon: Icon, title, text }) => (
-                        <div key={title} className="flex items-start gap-4">
-                            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
-                                <Icon className="h-5 w-5" />
-                            </span>
-                            <div>
-                                <p className="font-display font-semibold text-slate-900">{title}</p>
-                                <p className="text-sm text-slate-600">{text}</p>
-                            </div>
-                        </div>
-                    ))}
-                </Container>
-            </section>
-
-            {/* ESPAÇOS */}
-            <section id="espacos" className="scroll-mt-20 py-14 sm:py-20">
-                <Container>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <p className="text-sm font-semibold tracking-wide text-indigo-600 uppercase">
-                                Espaços
-                            </p>
-                            <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                                Encontre o espaço ideal
-                            </h2>
-                            <p className="mt-2 text-slate-600">
-                                {meta
-                                    ? `${meta.total} ${meta.total === 1 ? 'local' : 'locais'}${filtersOn ? ' encontrados' : ' disponíveis'}`
-                                    : 'Carregando locais…'}
-                            </p>
-                        </div>
-                        {user && (
-                            <div className="flex flex-wrap gap-3">
-                                <a href={href('favorites')} className={secondaryButton}>
-                                    Meus favoritos
-                                </a>
-                                <a
-                                    href={href('spaces')}
-                                    className="inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-indigo-600 px-5 font-medium text-white transition hover:bg-indigo-500"
-                                >
-                                    {user.is_admin ? 'Gerenciar locais' : 'Meus locais'}
-                                </a>
-                            </div>
-                        )}
-=======
         const observer = new IntersectionObserver((entries) => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue
@@ -432,7 +259,7 @@ export default function Home() {
                 <SpaceFilters value={filters} options={options} onChange={setFilters} onClear={clearFilters} />
             </div>
 
-            <section aria-labelledby="spaces-results-heading" className="mt-6">
+            <section id="espacos" aria-labelledby="spaces-results-heading" className="mt-6 scroll-mt-20">
                 <h2 id="spaces-results-heading" className="sr-only">
                     Resultados da busca
                 </h2>
@@ -559,105 +386,9 @@ export default function Home() {
                             Próxima
                             <ChevronRightIcon className="h-4 w-4" />
                         </button>
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
                     </div>
-
-                    <div className="mt-6">
-                        <SpaceFilters value={filters} onChange={setFilters} onClear={clearFilters} />
-                    </div>
-
-                    <div className="mt-8">
-                        {favorites.error && (
-                            <div className="mb-4">
-                                <Alert type="error" onClose={favorites.clearError}>
-                                    {favorites.error}
-                                </Alert>
-                            </div>
-                        )}
-                        {error ? (
-                            <Alert type="error">{error}</Alert>
-                        ) : loading && items.length === 0 ? (
-                            <ul
-                                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                                aria-busy="true"
-                            >
-                                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                                    <li
-                                        key={i}
-                                        className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white"
-                                    />
-                                ))}
-                            </ul>
-                        ) : items.length === 0 ? (
-                            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-                                <p className="font-display text-xl font-semibold text-slate-900">
-                                    {filtersOn ? 'Nenhum local encontrado' : 'Ainda não há locais disponíveis'}
-                                </p>
-                                <p className="mt-2 text-slate-600">
-                                    {filtersOn
-                                        ? 'Tente outro termo ou ajuste a faixa de preço.'
-                                        : 'Volte em breve — novos espaços chegam por aqui.'}
-                                </p>
-                                {filtersOn && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            clearFilters()
-                                            setSearch('')
-                                        }}
-                                        className={`${secondaryButton} mt-5`}
-                                    >
-                                        Limpar filtros
-                                    </button>
-                                )}
-                            </div>
-                        ) : (
-                            <ul
-                                className={`grid gap-6 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
-                                    loading ? 'opacity-60' : ''
-                                }`}
-                            >
-                                {items.map((space) => (
-                                    <li key={space.id} className="flex">
-                                        <SpaceCard space={space} onToggleFavorite={favorites.toggle} />
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </div>
-
-                    {meta && meta.last_page > 1 && !error && (
-                        <nav
-                            aria-label="Paginação"
-                            className="mt-10 flex items-center justify-between gap-3 text-sm text-slate-600"
-                        >
-                            <span>
-                                Página {meta.current_page} de {meta.last_page}
-                            </span>
-                            <div className="flex gap-2">
-                                <button
-                                    type="button"
-                                    disabled={meta.current_page <= 1}
-                                    onClick={() => goToPage(meta.current_page - 1)}
-                                    className={`${secondaryButton} !h-10 !px-3 text-sm`}
-                                >
-                                    <ChevronLeftIcon className="h-4 w-4" />
-                                    Anterior
-                                </button>
-                                <button
-                                    type="button"
-                                    disabled={meta.current_page >= meta.last_page}
-                                    onClick={() => goToPage(meta.current_page + 1)}
-                                    className={`${secondaryButton} !h-10 !px-3 text-sm`}
-                                >
-                                    Próxima
-                                    <ChevronRightIcon className="h-4 w-4" />
-                                </button>
-                            </div>
-                        </nav>
-                    )}
-                </Container>
-            </section>
+                </nav>
+            )}
 
             {/* COMO FUNCIONA */}
             <section
@@ -696,7 +427,7 @@ export default function Home() {
             </section>
 
             {/* CTA */}
-            {!user && (
+            {!STATIC_MODE && !user && (
                 <section className="py-14 sm:py-20">
                     <Container>
                         <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 to-violet-700 px-6 py-14 text-center text-white sm:px-12">

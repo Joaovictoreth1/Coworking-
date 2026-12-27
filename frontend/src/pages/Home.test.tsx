@@ -31,6 +31,10 @@ test.each([false, true])('catalog cards stay rendered with reduced motion = %s',
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     const { unmount } = render(<AuthProvider><QueryClientProvider client={client}><Home /></QueryClientProvider></AuthProvider>)
     const card = await screen.findByRole('img', { name: /escritório aberto/ })
+    const results = screen.getByRole('region', { name: 'Resultados da busca' })
+    expect(results).toHaveAttribute('id', 'espacos')
+    expect(screen.getByRole('link', { name: 'Como funciona' })).toHaveAttribute('href', '#/#como-funciona')
+    expect(screen.getByRole('heading', { name: 'Do clique à mesa em três passos' }).closest('section')).toHaveAttribute('id', 'como-funciona')
     expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/spaces?per_page=100'), expect.anything())
     const item = card.closest('li')!
 

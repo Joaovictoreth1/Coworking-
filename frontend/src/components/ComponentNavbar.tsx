@@ -18,14 +18,9 @@ import {
 import Logo from './Logo'
 
 // --- Tipos e Interfaces ---
-interface NavbarProps {
-    onSearch?: (query: string) => void
-}
-
 interface MobileMenuProps {
     isOpen: boolean
     onClose: () => void
-    onSearch?: (query: string) => void
 }
 
 // --- Estilos Base ---
@@ -34,85 +29,6 @@ const linkBase =
 const linkActive = 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800'
 const menuItem =
     'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100 hover:text-slate-900'
-
-<<<<<<< HEAD
-function ResourcesDropdown() {
-    return (
-        <Dropdown
-            triggerClassName={`${linkBase} flex items-center gap-1 py-2`}
-            trigger={
-                <>
-                    {NAV_DROPDOWN.label}
-                    <ChevronDownIcon className="h-4 w-4 text-slate-500" />
-                </>
-            }
-        >
-            {(close) =>
-                NAV_DROPDOWN.items.map((item) => (
-                    <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={close}
-                        className="block rounded px-3 py-2 transition hover:bg-slate-100"
-                    >
-                        <span className="block text-sm font-medium text-slate-900">
-                            {item.label}
-                        </span>
-                        {item.description && (
-                            <span className="block text-xs text-slate-600">
-                                {item.description}
-                            </span>
-                        )}
-                    </a>
-                ))
-            }
-        </Dropdown>
-=======
-// --- Hooks Customizados ---
-/** Hook para adicionar debounce em um valor (útil para buscas) */
-function useDebounce<T>(value: T, delay: number): T {
-    const [debouncedValue, setDebouncedValue] = useState<T>(value)
-
-    useEffect(() => {
-        const timer = setTimeout(() => setDebouncedValue(value), delay)
-        return () => clearTimeout(timer)
-    }, [value, delay])
-
-    return debouncedValue
-}
-
-// --- Componentes Menores ---
-function SearchBar({ onSearch, className = '', placeholder = 'Pesquisar' }: SearchBarProps) {
-    const [query, setQuery] = useState('')
-    const debouncedQuery = useDebounce(query, 500) // Aguarda 500ms após parar de digitar
-
-    // Dispara a busca automaticamente via debounce
-    useEffect(() => {
-        if (onSearch) {
-            onSearch(debouncedQuery.trim())
-        }
-    }, [debouncedQuery, onSearch])
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault()
-        onSearch?.(query.trim())
-    }
-
-    return (
-        <form role="search" onSubmit={handleSubmit} className={`relative ${className}`}>
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-            <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={placeholder}
-                aria-label={placeholder}
-                className="h-9 w-full rounded border border-slate-200 bg-slate-100 pl-9 pr-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white"
-            />
-        </form>
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
-    )
-}
 
 function UserMenu() {
     const { user, logout } = useAuth()
@@ -199,16 +115,11 @@ function UserMenu() {
     )
 }
 
-<<<<<<< HEAD
 function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
-    // Acessibilidade extra: previne rolagem do body quando o menu está aberto
-=======
-function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
     const { user } = useAuth()
     const route = useRoute()
 
     // Acessibilidade extra: previne rolagem do body e fecha com Escape quando o menu está aberto
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
     useEffect(() => {
         if (!isOpen) {
             document.body.style.overflow = ''
@@ -232,21 +143,6 @@ function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
             id="mobile-menu"
             className="absolute left-0 top-16 z-30 w-full border-b border-slate-200 bg-white/95 px-4 pb-5 pt-3 shadow-xl backdrop-blur-md lg:hidden"
         >
-<<<<<<< HEAD
-            <nav className="flex flex-col gap-1">
-                {NAV_LINKS.map((link) => (
-                    <a
-                        key={link.href}
-                        href={link.href}
-                        onClick={onClose}
-                        className={`${linkBase} py-3`}
-                    >
-                        {link.label}
-                    </a>
-                ))}
-                            </nav>
-=======
-            {onSearch && <SearchBar onSearch={onSearch} className="mb-4" />}
             <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
                 <a
                     href={href('home')}
@@ -314,19 +210,14 @@ function MobileMenu({ isOpen, onClose, onSearch }: MobileMenuProps) {
                     </>
                 )}
             </nav>
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
         </div>
     )
 }
 
 // --- Componente Principal ---
-<<<<<<< HEAD
-export default function ComponentNavbar(_props: NavbarProps) {
-=======
-export default function ComponentNavbar({ onSearch }: NavbarProps) {
+export default function ComponentNavbar() {
     const { user } = useAuth()
     const route = useRoute()
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
     const [menuOpen, setMenuOpen] = useState(false)
     const closeMenu = useCallback(() => setMenuOpen(false), [])
 
@@ -342,13 +233,8 @@ export default function ComponentNavbar({ onSearch }: NavbarProps) {
     }, [])
 
     return (
-<<<<<<< HEAD
-        <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl">
-            <div className="border-b border-slate-200/70">
-=======
         <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
             <div className="border-b border-slate-200/80">
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
                 <Container>
                     <div className="flex h-16 items-center gap-3">
                         {/* Esquerda: logo + título */}
@@ -369,10 +255,6 @@ export default function ComponentNavbar({ onSearch }: NavbarProps) {
                                 >
                                     Explorar
                                 </a>
-<<<<<<< HEAD
-                            ))}
-                            <ResourcesDropdown />
-=======
                                 {user && (
                                     <>
                                         <a
@@ -401,8 +283,6 @@ export default function ComponentNavbar({ onSearch }: NavbarProps) {
                                     </>
                                 )}
                             </nav>
-                            {onSearch && <SearchBar onSearch={onSearch} className="ml-3 w-48 xl:w-64" />}
->>>>>>> ee7001f0e46c50720fa13a23acb25d6867f6b6d9
                         </div>
 
                         {/* Direita: usuário + botão do menu mobile */}
