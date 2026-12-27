@@ -13,6 +13,12 @@ test('booking suggestions roll over into a new year in UTC', () => {
     })
 })
 
+test('suggests the leap day when it is an opening day', () => {
+    assert.deepEqual(getDefaultBookingSlot(weekdays, '2028-02-28'), {
+        date: '2028-02-29', start: '10:00', end: '12:00',
+    })
+})
+
 test('selects the next open day and fits the slot within its opening hours', () => {
     assert.deepEqual(getDefaultBookingSlot(weekdays, friday), {
         date: '2026-11-16', start: '10:00', end: '12:00',
